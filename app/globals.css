@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source "../src";
+@source "../components";
+@source "../index.html";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FCFDFD;
+  --foreground: #0F241A;
+  --card: #FFFFFF;
+  --card-foreground: #0F241A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F241A;
+  --primary: #008744;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0FDF4;
+  --secondary-foreground: #065F46;
+  --muted: #F2F7F4;
+  --muted-foreground: #476657;
+  --accent: #F37021;
+  --accent-foreground: #FFFFFF;
+  --destructive: #E31E24;
+  --destructive-foreground: #FFFFFF;
+  --border: #E1EFE7;
+  --input: #F0FDF4;
+  --ring: #008744;
+  --radhe-green: #008744;
+  --radhe-orange: #F37021;
+  --radhe-blue: #0284C7;
+  --radhe-red: #E31E24;
+  --radhe-yellow: #F59E0B;
+  --chart-1: #008744;
+  --chart-2: #F37021;
+  --chart-3: #0284C7;
+  --chart-4: #E31E24;
+  --chart-5: #F59E0B;
+  --radius: 0.75rem;
+  --sidebar: #061811;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #008744;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #0B291D;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #0E3525;
+  --sidebar-ring: #008744;
+}
+
+.dark {
+  --background: #07130E;
+  --foreground: #F1F8F4;
+  --card: #0B1B14;
+  --card-foreground: #F1F8F4;
+  --popover: #0B1B14;
+  --popover-foreground: #F1F8F4;
+  --primary: #10B981;
+  --primary-foreground: #042F1A;
+  --secondary: #0F291E;
+  --secondary-foreground: #A7F3D0;
+  --muted: #122C20;
+  --muted-foreground: #8CB3A2;
+  --accent: #F97316;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #153828;
+  --input: #0F291E;
+  --ring: #10B981;
+  --radhe-green: #10B981;
+  --radhe-orange: #F97316;
+  --radhe-blue: #38BDF8;
+  --radhe-red: #F87171;
+  --radhe-yellow: #FBBF24;
+  --chart-1: #10B981;
+  --chart-2: #F97316;
+  --chart-3: #38BDF8;
+  --chart-4: #F87171;
+  --chart-5: #FBBF24;
+  --sidebar: #06150F;
+  --sidebar-foreground: #F1F8F4;
+  --sidebar-primary: #10B981;
+  --sidebar-primary-foreground: #042F1A;
+  --sidebar-accent: #0F291E;
+  --sidebar-accent-foreground: #F1F8F4;
+  --sidebar-border: #153828;
+  --sidebar-ring: #10B981;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'PP Editorial New', 'Times New Roman', serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-radhe-green: var(--radhe-green);
+  --color-radhe-orange: var(--radhe-orange);
+  --color-radhe-blue: var(--radhe-blue);
+  --color-radhe-red: var(--radhe-red);
+  --color-radhe-yellow: var(--radhe-yellow);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    max-width: 100%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.8s ease-out forwards;
+}
+
+.animate-reveal-left {
+  animation: reveal-left 0.8s ease-out forwards;
+}
+
+.animate-reveal-right {
+  animation: reveal-right 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-600 { animation-delay: 600ms; }
+
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  animation: grain 8s steps(10) infinite;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+.clip-diagonal-reverse {
+  clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Fade in animation for images */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease-out forwards;
+}
+
+@keyframes scrollGuideBeam {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 140%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollNudge {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.animate-scroll-beam {
+  animation: scrollGuideBeam 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-scroll-nudge {
+  animation: scrollNudge 1.8s ease-in-out infinite;
+}
+
+/* Lenis Smooth Scroll Optimization */
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
