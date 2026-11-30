@@ -193,8 +193,8 @@ export function FactsSection() {
                 <div className="mb-2.5 sm:mb-4">
                   <span
                     className={`block text-3xl sm:text-4xl xl:text-[3.25rem] font-black tracking-tight leading-none ${fact.isPrimary
-                        ? "text-[#008744]"
-                        : "text-neutral-900 dark:text-white"
+                      ? "text-[#008744]"
+                      : "text-neutral-900 dark:text-white"
                       }`}
                   >
                     <AnimatedCounter

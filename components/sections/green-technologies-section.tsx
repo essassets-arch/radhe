@@ -1,13 +1,13 @@
 import Link from "@/components/ui/link";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { 
-  Flame, 
-  Recycle, 
-  Wind, 
-  Layers, 
-  FlaskConical, 
-  Zap, 
-  Thermometer, 
+import {
+  Flame,
+  Recycle,
+  Wind,
+  Layers,
+  FlaskConical,
+  Zap,
+  Thermometer,
   Gauge,
   ArrowRight,
   ExternalLink
@@ -123,7 +123,7 @@ export function GreenTechnologiesSection() {
       className="relative w-full bg-[#FBFBFA] dark:bg-[#070908] py-12 sm:py-20 md:py-28 lg:py-32 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
     >
       <div className="w-full px-4 sm:px-8 md:px-14 lg:px-20 xl:px-24 2xl:px-28 space-y-8 sm:space-y-12 md:space-y-16">
-        
+
         {/* Header Block */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-4 border-b border-neutral-200 dark:border-neutral-800">
           <div className="max-w-3xl space-y-2.5 sm:space-y-3.5">
