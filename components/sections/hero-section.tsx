@@ -262,24 +262,24 @@ export function HeroSection() {
         id="welcome-overview"
         className="relative z-10 w-full bg-background px-4 sm:px-8 md:px-14 py-14 sm:py-20 lg:py-24 text-center border-b border-border/40"
       >
-          <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
-            <div className="pb-3 sm:pb-5 md:pb-6">
-              <SectionOverline align="center">
-                Group Overview
-              </SectionOverline>
-            </div>
-            <p className="text-base sm:text-xl md:text-2xl font-semibold text-foreground leading-relaxed text-center">
-              Founded by Dr. Shailesh Makadia, the Radhe Group of Energy is a rapidly growing Indian enterprise focused on renewable energy, environmental sustainability, and technology-driven industrial solutions.
-            </p>
-
-            <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
-              With expertise spanning biomass and coal-based gasification, fluidized-bed hot air generators, waste heat recovery, municipal solid waste (MSW) and refuse-derived fuel (RDF) solutions, carbon monoxide (CO) generation, gasification-based power generation, and biomass treatment and drying technologies, the Group delivers innovative solutions to meet the evolving energy and environmental needs of industries. Its diversified portfolio also extends to casting, packaging, food and spices, and waste tyre and plastic energy conversion.
-            </p>
-
-            <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
-              Since its beginnings in the bio-coal sector in the late 1990s, Radhe has pursued backward and forward vertical integration as a cornerstone of its growth strategy, continuously developing technology-driven solutions that transform industrial challenges into sustainable opportunities. This strategic approach enables the Group to strengthen its capabilities, expand into emerging sectors, and deliver efficient, reliable, and environmentally responsible solutions appreciated by customers worldwide.
-            </p>
+        <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
+          <div className="pb-3 sm:pb-5 md:pb-6">
+            <SectionOverline align="center">
+              Group Overview
+            </SectionOverline>
           </div>
+          <p className="text-base sm:text-xl md:text-2xl font-semibold text-foreground leading-relaxed text-center">
+            Founded by Dr. Shailesh Makadia, the Radhe Group of Energy is a rapidly growing Indian enterprise focused on renewable energy, environmental sustainability, and technology-driven industrial solutions.
+          </p>
+
+          <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
+            With expertise spanning biomass and coal-based gasification, fluidized-bed hot air generators, waste heat recovery, municipal solid waste (MSW) and refuse-derived fuel (RDF) solutions, carbon monoxide (CO) generation, gasification-based power generation, and biomass treatment and drying technologies, the Group delivers innovative solutions to meet the evolving energy and environmental needs of industries. Its diversified portfolio also extends to casting, packaging, food and spices, and waste tyre and plastic energy conversion.
+          </p>
+
+          <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
+            Since its beginnings in the bio-coal sector in the late 1990s, Radhe has pursued backward and forward vertical integration as a cornerstone of its growth strategy, continuously developing technology-driven solutions that transform industrial challenges into sustainable opportunities. This strategic approach enables the Group to strengthen its capabilities, expand into emerging sectors, and deliver efficient, reliable, and environmentally responsible solutions appreciated by customers worldwide.
+          </p>
+        </div>
       </section>
     </>
   );

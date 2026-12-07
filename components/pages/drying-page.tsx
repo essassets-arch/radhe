@@ -2,25 +2,25 @@
 
 import { useEffect } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
-import { 
-  Accordion, 
-  AccordionContent, 
-  AccordionItem, 
-  AccordionTrigger 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
 } from "@/components/ui/accordion";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Phone, 
-  Mail, 
-  ArrowRight, 
-  CheckCircle2, 
-  Wind, 
-  RotateCw, 
-  Layers, 
+import {
+  ArrowLeft,
+  ChevronRight,
+  Phone,
+  Mail,
+  ArrowRight,
+  CheckCircle2,
+  Wind,
+  RotateCw,
+  Layers,
   Waves,
-  Zap, 
-  SlidersHorizontal 
+  Zap,
+  SlidersHorizontal
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
 
@@ -85,7 +85,7 @@ export function DryingPage({ onBackToHome }: DryingPageProps) {
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Container */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
 
@@ -249,7 +249,7 @@ export function DryingPage({ onBackToHome }: DryingPageProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
+
             {/* Paddle Dryer */}
             <div className="p-6 sm:p-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20 space-y-4">
               <div className="flex items-center justify-between">

@@ -196,9 +196,8 @@ export function AboutCaseSection() {
             return (
               <div
                 key={card.id}
-                className={`relative group/card flex flex-col justify-between min-h-[180px] sm:min-h-[225px] xl:min-h-[280px] w-full transition-all duration-300 hover:-translate-y-1.5 active:scale-[0.98] cursor-pointer select-none ${
-                  isLastCard ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+                className={`relative group/card flex flex-col justify-between min-h-[180px] sm:min-h-[225px] xl:min-h-[280px] w-full transition-all duration-300 hover:-translate-y-1.5 active:scale-[0.98] cursor-pointer select-none ${isLastCard ? "sm:col-span-2 lg:col-span-1" : ""
+                  }`}
                 onClick={() => setActiveModal(card)}
               >
                 {/* Theme Color triangle accent peeking behind top-right chamfered cut */}

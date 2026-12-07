@@ -2,23 +2,23 @@
 
 import { useEffect } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
-import { 
-  Accordion, 
-  AccordionContent, 
-  AccordionItem, 
-  AccordionTrigger 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
 } from "@/components/ui/accordion";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Phone, 
-  Mail, 
-  ArrowRight, 
-  CheckCircle2, 
-  Zap, 
-  Factory, 
-  Flame, 
-  ShieldAlert, 
+import {
+  ArrowLeft,
+  ChevronRight,
+  Phone,
+  Mail,
+  ArrowRight,
+  CheckCircle2,
+  Zap,
+  Factory,
+  Flame,
+  ShieldAlert,
   Info,
   HelpCircle,
   Cpu,
@@ -150,7 +150,7 @@ export function PowerGenerationPage({ onBackToHome }: PowerGenerationPageProps) 
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Wrapper */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
 
