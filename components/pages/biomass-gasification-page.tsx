@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
-import { 
-  Accordion, 
-  AccordionContent, 
-  AccordionItem, 
-  AccordionTrigger 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
 } from "@/components/ui/accordion";
 import { ArrowLeft, ChevronRight, Phone, Mail, CheckCircle2, ArrowRight } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
@@ -77,7 +77,7 @@ export function BiomassGasificationPage({ onBackToHome }: BiomassGasificationPag
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Wrapper */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
 
@@ -376,7 +376,7 @@ export function BiomassGasificationPage({ onBackToHome }: BiomassGasificationPag
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             Benefits and Project Considerations
           </h2>
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">

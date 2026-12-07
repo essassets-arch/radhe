@@ -652,7 +652,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
             {/* Timeline Milestones Card */}
             <div className="lg:col-span-4 p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Milestones of Progress</h3>
-              
+
               <div className="space-y-4 relative pl-4 border-l-2 border-[#008744]">
                 <div>
                   <div className="text-xs font-bold text-[#008744]">1995</div>

@@ -3,16 +3,16 @@
 import { useEffect, useMemo } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { articlesData, getBlogPostBySlug, BlogPost } from "@/data/blog-posts";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Calendar, 
-  Clock, 
-  ArrowRight, 
-  CheckCircle2, 
-  Phone, 
-  Mail, 
-  Share2 
+import {
+  ArrowLeft,
+  ChevronRight,
+  Calendar,
+  Clock,
+  ArrowRight,
+  CheckCircle2,
+  Phone,
+  Mail,
+  Share2
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
 
@@ -64,15 +64,15 @@ export function BlogPostPage({ slug, onBackToBlog, onBackToHome }: BlogPostPageP
   const handleNavigateArticle = (articleSlug: string) => {
     if (typeof window !== "undefined") {
       window.location.hash = `#blog/${articleSlug}`;
-      window.dispatchEvent(new CustomEvent("navigate-route", { 
-        detail: { route: "blog-post", slug: articleSlug } 
+      window.dispatchEvent(new CustomEvent("navigate-route", {
+        detail: { route: "blog-post", slug: articleSlug }
       }));
     }
   };
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Container */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-12 sm:space-y-16">
 
