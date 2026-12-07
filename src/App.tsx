@@ -284,48 +284,48 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans antialiased">
+    <div className="min-h-screen bg-background text-foreground font-sans antialiased overflow-x-clip">
       <SmoothScroll />
       <Header />
 
       {currentRoute === "about-us" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <AboutPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "fluidized-bed" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <FluidizedBedPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "waste-heat-recovery" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <WasteHeatRecoveryPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "power-generation" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <PowerGenerationPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "co-generation" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <COGenerationPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "biomass-gasification" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <BiomassGasificationPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "pyrolysis" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <PyrolysisPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "drying" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <DryingPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "briquetting" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <BriquettingPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "blog-post" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <BlogPostPage
             slug={currentBlogSlug || getActiveBlogSlug()}
             onBackToBlog={handleBackToBlog}
@@ -333,7 +333,7 @@ export default function App() {
           />
         </main>
       ) : currentRoute === "blog" ? (
-        <main className="pt-20 sm:pt-28">
+        <main className="pt-20 sm:pt-24 md:pt-28">
           <BlogPage
             onBackToHome={handleBackToHome}
             onSelectArticle={handleSelectArticle}

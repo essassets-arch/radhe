@@ -183,9 +183,9 @@ export function HeroSection() {
                   className="absolute inset-0 flex flex-col justify-end p-5 sm:p-10 md:p-14 lg:p-16 overflow-hidden bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"
                   style={{ opacity: textOpacity }}
                 >
-                  <div className="w-full max-w-6xl pb-4 sm:pb-0">
+                  <div className="w-full max-w-6xl pb-10 sm:pb-4 md:pb-0">
 
-                    <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5vw] font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.05] drop-shadow-md">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.2vw] 2xl:text-7xl font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.05] drop-shadow-md">
                       {heroWords.map((wordItem, index) => {
                         let colorClass = "text-white";
                         if (wordItem === "Radhe") {
@@ -211,14 +211,14 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Mobile scroll-down hint pill */}
+                {/* Mobile scroll-down cue */}
                 {scrollProgress < 0.1 && (
                   <div
-                    className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none md:hidden flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[10px] font-medium text-white/90 border border-white/20 transition-opacity duration-300"
+                    className="absolute bottom-3.5 left-1/2 -translate-x-1/2 pointer-events-none md:hidden flex items-center gap-2 px-3 py-1.5 rounded-md bg-neutral-950/75 backdrop-blur-md text-[11px] font-semibold uppercase tracking-widest text-white/95 border-l-2 border-[#008744] transition-opacity duration-300 whitespace-nowrap"
                     style={{ opacity: Math.max(0, 1 - (scrollProgress * 15)) }}
                   >
                     <span>Scroll to explore</span>
-                    <span className="animate-bounce">↓</span>
+                    <span className="animate-bounce text-emerald-400">↓</span>
                   </div>
                 )}
               </div>
@@ -262,24 +262,24 @@ export function HeroSection() {
         id="welcome-overview"
         className="relative z-10 w-full bg-background px-4 sm:px-8 md:px-14 py-14 sm:py-20 lg:py-24 text-center border-b border-border/40"
       >
-          <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
-            <div className="pb-3 sm:pb-5 md:pb-6">
-              <SectionOverline align="center">
-                Group Overview
-              </SectionOverline>
-            </div>
-            <p className="text-base sm:text-xl md:text-2xl font-semibold text-foreground leading-relaxed text-left sm:text-center">
-              Founded by Dr. Shailesh Makadia, the Radhe Group of Energy is a rapidly growing Indian enterprise focused on renewable energy, environmental sustainability, and technology-driven industrial solutions.
-            </p>
-
-            <p className="text-xs sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-left sm:text-center">
-              With expertise spanning biomass and coal-based gasification, fluidized-bed hot air generators, waste heat recovery, municipal solid waste (MSW) and refuse-derived fuel (RDF) solutions, carbon monoxide (CO) generation, gasification-based power generation, and biomass treatment and drying technologies, the Group delivers innovative solutions to meet the evolving energy and environmental needs of industries. Its diversified portfolio also extends to casting, packaging, food and spices, and waste tyre and plastic energy conversion.
-            </p>
-
-            <p className="text-xs sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-left sm:text-center">
-              Since its beginnings in the bio-coal sector in the late 1990s, Radhe has pursued backward and forward vertical integration as a cornerstone of its growth strategy, continuously developing technology-driven solutions that transform industrial challenges into sustainable opportunities. This strategic approach enables the Group to strengthen its capabilities, expand into emerging sectors, and deliver efficient, reliable, and environmentally responsible solutions appreciated by customers worldwide.
-            </p>
+        <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
+          <div className="pb-3 sm:pb-5 md:pb-6">
+            <SectionOverline align="center">
+              Group Overview
+            </SectionOverline>
           </div>
+          <p className="text-base sm:text-xl md:text-2xl font-semibold text-foreground leading-relaxed text-center">
+            Founded by Dr. Shailesh Makadia, the Radhe Group of Energy is a rapidly growing Indian enterprise focused on renewable energy, environmental sustainability, and technology-driven industrial solutions.
+          </p>
+
+          <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
+            With expertise spanning biomass and coal-based gasification, fluidized-bed hot air generators, waste heat recovery, municipal solid waste (MSW) and refuse-derived fuel (RDF) solutions, carbon monoxide (CO) generation, gasification-based power generation, and biomass treatment and drying technologies, the Group delivers innovative solutions to meet the evolving energy and environmental needs of industries. Its diversified portfolio also extends to casting, packaging, food and spices, and waste tyre and plastic energy conversion.
+          </p>
+
+          <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed text-center">
+            Since its beginnings in the bio-coal sector in the late 1990s, Radhe has pursued backward and forward vertical integration as a cornerstone of its growth strategy, continuously developing technology-driven solutions that transform industrial challenges into sustainable opportunities. This strategic approach enables the Group to strengthen its capabilities, expand into emerging sectors, and deliver efficient, reliable, and environmentally responsible solutions appreciated by customers worldwide.
+          </p>
+        </div>
       </section>
     </>
   );

@@ -118,7 +118,7 @@ export function ContactModal() {
             window.location.hash = "#contact";
           }
         }}
-        className="hidden sm:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-[#008744] hover:bg-[#F37021] text-white py-4 px-2.5 font-bold text-xs tracking-widest uppercase rounded-l-lg shadow-2xl transition-all duration-300 items-center gap-1.5 cursor-pointer group"
+        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-[#008744] hover:bg-[#F37021] text-white py-4 px-2.5 font-bold text-xs tracking-widest uppercase rounded-l-lg shadow-2xl transition-all duration-300 items-center gap-1.5 cursor-pointer group"
         style={{
           writingMode: "vertical-rl",
           transform: "rotate(180deg)",
@@ -128,7 +128,7 @@ export function ContactModal() {
         <span className="tracking-widest">REQUEST A QUOTE</span>
       </button>
 
-      {/* Mobile Floating "Get Quote" Pill Button */}
+      {/* Mobile & Tablet Floating "Get Quote" Button */}
       <button
         type="button"
         onClick={() => {
@@ -137,7 +137,7 @@ export function ContactModal() {
             window.location.hash = "#contact";
           }
         }}
-        className="sm:hidden fixed bottom-4 right-4 z-40 bg-[#008744] hover:bg-[#00733a] text-white px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2 font-bold text-xs tracking-wider uppercase active:scale-95 transition-all border border-white/15"
+        className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 bg-[#008744] hover:bg-[#00733a] text-white px-4 py-2.5 min-h-[44px] rounded-lg shadow-xl flex items-center gap-2 font-bold text-xs tracking-wider uppercase active:scale-95 transition-all border border-white/15"
         aria-label="Request a Quote"
       >
         <MessageSquare className="h-3.5 w-3.5" />

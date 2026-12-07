@@ -125,10 +125,10 @@ export function FactsSection() {
     >
       <span id="awards" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
       <span id="achievements" className="absolute -top-24 pointer-events-none" aria-hidden="true" />
-      <div className="w-full px-4 sm:px-8 md:px-14 lg:px-20 xl:px-24 2xl:px-28 space-y-8 sm:space-y-14 md:space-y-20">
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 space-y-8 sm:space-y-12 md:space-y-16">
 
         {/* Corporate Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 pb-4 border-b border-neutral-200 dark:border-neutral-800/80">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 sm:gap-8 pb-4 border-b border-neutral-200 dark:border-neutral-800/80">
           <div className="max-w-3xl space-y-2.5 sm:space-y-3">
             <SectionOverline>
               Corporate Record & Industrial Capacity
@@ -168,13 +168,13 @@ export function FactsSection() {
           </div>
         </div>
 
-        {/* 5-Column Precision Architectural Grid with gap-px for clean borders on mobile, tablet, & desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-neutral-200 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-sm">
-          {corporateFacts.map((fact) => (
+        {/* 5-Column Precision Architectural Grid (5th card spans 2 cols on sm/md/lg so zero empty grid hole) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-px bg-neutral-200 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-sm">
+          {corporateFacts.map((fact, idx) => (
             <div
               key={fact.index}
-              className={`p-5 sm:p-7 xl:p-8 flex flex-col justify-between transition-colors duration-200 bg-white dark:bg-[#0A0D0B] hover:bg-neutral-50 dark:hover:bg-[#101411] ${fact.isPrimary ? "bg-emerald-50/40 dark:bg-[#071710]" : ""
-                }`}
+              className={`p-5 sm:p-6 xl:p-6 2xl:p-8 flex flex-col justify-between transition-colors duration-200 bg-white dark:bg-[#0A0D0B] hover:bg-neutral-50 dark:hover:bg-[#101411] ${fact.isPrimary ? "bg-emerald-50/40 dark:bg-[#071710]" : ""
+                } ${idx === corporateFacts.length - 1 ? "sm:col-span-2 xl:col-span-1" : ""}`}
             >
               <div>
                 {/* Metric Header / Index */}
@@ -192,7 +192,7 @@ export function FactsSection() {
                 {/* Big Stat Number */}
                 <div className="mb-2.5 sm:mb-4">
                   <span
-                    className={`block text-3xl sm:text-4xl xl:text-[3.25rem] font-black tracking-tight leading-none ${fact.isPrimary
+                    className={`block text-3xl sm:text-4xl xl:text-4xl 2xl:text-[3.1rem] font-black tracking-tight leading-none ${fact.isPrimary
                       ? "text-[#008744]"
                       : "text-neutral-900 dark:text-white"
                       }`}

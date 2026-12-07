@@ -90,16 +90,16 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-12 sm:space-y-16">
 
         {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs text-neutral-500 pb-5 border-b border-neutral-200 dark:border-neutral-800">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
           <button
             type="button"
             onClick={handleHomeClick}
-            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>
           </button>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
             <span className="text-neutral-900 dark:text-white font-medium">
@@ -184,7 +184,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter articles..."
-              className="w-full pl-9 pr-8 py-1.5 rounded-lg text-xs bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] text-neutral-900 dark:text-white"
+              className="w-full pl-9 pr-8 py-2 sm:py-1.5 min-h-[42px] sm:min-h-0 rounded-lg text-base sm:text-xs bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] text-neutral-900 dark:text-white"
             />
             {searchQuery && (
               <button
@@ -219,7 +219,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
                 key={article.id}
                 href={`#blog/${article.slug}`}
                 onClick={(e) => handleArticleClick(e, article.slug)}
-                className="group relative flex flex-col justify-between p-7 sm:p-9 md:p-10 bg-white hover:bg-neutral-50/70 border border-neutral-200/90 border-t-2 border-b-2 border-t-neutral-900 border-b-neutral-900 dark:bg-[#121513] dark:border-neutral-800 dark:border-t-white dark:border-b-white hover:border-t-[#008744] hover:border-b-[#008744] dark:hover:border-t-[#008744] dark:hover:border-b-[#008744] transition-all duration-300 cursor-pointer min-h-[460px] sm:min-h-[500px] shadow-sm hover:shadow-xl text-left block"
+                className="group relative flex flex-col justify-between p-6 sm:p-8 md:p-10 bg-white hover:bg-neutral-50/70 border border-neutral-200/90 border-t-2 border-b-2 border-t-neutral-900 border-b-neutral-900 dark:bg-[#121513] dark:border-neutral-800 dark:border-t-white dark:border-b-white hover:border-t-[#008744] hover:border-b-[#008744] dark:hover:border-t-[#008744] dark:hover:border-b-[#008744] transition-all duration-300 cursor-pointer min-h-[260px] sm:min-h-[380px] lg:min-h-[460px] shadow-sm hover:shadow-xl text-left block"
               >
                 {/* Top Editorial Category Kicker */}
                 <div className="w-fit">

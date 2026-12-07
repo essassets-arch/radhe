@@ -230,7 +230,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-6 sm:py-10 space-y-14 sm:space-y-20 md:space-y-24">
 
         {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs text-neutral-500 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 border-b border-neutral-200 dark:border-neutral-800">
           <button
             type="button"
             onClick={handleHomeClick}
@@ -505,7 +505,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 pt-2">
               {diversifiedBusinesses.map((biz) => (
                 <div
                   key={biz.name}

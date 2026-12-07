@@ -2,32 +2,32 @@
 
 import { useEffect } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
-import { 
-  Accordion, 
-  AccordionContent, 
-  AccordionItem, 
-  AccordionTrigger 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
 } from "@/components/ui/accordion";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Phone, 
-  Mail, 
-  ArrowRight, 
-  CheckCircle2, 
-  Flame, 
-  Factory, 
-  ShieldAlert, 
-  Thermometer, 
-  Info, 
-  HelpCircle, 
-  Cpu, 
-  Wind, 
-  Layers, 
-  Sliders, 
-  Settings2, 
-  Check, 
-  Boxes 
+import {
+  ArrowLeft,
+  ChevronRight,
+  Phone,
+  Mail,
+  ArrowRight,
+  CheckCircle2,
+  Flame,
+  Factory,
+  ShieldAlert,
+  Thermometer,
+  Info,
+  HelpCircle,
+  Cpu,
+  Wind,
+  Layers,
+  Sliders,
+  Settings2,
+  Check,
+  Boxes
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
 
@@ -156,21 +156,21 @@ export function FluidizedBedPage({ onBackToHome }: FluidizedBedPageProps) {
 
   return (
     <div id="fluidized-bed" className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Container */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
 
         {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs text-neutral-500 pb-5 border-b border-neutral-200 dark:border-neutral-800">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
           <button
             type="button"
             onClick={handleHomeClick}
-            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>
           </button>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
             <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Green Technologies</span>
@@ -399,7 +399,7 @@ export function FluidizedBedPage({ onBackToHome }: FluidizedBedPageProps) {
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0B0E0C] shadow-sm">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <table className="w-full min-w-[600px] text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
                   <th className="py-4 px-5 sm:px-6 font-bold text-neutral-900 dark:text-white uppercase tracking-wider text-[11px] sm:text-xs">

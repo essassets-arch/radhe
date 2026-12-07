@@ -20,7 +20,7 @@ export interface SectionOverlineProps extends React.HTMLAttributes<HTMLDivElemen
 
 /**
  * Architectural typographic overline inspired by industrial engineering design systems
- * (ABB / Siemens Energy / Swiss editorial grids). Replaces generic rounded-full pastel pills.
+ * (ABB / Siemens Energy / Swiss editorial grids). Responsive across 320px–2560px.
  */
 export function SectionOverline({
   children,
@@ -39,7 +39,7 @@ export function SectionOverline({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-3.5 sm:gap-4 py-1 select-none",
+        "inline-flex items-center gap-2.5 sm:gap-4 py-1 max-w-full select-none",
         align === "center" && "justify-center",
         className
       )}
@@ -47,11 +47,11 @@ export function SectionOverline({
     >
       <span
         aria-hidden="true"
-        className={cn("h-[2.5px] w-8 sm:w-11 shrink-0 rounded-[1px]", barClass)}
+        className={cn("h-[2.5px] w-5 sm:w-9 md:w-11 shrink-0 rounded-[1px]", barClass)}
       />
       <span
         className={cn(
-          "text-[13px] sm:text-sm md:text-[15px] lg:text-base font-bold uppercase tracking-[0.18em] leading-snug",
+          "text-xs sm:text-sm md:text-[15px] lg:text-base font-bold uppercase tracking-[0.13em] sm:tracking-[0.18em] leading-snug break-words min-w-0",
           textClass
         )}
       >
@@ -60,7 +60,7 @@ export function SectionOverline({
       {align === "center" && (
         <span
           aria-hidden="true"
-          className={cn("h-[2.5px] w-8 sm:w-11 shrink-0 rounded-[1px]", barClass)}
+          className={cn("h-[2.5px] w-5 sm:w-9 md:w-11 shrink-0 rounded-[1px]", barClass)}
         />
       )}
     </div>

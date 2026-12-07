@@ -248,7 +248,7 @@ export function GallerySection() {
                 <div
                   key={`${logicalIndex}-${isClone ? "clone" : "main"}`}
                   aria-hidden={isClone ? true : undefined}
-                  className="relative h-[52vh] min-h-[320px] max-h-[580px] sm:h-[58vh] md:h-[64vh] w-[84vw] sm:w-[66vw] md:w-[48vw] lg:w-[43vw] shrink-0 overflow-hidden rounded-2xl shadow-xl border border-neutral-200/60 dark:border-neutral-800"
+                  className="relative h-[38vh] min-h-[230px] max-h-[380px] sm:h-[48vh] sm:min-h-[300px] sm:max-h-[460px] md:h-[56vh] md:max-h-[520px] lg:h-[62vh] lg:max-h-[580px] w-[86vw] sm:w-[68vw] md:w-[50vw] lg:w-[43vw] shrink-0 overflow-hidden rounded-2xl shadow-xl border border-neutral-200/60 dark:border-neutral-800"
                 >
                   <Image
                     src={image.src || "/placeholder.svg"}

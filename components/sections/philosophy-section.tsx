@@ -98,7 +98,7 @@ export function PhilosophySection() {
                   Integration.
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-md mx-auto">
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-md mx-auto">
                 Starting with Bio-coal in the nineties, Radhe pursued continuous backward and forward vertical integration to meet industrial energy and environmental challenges.
               </p>
             </div>

@@ -127,7 +127,10 @@ export function TechnologySection() {
       if (!sectionRef.current) return;
 
       const rect = sectionRef.current.getBoundingClientRect();
-      const scrollableHeight = window.innerHeight * 2;
+      const stickyScrollSpan = textSectionRef.current
+        ? sectionRef.current.offsetHeight - textSectionRef.current.offsetHeight - window.innerHeight
+        : window.innerHeight * (window.innerWidth < 768 ? 1.2 : 2);
+      const scrollableHeight = Math.max(1, stickyScrollSpan);
       const scrolled = -rect.top;
       const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
 

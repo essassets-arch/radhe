@@ -82,16 +82,16 @@ export function BiomassGasificationPage({ onBackToHome }: BiomassGasificationPag
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
 
         {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs text-neutral-500 pb-5 border-b border-neutral-200 dark:border-neutral-800">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
           <button
             type="button"
             onClick={handleHomeClick}
-            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>
           </button>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
             <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Green Technologies</span>
@@ -426,43 +426,43 @@ export function BiomassGasificationPage({ onBackToHome }: BiomassGasificationPag
             </p>
           </div>
 
-          {/* Full Width Table */}
-          <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          {/* Full Width Responsive Table */}
+          <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
-                  <th className="py-3.5 px-6 font-semibold text-neutral-800 dark:text-neutral-200">
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold text-neutral-800 dark:text-neutral-200">
                     Parameter in legacy content
                   </th>
-                  <th className="py-3.5 px-6 font-semibold text-neutral-800 dark:text-neutral-200">
+                  <th className="py-3.5 px-4 sm:px-6 font-semibold text-neutral-800 dark:text-neutral-200">
                     Historical indicative value
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200">
                 <tr className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                  <td className="py-3 px-6">Carbon monoxide (CO)</td>
-                  <td className="py-3 px-6 font-mono font-medium">20 ± 2%</td>
+                  <td className="py-3 px-4 sm:px-6">Carbon monoxide (CO)</td>
+                  <td className="py-3 px-4 sm:px-6 font-mono font-medium">20 ± 2%</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                  <td className="py-3 px-6">Methane (CH₄)</td>
-                  <td className="py-3 px-6 font-mono font-medium">3 ± 1%</td>
+                  <td className="py-3 px-4 sm:px-6">Methane (CH₄)</td>
+                  <td className="py-3 px-4 sm:px-6 font-mono font-medium">3 ± 1%</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                  <td className="py-3 px-6">Hydrogen (H₂)</td>
-                  <td className="py-3 px-6 font-mono font-medium">18 ± 2%</td>
+                  <td className="py-3 px-4 sm:px-6">Hydrogen (H₂)</td>
+                  <td className="py-3 px-4 sm:px-6 font-mono font-medium">18 ± 2%</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                  <td className="py-3 px-6">Carbon dioxide (CO₂)</td>
-                  <td className="py-3 px-6 font-mono font-medium">6 ± 2%</td>
+                  <td className="py-3 px-4 sm:px-6">Carbon dioxide (CO₂)</td>
+                  <td className="py-3 px-4 sm:px-6 font-mono font-medium">6 ± 2%</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                  <td className="py-3 px-6">Nitrogen (N₂)</td>
-                  <td className="py-3 px-6 font-mono font-medium">50 ± 5% (balance, as stated in legacy content)</td>
+                  <td className="py-3 px-4 sm:px-6">Nitrogen (N₂)</td>
+                  <td className="py-3 px-4 sm:px-6 font-mono font-medium">50 ± 5% (balance, as stated in legacy content)</td>
                 </tr>
                 <tr className="bg-neutral-50 dark:bg-neutral-900/70 font-semibold border-t-2 border-neutral-200 dark:border-neutral-800">
-                  <td className="py-3.5 px-6">Calorific value</td>
-                  <td className="py-3.5 px-6 font-mono text-[#008744]">Approximately 1,200–1,300 kcal/Nm³ (legacy reference)</td>
+                  <td className="py-3.5 px-4 sm:px-6">Calorific value</td>
+                  <td className="py-3.5 px-4 sm:px-6 font-mono text-[#008744]">Approximately 1,200–1,300 kcal/Nm³ (legacy reference)</td>
                 </tr>
               </tbody>
             </table>

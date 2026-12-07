@@ -122,7 +122,7 @@ export function GreenTechnologiesSection() {
       id="green-technologies"
       className="relative w-full bg-[#FBFBFA] dark:bg-[#070908] py-12 sm:py-20 md:py-28 lg:py-32 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
     >
-      <div className="w-full px-4 sm:px-8 md:px-14 lg:px-20 xl:px-24 2xl:px-28 space-y-8 sm:space-y-12 md:space-y-16">
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 space-y-8 sm:space-y-12 md:space-y-16">
 
         {/* Header Block */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-4 border-b border-neutral-200 dark:border-neutral-800">
@@ -164,8 +164,8 @@ export function GreenTechnologiesSection() {
           </div>
         </div>
 
-        {/* 8 Green Technologies Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
+        {/* 8 Green Technologies Grid (2 cols on 640px–1279px tablets/laptops, 4 cols at 1280px+) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 xl:gap-6 items-stretch">
           {greenTechnologies.map((tech) => {
             const Icon = tech.icon;
             const isInternal = tech.id === "biomass-gasification" || tech.id === "pyrolysis" || tech.id === "drying" || tech.id === "briquetting" || tech.id === "co-generation" || tech.id === "power-generation" || tech.id === "waste-heat-recovery" || tech.id === "fluidized-bed";
