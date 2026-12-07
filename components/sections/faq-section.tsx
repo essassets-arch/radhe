@@ -1,19 +1,19 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
+import { 
+  Accordion, 
+  AccordionContent, 
+  AccordionItem, 
+  AccordionTrigger 
 } from "@/components/ui/accordion";
-import {
-  HelpCircle,
-  Search,
-  MessageSquare,
-  PhoneCall,
-  Mail,
-  CheckCircle2,
+import { 
+  HelpCircle, 
+  Search, 
+  MessageSquare, 
+  PhoneCall, 
+  Mail, 
+  CheckCircle2, 
   ArrowRight
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
@@ -114,7 +114,7 @@ export function FaqSection({
       className="relative w-full py-16 sm:py-24 md:py-28 bg-[#FBFBFA] dark:bg-[#070908] border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
     >
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 space-y-10 sm:space-y-14">
-
+        
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-200 dark:border-neutral-800">
           <div className="max-w-3xl space-y-3">
@@ -170,10 +170,11 @@ export function FaqSection({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${isActive
+                className={`px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+                  isActive
                     ? "bg-[#008744] text-white shadow-sm shadow-[#008744]/30"
                     : "bg-white dark:bg-[#0F1310] text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:text-neutral-900 dark:hover:text-white"
-                  }`}
+                }`}
               >
                 {cat}
               </button>

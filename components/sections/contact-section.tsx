@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Send,
-  Phone,
-  Mail,
-  MapPin,
-  CheckCircle2,
-  Loader2,
+import { 
+  Send, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  CheckCircle2, 
+  Loader2, 
   Building2,
   User,
   MessageSquare,
@@ -50,12 +50,12 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
+    <section 
+      id="contact" 
       className="relative w-full bg-white dark:bg-[#070908] py-14 sm:py-20 md:py-28 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
     >
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 space-y-10 sm:space-y-12">
-
+        
         {/* Section Header */}
         <div className="max-w-3xl space-y-3.5">
           <SectionOverline>
@@ -76,7 +76,7 @@ export function ContactSection() {
 
         {/* Contact Grid: Info Cards + Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
+          
           {/* Left Column: Office & Contact Info (5 cols) */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6">
             {/* Info Card 1: Headquarters */}
@@ -113,14 +113,14 @@ export function ContactSection() {
                 <div className="space-y-1">
                   <h5 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Phone Support</h5>
                   <div>
-                    <a
-                      href="tel:+912812924294"
+                    <a 
+                      href="tel:+912812924294" 
                       className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors"
                     >
                       +91 281 2924294
                     </a>
-                    <a
-                      href="tel:+919909924294"
+                    <a 
+                      href="tel:+919909924294" 
                       className="block text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors mt-0.5"
                     >
                       +91 99099 24294
@@ -136,14 +136,14 @@ export function ContactSection() {
                 <div className="space-y-1">
                   <h5 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Email Inquiry</h5>
                   <div>
-                    <a
-                      href="mailto:info@radhegroup.com"
+                    <a 
+                      href="mailto:info@radhegroup.com" 
                       className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors truncate"
                     >
                       info@radhegroup.com
                     </a>
-                    <a
-                      href="mailto:sales@radhegroup.com"
+                    <a 
+                      href="mailto:sales@radhegroup.com" 
                       className="block text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors truncate mt-0.5"
                     >
                       sales@radhegroup.com
