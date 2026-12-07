@@ -3,11 +3,11 @@
 import { useState, useEffect, useMemo } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { articlesData, BlogPost } from "@/data/blog-posts";
-import { 
-  ArrowLeft, 
-  ChevronRight, 
-  Search, 
-  ArrowRight, 
+import {
+  ArrowLeft,
+  ChevronRight,
+  Search,
+  ArrowRight,
   X,
   Phone,
   Mail
@@ -85,7 +85,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-      
+
       {/* Full Width Wrapper */}
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-12 sm:space-y-16">
 
@@ -154,7 +154,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
 
         {/* Filter and Search Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          
+
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {categoryList.map((cat) => {
@@ -164,11 +164,10 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                      : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent hover:border-neutral-200 dark:border-neutral-800"
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${isActive
+                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+                    : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent hover:border-neutral-200 dark:border-neutral-800"
+                    }`}
                 >
                   {cat}
                 </button>
