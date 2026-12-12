@@ -6,8 +6,10 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger
+  AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SectionOverline } from "@/components/ui/section-overline";
+import { navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -18,501 +20,652 @@ import {
   FlaskConical,
   Factory,
   Flame,
-  Layers,
-  ShieldAlert,
-  Info,
-  HelpCircle,
-  Cpu
+  Gauge,
+  Recycle,
+  TrendingDown,
+  ShieldCheck,
+  Building2,
+  Zap,
 } from "lucide-react";
-import { SectionOverline } from "@/components/ui/section-overline";
 
 interface COGenerationPageProps {
   onBackToHome?: () => void;
 }
 
-const coFaqs = [
+const PROCESS_STEPS = [
   {
-    question: "What is a CO gas generation plant?",
-    answer:
-      "A CO gas generation plant is a system intended to produce a gas stream containing carbon monoxide. The production route and final purity depend on process design. Gasification commonly produces syngas containing both CO and hydrogen, rather than pure CO directly.",
+    step: "01",
+    title: "Fuel Feeding",
+    desc: "Suitable solid fuels, such as coal or biomass, are introduced into the gasification system.",
   },
   {
-    question: "Can carbon monoxide be produced from gasification?",
-    answer:
-      "Yes. Carbon monoxide can be a component of syngas produced by gasification. The resulting composition depends on the feedstock, gasifying medium and operating conditions.",
+    step: "02",
+    title: "Controlled Oxygen Supply",
+    desc: "Oxygen-enriched air or pure oxygen is supplied in carefully controlled quantities.",
   },
   {
-    question: "What is syngas cleaning?",
-    answer:
-      "Syngas cleaning is the treatment of raw synthesis gas to remove or reduce particulates, tar, condensable compounds and other contaminants to meet downstream process requirements.",
+    step: "03",
+    title: "Thermochemical Conversion",
+    desc: "Fuel undergoes partial oxidation and gasification reactions at elevated temperatures.",
   },
   {
-    question: "Why is tar removal from syngas important?",
-    answer:
-      "Tar can condense and form deposits in pipes and equipment. Appropriate tar management helps protect downstream equipment and supports reliable operation.",
+    step: "04",
+    title: "Syngas Generation",
+    desc: "The process produces a gaseous mixture primarily containing carbon monoxide (CO) and hydrogen (H₂).",
   },
   {
-    question: "Does syngas generation produce pure CO gas?",
-    answer:
-      "Not necessarily. Syngas generally contains a mixture of gases, often including CO and H₂. Producing pure CO normally requires a specifically designed separation or purification process and verified product-quality controls.",
+    step: "05",
+    title: "Gas Handling",
+    desc: "The generated hot gas is collected and routed through the required gas-handling and conditioning systems.",
   },
   {
-    question: "What information is needed to select a gas purification system?",
+    step: "06",
+    title: "Industrial Utilization",
+    desc: "The syngas is supplied to suitable industrial applications for heating, chemical reactions, or reduction processes.",
+  },
+];
+
+const KEY_FEATURES = [
+  "Advanced thermochemical conversion technology.",
+  "Controlled partial oxidation process.",
+  "Utilization of oxygen-enriched air or pure oxygen.",
+  "Designed for coal and suitable biomass feedstocks.",
+  "Medium-heating-value syngas generation.",
+  "Typical calorific value of 2,000–2,200 kcal/Nm³.",
+  "Carbon monoxide and hydrogen-rich gas production.",
+  "Suitable for industrial heating and chemical processing applications.",
+  "Potential utilization of hot syngas for direct thermal applications.",
+  "Designed for industrial gas generation requirements.",
+];
+
+const INDUSTRIAL_APPLICATIONS = [
+  {
+    title: "Phosgene Manufacturing",
+    desc: "Carbon monoxide is used as a chemical feedstock in phosgene production.",
+  },
+  {
+    title: "Chemical Industries",
+    desc: "Syngas can serve as a feedstock for selected chemical synthesis and industrial processes.",
+  },
+  {
+    title: "Reduction Processes",
+    desc: "Carbon monoxide can act as a reducing agent in suitable metallurgical applications.",
+  },
+  {
+    title: "Alcohol Synthesis",
+    desc: "Carbon monoxide and hydrogen mixtures can be used in selected synthesis processes.",
+  },
+  {
+    title: "Pesticide Manufacturing",
+    desc: "Applicable to chemical manufacturing processes that require carbon monoxide as a feedstock.",
+  },
+  {
+    title: "Industrial Furnaces and Kilns",
+    desc: "Syngas can provide thermal energy for suitable industrial heating applications.",
+  },
+  {
+    title: "Dryers and Rolling Mills",
+    desc: "Hot syngas can be utilized in compatible industrial heating systems.",
+  },
+  {
+    title: "Heat Treatment Equipment",
+    desc: "Syngas can be used in appropriately designed combustion systems.",
+  },
+];
+
+const ECONOMIC_ADVANTAGES = [
+  {
+    title: "Higher Calorific Value",
+    desc: "Designed to produce syngas with a typical calorific value of 2,000–2,200 kcal/Nm³.",
+    icon: Flame,
+    color: "#E31E24",
+  },
+  {
+    title: "Alternative Fuel Utilization",
+    desc: "Enables the use of suitable coal and biomass resources.",
+    icon: Recycle,
+    color: "#008744",
+  },
+  {
+    title: "Industrial Gas Generation",
+    desc: "Provides an option for industries requiring carbon monoxide-rich gas.",
+    icon: Factory,
+    color: "#0284C7",
+  },
+  {
+    title: "Chemical Process Applications",
+    desc: "Supports applications requiring syngas as a chemical feedstock or reducing agent.",
+    icon: FlaskConical,
+    color: "#F37021",
+  },
+  {
+    title: "Thermal Energy Utilization",
+    desc: "Hot syngas can be utilized directly in compatible industrial heating applications.",
+    icon: Zap,
+    color: "#008744",
+  },
+  {
+    title: "Fuel Cost Optimization",
+    desc: "Offers the potential to reduce dependence on conventional industrial fuels, depending on feedstock and operating economics.",
+    icon: TrendingDown,
+    color: "#0284C7",
+  },
+];
+
+const SYSTEM_SPECS = [
+  { label: "Technology", value: "Synmaxx CO Generation System" },
+  { label: "Developer", value: "Radhe Renewable Energy Development Pvt. Ltd." },
+  { label: "Feedstock", value: "Suitable coal and biomass" },
+  { label: "Oxidizing Medium", value: "Oxygen-enriched air or pure oxygen" },
+  { label: "Generated Gas", value: "Carbon monoxide (CO) and hydrogen (H₂)-rich syngas" },
+  { label: "Typical Calorific Value", value: "2,000–2,200 kcal/Nm³" },
+];
+
+const CO_FAQS = [
+  {
+    question: "1. What is CO (Carbon Monoxide) Generation Technology?",
     answer:
-      "Important inputs include raw-gas composition, flow rate, temperature, pressure, contaminant levels, required outlet quality and intended downstream application.",
+      "CO Generation Technology is a thermochemical process that produces carbon monoxide-rich synthesis gas from suitable solid fuels such as coal and biomass. The process uses controlled partial oxidation with oxygen-enriched air or pure oxygen.",
+  },
+  {
+    question: "2. What is Synmaxx technology?",
+    answer:
+      "Synmaxx is an advanced CO generation system developed by Radhe Renewable Energy Development Pvt. Ltd. It converts suitable solid fuels into medium-heating-value syngas containing carbon monoxide and hydrogen, with a typical calorific value of 2,000–2,200 kcal/Nm³.",
+  },
+  {
+    question: "3. What are the major industrial applications of Synmaxx?",
+    answer:
+      "Synmaxx syngas can be used in chemical manufacturing, phosgene production, reduction processes, selected synthesis applications, industrial furnaces, kilns, dryers, rolling mills, and other compatible thermal processing systems.",
+  },
+  {
+    question: "4. What fuels can be used in Synmaxx CO Generation Technology?",
+    answer:
+      "The system is designed to utilize suitable solid fuels, including coal and biomass. The selection of feedstock depends on its composition, moisture content, ash characteristics, and the required syngas quality.",
+  },
+  {
+    question: "5. What is the calorific value of syngas produced by Synmaxx?",
+    answer:
+      "Synmaxx is designed to generate medium-heating-value syngas with a typical calorific value of approximately 2,000–2,200 kcal/Nm³. Actual values depend on feedstock characteristics, oxygen enrichment, and operating conditions.",
   },
 ];
 
 export function COGenerationPage({ onBackToHome }: COGenerationPageProps) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    document.title = "CO Generation Technology & Carbon Monoxide Plant | Radhe Group";
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement("meta");
+      metaDesc.setAttribute("name", "description");
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute(
+      "content",
+      "Discover Synmaxx CO Generation Technology by Radhe Group. Generate carbon monoxide-rich syngas from coal and biomass for industrial and chemical applications."
+    );
   }, []);
 
   const openContact = () => {
-    if (typeof window !== "undefined") {
-      window.location.hash = "#contact";
-      window.dispatchEvent(new CustomEvent("open-contact-modal"));
-    }
+    openContactModal();
   };
 
   const handleHomeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (onBackToHome) {
-      e.preventDefault();
       onBackToHome();
     } else {
-      window.location.hash = "#";
-      window.location.pathname = "/";
+      navigateToRoute("home");
     }
   };
 
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-
-      {/* Full Width Wrapper */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
-
-        {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
+    <div className="w-full min-h-screen bg-white dark:bg-[#070908] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
+      {/* Main Container */}
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-6 sm:py-10 space-y-16 sm:space-y-22 md:space-y-24">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 border-b border-neutral-200 dark:border-neutral-800"
+        >
           <button
             type="button"
             onClick={handleHomeClick}
             className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#008744]" />
             <span>Back to Home</span>
           </button>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
+            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>
+              Home
+            </span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
-            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Green Technologies</span>
+            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>
+              Green Technologies
+            </span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
-            <span className="text-neutral-900 dark:text-white font-medium">CO Generation Technology</span>
+            <span className="text-neutral-900 dark:text-white font-semibold">
+              CO (Carbon Monoxide) Generation Technology
+            </span>
           </div>
         </nav>
 
-        {/* SECTION 1: HEADER & OVERVIEW */}
-        <header className="space-y-6">
+        {/* SECTION 1: HERO & SYNMAXX OVERVIEW */}
+        <header className="space-y-6 lg:space-y-8">
           <SectionOverline tone="red">
-            Synthesis Gas & Clean Fuel &middot; Radhe Renewable Energy Development Pvt. Ltd.
+            Synmaxx – Advanced Carbon Monoxide (CO) Generation Technology
           </SectionOverline>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-8 space-y-5">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Industrial CO Gas Generation and Syngas Solutions by Synmaxx
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-black tracking-tight text-neutral-950 dark:text-white leading-[1.08]">
+                CO (Carbon Monoxide){" "}
+                <span className="bg-gradient-to-r from-[#E31E24] via-[#F37021] to-[#008744] bg-clip-text text-transparent">
+                  Generation Technology
+                </span>
               </h1>
-              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-4xl">
-                Synmaxx is an advanced thermochemical conversion system developed by Radhe Renewable Energy Development Pvt. Ltd. It is designed to convert suitable carbon-based feedstocks into synthesis gas (syngas) through a controlled gasification process. Depending on the feedstock, operating conditions and system configuration, the resulting gas can contain carbon monoxide (CO), hydrogen (H₂) and other constituents. Synmaxx can be considered for industrial applications where a combustible or process gas is required.
-              </p>
+
+              <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                <p>
+                  <strong className="text-neutral-950 dark:text-white font-semibold">Synmaxx</strong> is an advanced gas generation system developed by Radhe Renewable Energy Development Pvt. Ltd. It is designed to produce carbon monoxide (CO) and hydrogen (H<sub>2</sub>) through a controlled thermochemical conversion process using oxygen-enriched air or pure oxygen.
+                </p>
+                <p>
+                  The Synmaxx technology converts solid fuels such as biomass and coal into medium-heating-value (MHV) synthesis gas, commonly known as <strong className="text-neutral-950 dark:text-white font-semibold">Syngas</strong>. The process is designed to deliver a calorific value of approximately <strong className="text-neutral-950 dark:text-white font-semibold">2,000–2,200 kcal/Nm³</strong>, depending on the fuel composition and operating conditions.
+                </p>
+                <p>
+                  Unlike conventional combustion systems, Synmaxx operates through controlled partial oxidation, allowing the feedstock to undergo thermochemical conversion rather than complete combustion. This produces a gaseous fuel rich in carbon monoxide and hydrogen, suitable for various industrial heating and chemical processing applications.
+                </p>
+                <p className="text-neutral-600 dark:text-neutral-400">
+                  The generated syngas can be utilized as a fuel, reducing agent, or chemical feedstock in industries requiring controlled gas composition and thermal energy.
+                </p>
+              </div>
             </div>
 
-            {/* Consultation Card */}
-            <div className="lg:col-span-4 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 space-y-4 shadow-xs">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#008744]">
-                <Cpu className="h-4 w-4" />
-                <span>Synmaxx System Consultation</span>
+            {/* Right Technical Snapshot Card */}
+            <aside className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/50 space-y-5 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  Synmaxx Snapshot
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#E31E24]">
+                  <FlaskConical className="h-3.5 w-3.5" /> MHV Syngas
+                </span>
               </div>
-              <h3 className="text-base font-bold text-neutral-900 dark:text-white">
-                Project Feasibility & Sizing
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Connect with Radhe engineering specialists to evaluate feedstock compatibility, target CO:H₂ ratio, and gas purification scope.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
+                  <div className="text-base sm:text-lg font-black text-[#E31E24] leading-tight whitespace-nowrap">
+                    2,000–2,200
+                  </div>
+                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                    kcal/Nm³ Typical CV
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
+                  <div className="text-lg sm:text-xl font-black text-[#008744] leading-tight">
+                    CO + H<sub>2</sub>
+                  </div>
+                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                    Rich Syngas Output
+                  </div>
+                </div>
+              </div>
+
+              <ul className="space-y-2 text-xs text-neutral-700 dark:text-neutral-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#E31E24] shrink-0" />
+                  <span>Oxygen-Enriched Air or Pure Oxygen</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#008744] shrink-0" />
+                  <span>Controlled Partial Oxidation Process</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0" />
+                  <span>Chemical Feedstock &amp; Thermal Fuel</span>
+                </li>
+              </ul>
+
+              <div className="pt-2 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={openContact}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer text-center"
+                  className="w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md shadow-emerald-700/20 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  Discuss Syngas Project
+                  <span>Request Synmaxx Consultation</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <a
-                  href="tel:+912812924294"
-                  className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-center transition-colors inline-flex items-center justify-center gap-1.5"
+                  href="tel:+919904999644"
+                  className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-center transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#008744]" />
-                  <span>+91 281 2924294</span>
+                  <span>+91 99049 99644</span>
                 </a>
               </div>
-            </div>
+            </aside>
           </div>
         </header>
 
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 2: WHAT IS SYNMAXX SYNGAS GENERATION TECHNOLOGY? */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Thermochemical Conversion
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              What Is Synmaxx Syngas Generation Technology?
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              <p>
-                Gasification is a thermochemical process in which a carbon-containing feedstock is converted at elevated temperatures with a controlled amount of oxygen, air, steam or a combination of gasifying agents. Unlike complete combustion, gasification limits the oxidant available so that the feedstock is converted primarily into a gas mixture rather than being fully burned. This mixture is commonly called syngas.
-              </p>
-              <p>
-                Through precise thermodynamic control of gasification zones, Synmaxx dissociates complex carbon structures into elemental gaseous fuels. The resulting synthetic gas delivers flexible combustible and chemical potential across diverse thermal and process industries.
-              </p>
-            </div>
-
-            {/* Engineering Callout */}
-            <div className="lg:col-span-4 p-5 sm:p-6 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-3">
-              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">
-                <Info className="h-4 w-4 shrink-0" />
-                <span>Heating Value Verification</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                The original Synmaxx description states a syngas heating value of approximately <span className="font-semibold text-neutral-900 dark:text-white">2,000–2,200 kcal/Nm³</span>. Actual gas composition and heating value depend on feedstock, gasifying medium, operating conditions and measurement basis. Confirm this range with current engineering data before publishing it as a guaranteed specification.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 3: CARBON MONOXIDE PRODUCTION FROM GASIFICATION */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Gasification Chemistry
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Carbon Monoxide Production from Gasification
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              <p>
-                Carbon monoxide is one of the key components that may be present in syngas produced through gasification. In industrial systems, the CO-to-H₂ ratio and overall gas quality depend on feedstock characteristics, process design and operating parameters. Where an application requires a specific carbon monoxide concentration, the process may need additional gas conditioning, separation or purification stages.
-              </p>
-              <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                  Key Syngas Components from Gasification:
-                </h4>
-                <ul className="grid grid-cols-2 gap-2 text-xs text-neutral-600 dark:text-neutral-400">
-                  <li className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E31E24]" />
-                    <span>Carbon Monoxide (CO)</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]" />
-                    <span>Hydrogen (H₂)</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#008744]" />
-                    <span>Methane (CH₄)</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
-                    <span>Nitrogen / Trace Gas</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Critical Distinction Advisory */}
-            <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-sky-500/10 border border-sky-500/25 space-y-3">
-              <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-bold text-xs uppercase tracking-wider">
-                <ShieldAlert className="h-4 w-4 shrink-0" />
-                <span>Important Engineering Distinction</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                It is important to distinguish syngas generation from pure carbon monoxide production. A gasification unit that produces a CO-and-H₂ mixture does not automatically produce pure CO gas. If the project requires high-purity carbon monoxide, the required purity, allowable impurities, flow rate and downstream process specifications should be established during engineering evaluation.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 4: SYNGAS CLEANING AND GAS PURIFICATION */}
+        {/* SECTION 2: HOW DOES SYNMAXX CO GENERATION TECHNOLOGY WORK? */}
         <section className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Gas Conditioning
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Syngas Cleaning and Gas Purification
+          <div className="max-w-4xl space-y-3">
+            <SectionOverline>Controlled Partial Oxidation</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              How Does Synmaxx CO Generation Technology Work?
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-4xl leading-relaxed">
-              Gas cleaning may be required to condition raw syngas for a particular industrial process. Depending on the feedstock and intended use, treatment can include particulate removal, cooling, tar management, condensate handling and removal of other contaminants. The appropriate gas purification system must be selected according to measured raw-gas composition and downstream equipment or reaction requirements.
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Synmaxx operates on the principle of thermochemical conversion through controlled partial oxidation. In a conventional combustion system, fuel reacts with excess oxygen to produce heat through complete combustion. However, in Synmaxx technology, the oxygen supply is carefully regulated so that only a portion of the feedstock undergoes complete oxidation—releasing the heat required to drive thermal decomposition and gasification of the remaining carbonaceous material.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* H3 Tar Removal */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/30 space-y-3.5 shadow-xs">
-              <div className="h-10 w-10 rounded-xl bg-[#F37021]/10 text-[#F37021] flex items-center justify-center">
-                <Flame className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-                Tar Removal from Syngas
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Tar and condensable compounds can create deposits, blockages or operating issues in downstream equipment if they are not managed. Tar removal from syngas may involve cooling and condensation, filtration, scrubbing or other treatment methods selected for the specific gas and application. The suitable method should be confirmed through process design and gas analysis.
-              </p>
-            </div>
-
-            {/* H3 Producer Gas Cleaning */}
-            <div className="p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/30 space-y-3.5 shadow-xs">
-              <div className="h-10 w-10 rounded-xl bg-[#008744]/10 text-[#008744] flex items-center justify-center">
-                <Layers className="h-5 w-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-white">
-                Producer Gas Cleaning
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Producer gas cleaning and syngas cleaning are important when gas is used in burners, furnaces, kilns, engines or other industrial equipment. The required cleaning level varies by application; therefore, the gas treatment train should be designed around operating temperature, pressure, gas composition, contaminant limits and end-use requirements.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 5: INDUSTRIAL APPLICATIONS OF SYNGAS AND CARBON MONOXIDE */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Deployment Sectors
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Industrial Applications of Syngas and Carbon Monoxide
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-4xl leading-relaxed">
-              Depending on gas quality and final system design, syngas can be evaluated for thermal applications such as furnaces, kilns and dryers, or for selected process applications that use reducing gases or synthesis gas. Potential application areas mentioned in the legacy Synmaxx content include iron-ore reduction and chemical processing.
-            </p>
-          </div>
-
-          {/* 4 Application Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#008744]">APPLICATION 01</div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">Thermal & Heating Duties</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Replaces high-cost imported liquid fuels in industrial furnaces, kilns, and thermal dryers with uniform calorific delivery.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">APPLICATION 02</div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">Iron-Ore Direct Reduction</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Utilizes the strong thermodynamic reducing potential of CO and H₂ mixtures for direct reduction processes in metallurgy.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F37021]">APPLICATION 03</div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">Chemical Processing</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Supplies synthesis gas as intermediate chemical feedstocks for specialized manufacturing and organic synthesis routes.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E31E24]">APPLICATION 04</div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">Conditioned Syngas Trains</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Engineered for downstream synthesis requiring specific gas cleanliness, controlled pressure, and measured moisture limits.
-              </p>
-            </div>
-          </div>
-
-          {/* Phosgene & High Purity Advisory Callout */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-rose-500/10 border border-rose-500/25 space-y-3">
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-xs uppercase tracking-wider">
-              <ShieldAlert className="h-4 w-4 shrink-0" />
-              <span>Specialised Process Engineering Advisory</span>
-            </div>
-            <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              The legacy page also identifies the phosgene industry and industries requiring high-purity CO. These applications require stringent gas-quality controls and specialised process engineering. Do not imply that Synmaxx supplies phosgene or guarantees pure CO unless the complete downstream separation, purification, safety and quality systems have been validated for that purpose.
-            </p>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 6: WHY EVALUATE SYNMAXX */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Technical Merits
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Why Evaluate Synmaxx for Your Industrial Gas Requirement?
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">
-                Thermochemical Conversion
-              </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Thermochemical conversion approach for suitable carbon-based feedstocks.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">
-                CO & H₂ Generation Potential
-              </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Potential to generate syngas containing carbon monoxide and hydrogen.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">
-                Duty-Aligned Configuration
-              </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                System configuration can be evaluated against the required gas composition and industrial duty.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">
-                Custom Gas Conditioning
-              </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Gas conditioning and cleaning requirements can be assessed based on feedstock and end-use specifications.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 space-y-3 md:col-span-2 lg:col-span-2">
-              <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <h4 className="text-base font-bold text-neutral-900 dark:text-white">
-                Application-Led Technical Assessment
-              </h4>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Application-led technical discussions to help determine whether gasification, additional purification or another process is appropriate.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 7: PLAN A PROJECT */}
-        <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-emerald-900 via-[#004D25] to-[#01351A] text-white space-y-6 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-          <SectionOverline tone="light" theme="inverse">
-            Turnkey Engineering Assessment
-          </SectionOverline>
-
-          <div className="max-w-3xl space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-              Plan a Syngas Generation or Gas Purification Project
-            </h2>
-            <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
-              Every industrial gas project has different requirements. To evaluate a Synmaxx application, share your feedstock type, required gas flow rate, target gas composition, operating conditions, intended application and any specified purity or contaminant limits. Radhe can then assess the process requirements and clarify whether gasification alone or additional gas cleaning and purification equipment is needed.
-            </p>
-            <p className="text-xs sm:text-sm text-emerald-200 font-semibold pt-1">
-              Contact Radhe Renewable Energy Development Pvt. Ltd. to discuss your industrial syngas generation and gas treatment requirements.
-            </p>
-          </div>
-
-          <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
-            <button
-              type="button"
-              onClick={openContact}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-emerald-950 hover:bg-emerald-50 active:scale-95 transition-all shadow-lg cursor-pointer"
-            >
-              <span>Submit Project Requirements</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <a
-              href="mailto:info@radhegroup.com"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-all text-center"
-            >
-              <Mail className="h-4 w-4" />
-              <span>info@radhegroup.com</span>
-            </a>
-          </div>
-        </section>
-
-        {/* SECTION 8: FAQS */}
-        <section id="co-faqs" className="space-y-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#008744]">
-            <HelpCircle className="h-4 w-4" />
-            <span>Frequently Asked Questions</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            Answers to Common Technical Questions
-          </h2>
-
-          <Accordion type="single" collapsible defaultValue="faq-0" className="space-y-3.5">
-            {coFaqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`faq-${index}`}
-                className="border border-neutral-200 dark:border-neutral-800 rounded-2xl bg-white dark:bg-[#0B0E0C] shadow-xs px-5 sm:px-6 transition-all hover:border-neutral-300 dark:hover:border-neutral-700 overflow-hidden"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 space-y-2.5 hover:border-[#E31E24]/40 transition-colors"
               >
-                <AccordionTrigger className="py-4 sm:py-5 hover:no-underline group">
-                  <div className="flex items-start gap-3 sm:gap-4 text-left pr-2">
-                    <span className="shrink-0 text-xs font-mono font-bold text-[#008744] bg-[#008744]/10 rounded-lg px-2.5 py-1 mt-0.5 border border-[#008744]/20">
-                      0{index + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white group-hover:text-[#008744] transition-colors leading-snug">
-                      {faq.question}
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm leading-relaxed pl-10 sm:pl-12 pr-2 pb-5 border-t border-neutral-100 dark:border-neutral-800/80 pt-3">
-                  <p>{faq.answer}</p>
-                </AccordionContent>
-              </AccordionItem>
+                <span className="inline-block text-xs font-mono font-bold text-[#E31E24] bg-red-50 dark:bg-red-950/50 px-2.5 py-1 rounded-md">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
             ))}
-          </Accordion>
+          </div>
+
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800">
+            <strong className="text-neutral-900 dark:text-white">Ash Separation:</strong> Non-carbonaceous materials present in the feedstock are separated as ash and removed through the designated ash-handling system.
+          </p>
         </section>
 
+        {/* SECTION 3: KEY FEATURES & WHY CHOOSE SYNMAXX */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Key Features (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 space-y-5 shadow-xs">
+            <div className="space-y-2">
+              <SectionOverline>Core Capabilities</SectionOverline>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-neutral-950 dark:text-white">
+                Key Features of Synmaxx Technology
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {KEY_FEATURES.map((feature) => (
+                <div
+                  key={feature}
+                  className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-[#008744] shrink-0 mt-0.5" />
+                  <span className="leading-snug">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Why Choose Synmaxx (5 cols) */}
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-neutral-950 text-white border border-neutral-800 flex flex-col justify-between space-y-6 shadow-xl">
+            <div className="space-y-4">
+              <SectionOverline tone="light" theme="inverse">
+                Radhe Engineering Advantage
+              </SectionOverline>
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Why Choose Synmaxx by Radhe Group?
+              </h2>
+              <div className="space-y-3.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                <p>
+                  Synmaxx represents Radhe Renewable Energy Development Pvt. Ltd.'s approach to advanced thermochemical conversion and industrial gas generation.
+                </p>
+                <p>
+                  The technology is designed to meet industrial requirements where conventional producer gas may not provide the desired calorific value or gas composition.
+                </p>
+                <p>
+                  By combining controlled oxygen enrichment, partial oxidation, and thermochemical conversion, Synmaxx provides an industrial solution for generating medium-heating-value syngas for suitable chemical and thermal applications.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-neutral-800 flex items-center justify-between text-xs">
+              <span className="font-mono font-bold text-emerald-400">2,000–2,200 kcal/Nm³</span>
+              <span className="text-neutral-400">Medium-Heating-Value Syngas</span>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: INDUSTRIAL APPLICATIONS OF CO GENERATION TECHNOLOGY */}
+        <section className="p-6 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-6">
+          <div className="max-w-3xl space-y-2.5">
+            <SectionOverline>Sector Utilization</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Industrial Applications of CO Generation Technology
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              The syngas generated through Synmaxx technology can be utilized across industries requiring carbon monoxide, hydrogen, or medium-heating-value gaseous fuel.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {INDUSTRIAL_APPLICATIONS.map((app, idx) => (
+              <div
+                key={app.title}
+                className="group p-5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 shadow-xs hover:border-[#008744]/50 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <Gauge className="h-4 w-4 text-[#E31E24]" />
+                  <span className="text-[10px] font-mono font-bold text-neutral-400">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors">
+                  {app.title}
+                </h3>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {app.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 5: ECONOMIC AND INDUSTRIAL ADVANTAGES */}
+        <section className="space-y-8">
+          <div className="max-w-3xl space-y-2.5">
+            <SectionOverline>Operational Value</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Economic and Industrial Advantages
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Synmaxx technology offers an alternative approach to industrial gas generation by converting suitable solid fuels into useful synthesis gas.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ECONOMIC_ADVANTAGES.map((adv) => {
+              const Icon = adv.icon;
+              return (
+                <div
+                  key={adv.title}
+                  className="group p-6 rounded-2xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#008744]/40"
+                >
+                  <div
+                    className="h-10 w-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${adv.color}15`, color: adv.color }}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors">
+                    {adv.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {adv.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 6: OUR CO GENERATION TECHNOLOGY & ESTEEMED CLIENT */}
+        <section className="space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <SectionOverline>System Specifications &amp; Reference</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Our CO Generation Technology
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            {/* Plant Visual */}
+            <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-sm flex flex-col">
+              <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] overflow-hidden">
+                <img
+                  src="/images/tech/co-generation.jpg"
+                  alt="Synmaxx CO Generation Plant installation by Radhe Renewable Energy Development Pvt. Ltd."
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="px-5 py-3.5 bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-neutral-900 dark:text-white">
+                  Synmaxx CO Generation Plant
+                </span>
+                <span className="font-mono text-[#008744] font-semibold">
+                  Oxygen-Enriched / Pure O<sub>2</sub>
+                </span>
+              </div>
+            </div>
+
+            {/* Specs + Esteemed Client */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+              <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 overflow-hidden shadow-xs">
+                <dl className="divide-y divide-neutral-200 dark:divide-neutral-800 text-xs sm:text-sm">
+                  {SYSTEM_SPECS.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5 hover:bg-neutral-50/70 dark:hover:bg-neutral-900/40"
+                    >
+                      <dt className="sm:col-span-5 font-bold text-neutral-600 dark:text-neutral-400">
+                        {spec.label}
+                      </dt>
+                      <dd className="sm:col-span-7 font-semibold text-neutral-950 dark:text-white">
+                        {spec.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {/* Esteemed Client Card */}
+              <div className="p-5 sm:p-6 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/60 dark:from-emerald-950/40 dark:via-neutral-900 dark:to-neutral-900 flex items-center justify-between gap-4 shadow-xs">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-xl bg-[#008744] text-white flex items-center justify-center shadow-md shrink-0">
+                    <Building2 className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#008744]">
+                      Our Esteemed Client
+                    </div>
+                    <div className="text-lg sm:text-xl font-black text-neutral-950 dark:text-white leading-tight">
+                      Paushak Limited
+                    </div>
+                    <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
+                      Client of Radhe Group's CO Generation Technology
+                    </div>
+                  </div>
+                </div>
+                <span className="hidden sm:inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white dark:bg-neutral-950 text-[#008744] border border-emerald-200 dark:border-emerald-800 shrink-0">
+                  Industrial Reference
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Industrial Safety & Quality Verification Note */}
+          <div className="p-4 sm:p-5 rounded-xl bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 flex items-start gap-3 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <ShieldCheck className="h-4.5 w-4.5 text-[#008744] shrink-0 mt-0.5" />
+            <p>
+              <strong className="text-neutral-900 dark:text-white">Process Safety &amp; Gas Quality Engineering:</strong> Because carbon monoxide is a toxic industrial gas, all Synmaxx installations are engineered with gas-tight piping, ventilation provisions, continuous CO monitoring, leak detection, and automated emergency shutdown safeguards. Applications requiring high-purity CO incorporate dedicated downstream gas purification and quality verification matched to plant specifications.
+            </p>
+          </div>
+        </section>
+
+        {/* SECTION 7: FREQUENTLY ASKED QUESTIONS (5 QUESTIONS) */}
+        <section id="faq" className="space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <SectionOverline>Common Questions</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/40 px-5 sm:px-8">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-0"
+              className="divide-y divide-neutral-200 dark:divide-neutral-800"
+            >
+              {CO_FAQS.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`item-${index}`} className="border-none py-1">
+                  <AccordionTrigger className="text-left py-4 text-sm sm:text-base font-semibold text-neutral-900 dark:text-white hover:text-[#008744] hover:no-underline cursor-pointer">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pb-4">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* SECTION 8: BOTTOM CTA */}
+        <section className="pb-4">
+          <div className="relative p-8 sm:p-12 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 overflow-hidden space-y-6">
+            <div className="space-y-3 max-w-3xl">
+              <SectionOverline>Synmaxx Industrial Gas Systems</SectionOverline>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white leading-tight">
+                Evaluate Synmaxx CO Generation for Your Facility
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Looking for medium-heating-value syngas or carbon monoxide-rich gas for chemical manufacturing, metallurgical reduction, or industrial heating? Connect with Radhe Renewable Energy Development Pvt. Ltd. to review feedstock suitability, gas specifications, and custom plant engineering.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onClick={openContact}
+                className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md shadow-emerald-700/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+              >
+                <span>Contact Our Engineering Team</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href="tel:+919904999644"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] transition-colors py-2.5 px-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#008744]" />
+                <span>+91 99049 99644</span>
+              </a>
+              <a
+                href="mailto:info@radhegroup.com"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] transition-colors py-2.5 px-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#F37021]" />
+                <span>info@radhegroup.com</span>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* Footer Component */}
+      {/* Global Footer */}
       <FooterSection />
     </div>
   );

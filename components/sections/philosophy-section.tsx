@@ -130,7 +130,7 @@ export function PhilosophySection() {
                 }
               >
                 <Image
-                  src="./images/biomass-roots.jpg"
+                  src="/images/biomass-roots.jpg"
                   alt="Biomass briquetting and bio-coal roots"
                   fill
                   className="object-cover"
@@ -159,7 +159,7 @@ export function PhilosophySection() {
                 }
               >
                 <Image
-                  src="./images/gasification-clean-tech.jpg"
+                  src="/images/gasification-clean-tech.jpg"
                   alt="Industrial gasification and clean tech"
                   fill
                   className="object-cover"

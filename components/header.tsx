@@ -1,29 +1,49 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "@/components/ui/link";
 import { ChevronDown, Menu, X, Phone, ArrowRight } from "lucide-react";
+import { ROUTE_PATHS, navigateToRoute, openContactModal } from "@/lib/routes";
 
 interface DropdownItem {
   label: string;
   href: string;
+  badge?: string;
+  desc?: string;
+  accentColor?: string;
 }
 
 const greenTechnologiesDropdown: DropdownItem[] = [
-  { label: "Biomass / Coal Gasification", href: "#biomass-gasification" },
-  { label: "Waste Tyre / Waste Plastic Recycling Pyrolysis Process", href: "#pyrolysis" },
-  { label: "Drying Technology", href: "#drying" },
-  { label: "Biomass Briquetting Technology", href: "#briquetting" },
-  { label: "CO (Carbon Monoxide) Generation Technology", href: "#co-generation" },
-  { label: "Power Generation (Gasification to Engine)", href: "#power-generation" },
-  { label: "Waste Heat Recovery (Heat Pipe Base)", href: "#waste-heat-recovery" },
-  { label: "Fluidized Bed Hot Air Generators", href: "#fluidized-bed" },
+  { label: "Biomass / Coal Gasification", href: ROUTE_PATHS["biomass-gasification"] },
+  { label: "Waste Tyre / Waste Plastic Recycling Pyrolysis Process", href: ROUTE_PATHS["pyrolysis"] },
+  { label: "CO (Carbon Monoxide) Generation Technology", href: ROUTE_PATHS["co-generation"] },
+  { label: "Fluidized Bed Hot Air Generators", href: ROUTE_PATHS["fluidized-bed"] },
+  { label: "Drying Technology", href: ROUTE_PATHS["drying"] },
+  { label: "Power Generation (Gasification to Engine)", href: ROUTE_PATHS["power-generation"] },
+  { label: "Waste Heat Recovery (Heat Pipe Base)", href: ROUTE_PATHS["waste-heat-recovery"] },
+  { label: "Biomass Briquetting Technology", href: ROUTE_PATHS["briquetting"] },
 ];
 
 const groupOfCompaniesDropdown: DropdownItem[] = [
-  { label: "Radhe Renewable Energy Development Pvt. Ltd.", href: "#group-companies" },
-  { label: "Hi-Green Carbon Ltd.", href: "#group-companies" },
-  { label: "Hi-Mac Casting Pvt. Ltd.", href: "#group-companies" },
-  { label: "Hi-Can Industries Pvt. Ltd", href: "#group-companies" },
-  { label: "Vitagreen", href: "#group-companies" },
+  {
+    label: "Radhe Renewable Energy Development",
+    badge: "Technology Core",
+    desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
+    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
+    accentColor: "#008744",
+  },
+  {
+    label: "Hi-Green Carbon Ltd.",
+    badge: "Publicly Listed",
+    desc: "Pioneering continuous waste tyre recycling, recovered carbon black (rCB), and recovered fuel oil production with global export certifications.",
+    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
+    accentColor: "#F37021",
+  },
+  {
+    label: "Hi-Mac Casting Pvt. Ltd.",
+    badge: "Precision Metallurgy",
+    desc: "Manufacturing heavy-duty graded casting components and engineered machine parts for gasifiers, rotary kilns, and industrial machinery.",
+    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
+    accentColor: "#0284C7",
+  },
 ];
 
 interface NavLinkItem {
@@ -33,14 +53,12 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { label: "Home", href: "#" },
-  { label: "About Us", href: "#about" },
-  { label: "Green Technologies", href: "#green-technologies", dropdownKey: "green-tech" },
-  { label: "Group of Companies", href: "#group-companies", dropdownKey: "companies" },
-  { label: "Awards", href: "#awards" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "FAQs", href: "#faq" },
-  { label: "Blog", href: "#blog" },
+  { label: "Home", href: ROUTE_PATHS["home"] },
+  { label: "About Us", href: ROUTE_PATHS["about-us"] },
+  { label: "Green Technologies", href: "/#green-technologies", dropdownKey: "green-tech" },
+  { label: "Group of Companies", href: `${ROUTE_PATHS["about-us"]}#portfolio`, dropdownKey: "companies" },
+  { label: "Awards & Achievements", href: ROUTE_PATHS["awards-achievements"] },
+  { label: "Blog", href: ROUTE_PATHS["blog"] },
 ];
 
 export function Header() {
@@ -93,57 +111,16 @@ export function Header() {
 
   const getDropdownWidth = (key?: "green-tech" | "companies"): string => {
     if (key === "green-tech") return "340px";
-    if (key === "companies") return "290px";
+    if (key === "companies") return "420px";
     return "300px";
   };
 
-  const navigateToTechnology = (href: string) => {
-    const route = href.replace(/^#\/?/, "").toLowerCase();
-    if (typeof window !== "undefined") {
-      window.location.hash = href;
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: route }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
+  const handleSpaNavigation = (e: React.MouseEvent, href: string) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
-  };
-
-  const navigateToNavLink = (href: string) => {
-    if (typeof window === "undefined") return;
-    if (href === "#about" || href === "#about-us") {
-      window.location.hash = "#about";
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: "about-us" }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-    } else if (href === "#blog") {
-      window.location.hash = "#blog";
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: "blog" }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-    } else if (href === "#" || href === "#home") {
-      window.location.hash = "";
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: "home" }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.location.hash = href;
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: { route: "home", anchor: href } }));
-      const targetId = href.replace(/^#\/?/, "");
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const lenis = (window as unknown as { lenis?: { scrollTo: (t: HTMLElement, o?: unknown) => void } }).lenis;
-          if (lenis) {
-            lenis.scrollTo(el, { offset: -90 });
-          } else {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      }, 100);
-    }
+    e.preventDefault();
+    navigateToRoute(href);
   };
 
   return (
@@ -151,17 +128,16 @@ export function Header() {
       <div className="flex items-center justify-between px-3.5 sm:px-5 md:px-6 xl:px-7 py-2 md:py-2.5 gap-2 sm:gap-4 xl:gap-5">
         {/* Logo */}
         <Link
-          href="#"
+          href="/"
           className="flex items-center shrink-0 group focus:outline-none"
           aria-label="Radhe Group of Energy"
           onClick={(e) => {
-            e.preventDefault();
             setIsMenuOpen(false);
-            navigateToNavLink("#");
+            handleSpaNavigation(e, "/");
           }}
         >
           <img
-            src="./logo.png"
+            src="/logo.png"
             alt="Radhe Group of Energy"
             className="h-8 sm:h-9 md:h-10 xl:h-11 2xl:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105 drop-shadow-xs"
           />
@@ -185,8 +161,8 @@ export function Header() {
                   <Link
                     href={link.href}
                     onClick={(e) => {
-                      e.preventDefault();
-                      navigateToNavLink(link.href);
+                      setActiveDropdown(null);
+                      handleSpaNavigation(e, link.href);
                     }}
                     className="inline-flex items-center gap-1 whitespace-nowrap text-xs 2xl:text-[13px] font-bold tracking-wide uppercase text-neutral-800 hover:text-[#008744] transition-all duration-200 relative h-full px-1"
                   >
@@ -208,27 +184,57 @@ export function Header() {
                         : "opacity-0 invisible -translate-y-1 pointer-events-none"
                       }`}
                   >
-                    <div className="bg-white rounded-xl shadow-2xl border border-neutral-200/90 py-2 px-1.5 backdrop-blur-xl">
-                      {items.map((item) => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setActiveDropdown(null);
-                            if (item.href === "#about-us") {
-                              navigateToNavLink("#about-us");
-                            } else if (item.href === "#about" || item.href.startsWith("#group-companies")) {
-                              navigateToNavLink(item.href);
-                            } else {
-                              navigateToTechnology(item.href);
-                            }
-                          }}
-                          className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
+                    <div className={`bg-white rounded-xl shadow-2xl border border-neutral-200/90 backdrop-blur-xl ${link.dropdownKey === "companies" ? "p-2.5 space-y-1.5" : "py-2 px-1.5"}`}>
+                      {items.map((item) =>
+                        link.dropdownKey === "companies" ? (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            onClick={(e) => {
+                              setActiveDropdown(null);
+                              handleSpaNavigation(e, item.href);
+                            }}
+                            className="group/comp relative block overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50/60 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#008744]/40 hover:bg-emerald-50/40 hover:shadow-md"
+                          >
+                            <span
+                              className="absolute inset-y-0 left-0 w-1 rounded-l-xl transition-all duration-200 group-hover/comp:w-1.5"
+                              style={{ backgroundColor: item.accentColor || "#008744" }}
+                              aria-hidden="true"
+                            />
+                            <div className="pl-2 space-y-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className="text-[10px] font-mono font-bold uppercase tracking-[0.14em]"
+                                  style={{ color: item.accentColor || "#008744" }}
+                                >
+                                  {item.badge}
+                                </span>
+                                <ArrowRight className="h-3.5 w-3.5 text-neutral-400 opacity-0 -translate-x-1 transition-all duration-200 group-hover/comp:opacity-100 group-hover/comp:translate-x-0 group-hover/comp:text-[#008744] shrink-0" />
+                              </div>
+                              <div className="text-[13.5px] font-bold text-neutral-900 transition-colors duration-200 group-hover/comp:text-[#008744] leading-snug">
+                                {item.label}
+                              </div>
+                              {item.desc && (
+                                <p className="text-[11.5px] text-neutral-500 leading-relaxed group-hover/comp:text-neutral-700 transition-colors">
+                                  {item.desc}
+                                </p>
+                              )}
+                            </div>
+                          </Link>
+                        ) : (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            onClick={(e) => {
+                              setActiveDropdown(null);
+                              handleSpaNavigation(e, item.href);
+                            }}
+                            className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
+                          >
+                            {item.label}
+                          </Link>
+                        )
+                      )}
                     </div>
                   </div>
                 </div>
@@ -239,10 +245,7 @@ export function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToNavLink(link.href);
-                }}
+                onClick={(e) => handleSpaNavigation(e, link.href)}
                 className="inline-flex items-center whitespace-nowrap text-xs 2xl:text-[13px] font-bold tracking-wide uppercase text-neutral-800 hover:text-[#008744] transition-colors relative h-9 px-1 group"
               >
                 <span>{link.label}</span>
@@ -258,10 +261,7 @@ export function Header() {
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
-              if (typeof window !== "undefined") {
-                window.location.hash = "#contact";
-                window.dispatchEvent(new CustomEvent("open-contact-modal"));
-              }
+              openContactModal();
             }}
             className="whitespace-nowrap px-5 2xl:px-6 py-2 2xl:py-2.5 text-xs 2xl:text-sm font-semibold transition-all rounded-full bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md shadow-emerald-700/20 hover:shadow-lg hover:shadow-emerald-700/35 hover:brightness-110 active:scale-95 cursor-pointer"
           >
@@ -276,17 +276,14 @@ export function Header() {
             onClick={(e) => {
               e.preventDefault();
               setIsMenuOpen(false);
-              if (typeof window !== "undefined") {
-                window.location.hash = "#contact";
-                window.dispatchEvent(new CustomEvent("open-contact-modal"));
-              }
+              openContactModal();
             }}
             className="hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 text-xs font-semibold transition-all rounded-full bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-sm hover:brightness-110 active:scale-95 cursor-pointer"
           >
             Contact Us
           </a>
           <a
-            href="tel:+912812924294"
+            href="tel:+919904999644"
             className="h-10 w-10 inline-flex items-center justify-center rounded-full text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all"
             aria-label="Call Radhe Group"
           >
@@ -342,9 +339,8 @@ export function Header() {
                             href={tech.href}
                             className="text-xs font-medium text-neutral-700 active:text-[#008744] hover:text-[#008744] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
                             onClick={(e) => {
-                              e.preventDefault();
                               setIsMenuOpen(false);
-                              navigateToTechnology(tech.href);
+                              handleSpaNavigation(e, tech.href);
                             }}
                           >
                             <span>{tech.label}</span>
@@ -375,20 +371,34 @@ export function Header() {
                     </button>
 
                     {isMobileCompaniesOpen && (
-                      <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#F37021] flex flex-col gap-1 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
+                      <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#008744] flex flex-col gap-2 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
                         {groupOfCompaniesDropdown.map((comp) => (
                           <Link
                             key={comp.label}
                             href={comp.href}
-                            className="text-xs font-medium text-neutral-700 active:text-[#F37021] hover:text-[#F37021] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
+                            className="group/mcomp rounded-lg border border-neutral-100 bg-neutral-50/70 p-2.5 transition-all hover:border-[#008744]/40 hover:bg-emerald-50/40 active:scale-[0.99] space-y-1"
                             onClick={(e) => {
-                              e.preventDefault();
                               setIsMenuOpen(false);
-                              navigateToNavLink(comp.href);
+                              handleSpaNavigation(e, comp.href);
                             }}
                           >
-                            <span>{comp.label}</span>
-                            <ArrowRight className="h-3 w-3 text-neutral-400 shrink-0" />
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className="text-[10px] font-mono font-bold uppercase tracking-wider"
+                                style={{ color: comp.accentColor || "#008744" }}
+                              >
+                                {comp.badge}
+                              </span>
+                              <ArrowRight className="h-3 w-3 text-neutral-400 group-hover/mcomp:text-[#008744] group-hover/mcomp:translate-x-0.5 transition-all shrink-0" />
+                            </div>
+                            <div className="text-xs font-bold text-neutral-900 group-hover/mcomp:text-[#008744] transition-colors leading-snug">
+                              {comp.label}
+                            </div>
+                            {comp.desc && (
+                              <p className="text-[11px] text-neutral-500 leading-snug">
+                                {comp.desc}
+                              </p>
+                            )}
                           </Link>
                         ))}
                       </div>
@@ -403,9 +413,8 @@ export function Header() {
                   href={link.href}
                   className="text-sm font-bold text-neutral-900 hover:text-[#008744] active:text-[#008744] transition-colors uppercase tracking-wide py-2.5 border-b border-neutral-100/90"
                   onClick={(e) => {
-                    e.preventDefault();
                     setIsMenuOpen(false);
-                    navigateToNavLink(link.href);
+                    handleSpaNavigation(e, link.href);
                   }}
                 >
                   {link.label}
@@ -421,10 +430,7 @@ export function Header() {
                 onClick={(e) => {
                   e.preventDefault();
                   setIsMenuOpen(false);
-                  if (typeof window !== "undefined") {
-                    window.location.hash = "#contact";
-                    window.dispatchEvent(new CustomEvent("open-contact-modal"));
-                  }
+                  openContactModal();
                 }}
               >
                 <span>Request a Consultation</span>
@@ -432,12 +438,12 @@ export function Header() {
               </a>
 
               <a
-                href="tel:+912812924294"
+                href="tel:+919904999644"
                 className="w-full border border-neutral-200 text-neutral-800 bg-neutral-50 px-4 py-2.5 text-center text-xs font-bold rounded-xl active:scale-95 transition-all flex items-center justify-center gap-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Phone className="h-3.5 w-3.5 text-emerald-600" />
-                <span>+91 281 2924294</span>
+                <span>+91 99049 99644</span>
               </a>
             </div>
           </nav>

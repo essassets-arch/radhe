@@ -14,7 +14,7 @@ const missionPillars = [
     title: "Industrial Decarbonization",
     category: "Clean Thermal Power",
     detail: "Replacing polluting fossil fuels (Furnace Oil, Diesel, LPG) with carbon-neutral biomass producer gas and soot-free fluidized bed hot air generation.",
-    image: "./images/gasification-clean-tech.jpg",
+    image: "/images/gasification-clean-tech.jpg",
   },
   {
     title: "Indigenous Engineering & R&D",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Send,
   Phone,
@@ -11,22 +11,71 @@ import {
   Building2,
   User,
   MessageSquare,
-  Clock
+  Clock,
+  ChevronDown,
+  Check,
+  X
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
+
+const TECHNOLOGY_OPTIONS = [
+  "Biomass / Coal Gasification (Producer Gas)",
+  "Waste Tyre / Waste Plastic Recycling Pyrolysis Process",
+  "CO (Carbon Monoxide) Generation Technology",
+  "Fluidized Bed Hot Air Generators",
+  "Industrial Drying Technology (Fluidized Bed & Rotary)",
+  "Power Generation (Gasification to Engine - 100% Syngas)",
+  "Waste Heat Recovery (Heat Pipe Base)",
+  "Biomass Briquetting Technology (Bio-Coal)",
+  "Hi-Green Carbon Ltd. (Carbon Black / Fuel)",
+  "Hi-Mac Casting Pvt. Ltd. (Heavy Foundry)",
+  "Hi-Can Industries Pvt. Ltd",
+  "Vitagreen",
+  "General Turnkey Consultation",
+];
 
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isTechOpen, setIsTechOpen] = useState(false);
+  const [isFilteringTech, setIsFilteringTech] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState(-1);
+  const techDropdownRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
-    technology: "Biomass / Coal Gasification",
+    technology: "",
     message: "",
   });
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (techDropdownRef.current && !techDropdownRef.current.contains(e.target as Node)) {
+        setIsTechOpen(false);
+        setIsFilteringTech(false);
+        setHighlightedIndex(-1);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const query = formData.technology.trim().toLowerCase();
+  const visibleTechOptions =
+    isFilteringTech && query
+      ? TECHNOLOGY_OPTIONS.filter((opt) => opt.toLowerCase().includes(query))
+      : TECHNOLOGY_OPTIONS;
+  const hasExactMatch = TECHNOLOGY_OPTIONS.some((opt) => opt.toLowerCase() === query);
+
+  const selectTechnology = (value: string) => {
+    setFormData((prev) => ({ ...prev, technology: value }));
+    setIsTechOpen(false);
+    setIsFilteringTech(false);
+    setHighlightedIndex(-1);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,12 +88,14 @@ export function ContactSection() {
 
   const handleReset = () => {
     setIsSubmitted(false);
+    setIsTechOpen(false);
+    setIsFilteringTech(false);
     setFormData({
       name: "",
       email: "",
       phone: "",
       company: "",
-      technology: "Biomass / Coal Gasification",
+      technology: "",
       message: "",
     });
   };
@@ -114,10 +165,10 @@ export function ContactSection() {
                   <h5 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Phone Support</h5>
                   <div>
                     <a
-                      href="tel:+912812924294"
+                      href="tel:+919904999644"
                       className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors"
                     >
-                      +91 281 2924294
+                      +91 99049 99644
                     </a>
                     <a
                       href="tel:+919909924294"
@@ -142,12 +193,6 @@ export function ContactSection() {
                     >
                       info@radhegroup.com
                     </a>
-                    <a
-                      href="mailto:sales@radhegroup.com"
-                      className="block text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors truncate mt-0.5"
-                    >
-                      sales@radhegroup.com
-                    </a>
                   </div>
                 </div>
               </div>
@@ -161,6 +206,7 @@ export function ContactSection() {
               <div className="space-y-0.5 text-xs text-neutral-600 dark:text-neutral-400">
                 <p className="font-bold text-neutral-900 dark:text-white">Working Hours</p>
                 <p>Monday – Saturday: 9:00 AM – 6:30 PM (IST)</p>
+                <p className="font-medium text-neutral-500 dark:text-neutral-400">Wednesday: Closed</p>
               </div>
             </div>
           </div>
@@ -274,30 +320,153 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                {/* Technology Dropdown */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wide">
+                {/* Technology Writable Combobox + Dropdown */}
+                <div className="space-y-1.5" ref={techDropdownRef}>
+                  <label
+                    htmlFor="contact-technology-input"
+                    className="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wide"
+                  >
                     Interested Technology / Division <span className="text-red-500">*</span>
                   </label>
-                  <select
-                    value={formData.technology}
-                    onChange={(e) => setFormData({ ...formData, technology: e.target.value })}
-                    className="w-full px-3.5 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-base sm:text-sm text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#008744] focus:border-transparent transition-all min-h-[44px]"
-                  >
-                    <option value="Biomass / Coal Gasification">Biomass / Coal Gasification (Producer Gas)</option>
-                    <option value="Waste Tyre / Waste Plastic Pyrolysis">Waste Tyre / Waste Plastic Recycling Pyrolysis Process</option>
-                    <option value="Drying Technology">Industrial Drying Technology (Fluidized Bed & Rotary)</option>
-                    <option value="Biomass Briquetting Technology">Biomass Briquetting Technology (Bio-Coal)</option>
-                    <option value="CO Generation Technology">CO (Carbon Monoxide) Generation Technology</option>
-                    <option value="Power Generation (Gasification to Engine)">Power Generation (Gasification to Engine - 100% Syngas)</option>
-                    <option value="Waste Heat Recovery (Heat Pipe Base)">Waste Heat Recovery (Heat Pipe Base)</option>
-                    <option value="Fluidized Bed Hot Air Generators">Fluidized Bed Hot Air Generators</option>
-                    <option value="Hi-Green Carbon Recovery">Hi-Green Carbon Ltd. (Carbon Black / Fuel)</option>
-                    <option value="Hi-Mac Casting Division">Hi-Mac Casting Pvt. Ltd. (Heavy Foundry)</option>
-                    <option value="Hi-Can Industries">Hi-Can Industries Pvt. Ltd</option>
-                    <option value="Vitagreen">Vitagreen</option>
-                    <option value="General Turnkey Consultation">General Turnkey Consultation</option>
-                  </select>
+                  <div className="relative">
+                    <input
+                      id="contact-technology-input"
+                      type="text"
+                      required
+                      role="combobox"
+                      aria-expanded={isTechOpen}
+                      aria-autocomplete="list"
+                      aria-controls="contact-technology-listbox"
+                      autoComplete="off"
+                      value={formData.technology}
+                      placeholder="Select from list or type your requirement..."
+                      onFocus={() => {
+                        setIsTechOpen(true);
+                        setIsFilteringTech(false);
+                        setHighlightedIndex(-1);
+                      }}
+                      onClick={() => {
+                        setIsTechOpen(true);
+                        setIsFilteringTech(false);
+                      }}
+                      onChange={(e) => {
+                        setFormData({ ...formData, technology: e.target.value });
+                        setIsTechOpen(true);
+                        setIsFilteringTech(true);
+                        setHighlightedIndex(-1);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          setIsTechOpen(true);
+                          setHighlightedIndex((prev) =>
+                            visibleTechOptions.length > 0 ? (prev + 1) % visibleTechOptions.length : -1
+                          );
+                        } else if (e.key === "ArrowUp") {
+                          e.preventDefault();
+                          setIsTechOpen(true);
+                          setHighlightedIndex((prev) =>
+                            visibleTechOptions.length > 0
+                              ? (prev - 1 + visibleTechOptions.length) % visibleTechOptions.length
+                              : -1
+                          );
+                        } else if (e.key === "Enter" && isTechOpen && highlightedIndex >= 0 && visibleTechOptions[highlightedIndex]) {
+                          e.preventDefault();
+                          selectTechnology(visibleTechOptions[highlightedIndex]);
+                        } else if (e.key === "Escape") {
+                          setIsTechOpen(false);
+                          setIsFilteringTech(false);
+                          setHighlightedIndex(-1);
+                        }
+                      }}
+                      className="w-full pl-3.5 pr-16 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-base sm:text-sm text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#008744] focus:border-transparent transition-all min-h-[44px]"
+                    />
+
+                    {/* Right actions: Clear + Dropdown Chevron */}
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                      {formData.technology && (
+                        <button
+                          type="button"
+                          aria-label="Clear technology input"
+                          onClick={() => {
+                            setFormData((prev) => ({ ...prev, technology: "" }));
+                            setIsTechOpen(true);
+                            setIsFilteringTech(false);
+                            setHighlightedIndex(-1);
+                          }}
+                          className="h-7 w-7 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        aria-label={isTechOpen ? "Close options" : "Show options"}
+                        onClick={() => {
+                          setIsTechOpen((open) => !open);
+                          setIsFilteringTech(false);
+                          setHighlightedIndex(-1);
+                        }}
+                        className="h-7 w-7 inline-flex items-center justify-center rounded-lg text-neutral-500 hover:text-[#008744] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${isTechOpen ? "rotate-180 text-[#008744]" : ""}`}
+                        />
+                      </button>
+                    </div>
+
+                    {/* Dropdown Panel */}
+                    {isTechOpen && (
+                      <ul
+                        id="contact-technology-listbox"
+                        role="listbox"
+                        className="absolute left-0 right-0 top-full mt-1.5 z-40 max-h-60 overflow-y-auto overscroll-contain rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xl py-1.5"
+                      >
+                        {visibleTechOptions.map((option, idx) => {
+                          const isSelected = option.toLowerCase() === query;
+                          const isHighlighted = idx === highlightedIndex;
+                          return (
+                            <li
+                              key={option}
+                              role="option"
+                              aria-selected={isSelected}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                selectTechnology(option);
+                              }}
+                              onMouseEnter={() => setHighlightedIndex(idx)}
+                              className={`flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer transition-colors ${
+                                isHighlighted
+                                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-[#008744]"
+                                  : isSelected
+                                    ? "bg-neutral-50 dark:bg-neutral-800/70 text-[#008744] font-semibold"
+                                    : "text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800/70"
+                              }`}
+                            >
+                              <span className="leading-snug">{option}</span>
+                              {isSelected && <Check className="h-4 w-4 text-[#008744] shrink-0" />}
+                            </li>
+                          );
+                        })}
+
+                        {query && !hasExactMatch && (
+                          <li
+                            role="option"
+                            aria-selected={false}
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              selectTechnology(formData.technology.trim());
+                            }}
+                            className={`px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer text-[#008744] font-medium hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors ${
+                              visibleTechOptions.length > 0 ? "border-t border-neutral-100 dark:border-neutral-800 mt-1 pt-2.5" : ""
+                            }`}
+                          >
+                            Use custom: &ldquo;{formData.technology.trim()}&rdquo;
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
                 </div>
 
                 {/* Message */}

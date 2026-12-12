@@ -1,27 +1,28 @@
 import Link from "@/components/ui/link";
+import { ROUTE_PATHS, navigateToRoute } from "@/lib/routes";
 
 const footerLinks = {
   technologies: [
-    { label: "Biomass Gasification", href: "#biomass-gasification" },
-    { label: "Tyre & Plastic Pyrolysis", href: "#pyrolysis" },
-    { label: "CO Generation Technology", href: "#co-generation" },
-    { label: "Drying Technology", href: "#drying" },
-    { label: "Biomass Briquetting", href: "#briquetting" },
-    { label: "Power Generation (Gas to Engine)", href: "#power-generation" },
-    { label: "Waste Heat Recovery", href: "#waste-heat-recovery" },
-    { label: "Fluidized Bed Hot Air", href: "#fluidized-bed" },
+    { label: "Biomass Gasification", href: ROUTE_PATHS["biomass-gasification"] },
+    { label: "Tyre & Plastic Pyrolysis", href: ROUTE_PATHS["pyrolysis"] },
+    { label: "CO Generation Technology", href: ROUTE_PATHS["co-generation"] },
+    { label: "Fluidized Bed Hot Air", href: ROUTE_PATHS["fluidized-bed"] },
+    { label: "Drying Technology", href: ROUTE_PATHS["drying"] },
+    { label: "Power Generation (Gas to Engine)", href: ROUTE_PATHS["power-generation"] },
+    { label: "Waste Heat Recovery", href: ROUTE_PATHS["waste-heat-recovery"] },
+    { label: "Biomass Briquetting", href: ROUTE_PATHS["briquetting"] },
   ],
   company: [
-    { label: "About Us", href: "#about" },
-    { label: "Radhe Group of Energy", href: "#about" },
-    { label: "Global Presence", href: "#global" },
-    { label: "Engineering Blog", href: "#blog" },
-    { label: "Awards & Achievements", href: "#awards" },
+    { label: "About Us", href: ROUTE_PATHS["about-us"] },
+    { label: "Radhe Group of Energy", href: ROUTE_PATHS["about-us"] },
+    { label: "Global Presence", href: "/#global" },
+    { label: "Engineering Blog", href: ROUTE_PATHS["blog"] },
+    { label: "Awards & Achievements", href: ROUTE_PATHS["awards-achievements"] },
     { label: "Career Opportunities", href: "mailto:info@radhegroup.com" },
   ],
   contact: [
     { label: "Survey No. 294, Rajkot Highway, Gujarat", href: "https://maps.google.com/?q=Survey+No+294+Gardi+College+Rajkot+Kalawad+Highway+Aanandpar" },
-    { label: "+91 281 2924294", href: "tel:+912812924294" },
+    { label: "+91 99049 99644", href: "tel:+919904999644" },
     { label: "+91 99099 24294", href: "tel:+919909924294" },
     { label: "info@radhegroup.com", href: "mailto:info@radhegroup.com" },
     { label: "www.radhegroup.com", href: "https://radhegroup.com" },
@@ -34,51 +35,11 @@ export function FooterSection() {
     if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
       return;
     }
-    e.preventDefault();
-    const route = href.replace(/^#\/?/, "").toLowerCase();
-    const dedicatedRoutes = [
-      "about",
-      "about-us",
-      "about-radhe",
-      "biomass-gasification",
-      "pyrolysis",
-      "drying",
-      "briquetting",
-      "co-generation",
-      "power-generation",
-      "waste-heat-recovery",
-      "fluidized-bed",
-      "blog",
-    ];
-
-    if (dedicatedRoutes.includes(route)) {
-      window.location.hash = href;
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: route }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-    } else if (href === "#" || href === "#home") {
-      window.location.hash = "";
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: "home" }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-      const lenis = (window as unknown as { lenis?: { scrollTo: (t: number, o?: unknown) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.location.hash = href;
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: { route: "home", anchor: href } }));
-      const targetId = href.replace(/^#\/?/, "");
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const lenis = (window as unknown as { lenis?: { scrollTo: (t: HTMLElement, o?: unknown) => void } }).lenis;
-          if (lenis) {
-            lenis.scrollTo(el, { offset: -90 });
-          } else {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      }, 100);
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
+    e.preventDefault();
+    navigateToRoute(href);
   };
 
   return (
@@ -89,12 +50,12 @@ export function FooterSection() {
           {/* Brand */}
           <div className="col-span-1 sm:col-span-2 lg:col-span-4">
             <Link 
-              href="#" 
-              onClick={(e) => navigateToFooterLink("#", e)}
+              href="/" 
+              onClick={(e) => navigateToFooterLink("/", e)}
               className="inline-flex items-center gap-3 group"
             >
               <img 
-                src="./logo.png" 
+                src="/logo.png" 
                 alt="Radhe Group of Energy Logo" 
                 className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
               />
@@ -164,27 +125,10 @@ export function FooterSection() {
 
       {/* Bottom Bar (extra bottom padding below lg so floating Get Quote button never overlaps footer) */}
       <div className="border-t border-border px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 pt-6 pb-20 lg:pb-6 bg-secondary/20">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row text-center md:text-left">
+        <div className="flex items-center justify-center text-center">
           <p className="text-xs text-muted-foreground">
             © 2026 Radhe Group of Energy. All rights reserved.
           </p>
-
-          {/* Global Reach Highlight */}
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 text-xs text-muted-foreground">
-            <span className="h-2 w-2 rounded-full bg-[#008744] animate-pulse shrink-0" />
-            <span className="font-medium text-foreground/80">Global Deployments:</span>
-            <span>India</span>
-            <span className="text-[#008744]">•</span>
-            <span>Senegal</span>
-            <span className="text-[#F37021]">•</span>
-            <span>Kenya</span>
-            <span className="text-[#0284C7]">•</span>
-            <span>Nepal</span>
-            <span className="text-[#E31E24]">•</span>
-            <span>Bangladesh</span>
-            <span className="text-[#008744]">•</span>
-            <span>UAE</span>
-          </div>
         </div>
       </div>
     </footer>

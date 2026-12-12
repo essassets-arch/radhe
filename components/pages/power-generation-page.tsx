@@ -6,8 +6,10 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger
+  AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SectionOverline } from "@/components/ui/section-overline";
+import { navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -16,301 +18,476 @@ import {
   ArrowRight,
   CheckCircle2,
   Zap,
-  Factory,
   Flame,
-  ShieldAlert,
-  Info,
-  HelpCircle,
   Cpu,
-  Gauge,
-  Activity,
+  Filter,
+  Sliders,
+  Recycle,
   Layers,
-  FileText
+  Factory,
+  ShieldAlert,
+  Gauge,
 } from "lucide-react";
-import { SectionOverline } from "@/components/ui/section-overline";
 
 interface PowerGenerationPageProps {
   onBackToHome?: () => void;
 }
 
-const powerFaqs = [
+const PROCESS_STEPS = [
   {
-    question: "What is a coal gasifier power plant?",
-    answer:
-      "It is an integrated system that converts coal into a combustible gas through gasification, cleans or conditions that gas as required, and uses compatible power-generation equipment to produce electricity.",
+    step: "01",
+    title: "Step 1: Fuel Feeding",
+    desc: "Suitable carbon-rich fuels, such as biomass, coal, and RDF, are fed into the gasification system. Fuel preparation and operating conditions depend on the selected feedstock and plant design.",
   },
   {
-    question: "How does coal gasification generate electricity?",
-    answer:
-      "Coal is gasified to produce syngas or producer gas. After the gas is treated to meet the engine or power system requirements, it can fuel a compatible engine-generator set.",
+    step: "02",
+    title: "Step 2: Gasification",
+    desc: "Inside the gasifier, the fuel undergoes controlled thermochemical conversion under limited oxygen conditions, producing combustible producer gas.",
   },
   {
-    question: "What is a coal gasification generator?",
-    answer:
-      "The term may refer to a generator set used with a coal gasifier system. More precisely, the gasifier produces fuel gas, while the engine-generator converts the gas energy into electricity.",
+    step: "03",
+    title: "Step 3: Gas Cooling and Cleaning",
+    desc: "The raw producer gas passes through a series of cooling, filtration, and gas-cleaning equipment. This process reduces unwanted particles, tar, moisture, and other contaminants to meet the engine manufacturer's fuel-quality requirements.",
   },
   {
-    question: "Can a coal gasifier run a standard diesel generator?",
-    answer:
-      "Not automatically. The engine and fuel system must be suitable for the specific gas, and the gas must meet the equipment supplier’s requirements. System design should be confirmed by qualified engineers.",
+    step: "04",
+    title: "Step 4: Gas Supply to the Engine",
+    desc: "After the required gas-quality checks, the cleaned producer gas is supplied to a specially designed gas engine. The engine converts the fuel's energy into mechanical power.",
   },
   {
-    question: "What capacities does Radhe offer?",
-    answer:
-      "The supplied legacy content lists 250 kW, 500 kW and 1 MW as main capacities. Confirm current model availability and specifications directly with Radhe before making a purchase decision.",
-  },
-  {
-    question: "What affects performance?",
-    answer:
-      "Important factors include coal characteristics, gasifier design, syngas composition and cleanliness, engine compatibility, ambient conditions, operating profile, maintenance and site-specific auxiliaries.",
-  },
-  {
-    question: "Is coal gasification power generation suitable for every factory?",
-    answer:
-      "No. Suitability depends on fuel supply, load profile, site space, technical capabilities, environmental permits, emissions controls, economics and available alternatives.",
+    step: "05",
+    title: "Step 5: Electricity Generation",
+    desc: "The engine drives an electrical generator, which converts mechanical power into electricity for industrial or other suitable applications.",
+    wide: true,
   },
 ];
 
-const processSteps = [
+const GENERATOR_CAPACITIES = [
   {
-    number: "01",
-    title: "Feedstock Preparation",
-    desc: "Coal quality, size, moisture, ash content and other characteristics are evaluated to determine suitability and preparation needs. Feedstock consistency can affect gasifier operation and gas quality.",
-    icon: Layers,
+    value: "250",
+    unit: "kW",
+    label: "Generator set",
+    tier: "Compact Industrial",
     accent: "#008744",
+    note: "Configured for agro-processing units and decentralized industrial captive loads.",
   },
   {
-    number: "02",
-    title: "Gasification Reaction",
-    desc: "Coal enters the gasifier, where controlled reactions produce a combustible gas mixture. The gas composition depends on coal properties, gasifier design, operating conditions and the gasifying medium.",
-    icon: Flame,
+    value: "500",
+    unit: "kW",
+    label: "Generator set",
+    tier: "Mid-Scale Captive",
+    accent: "#0284C7",
+    note: "Engineered for continuous manufacturing plants with steady biomass or solid-fuel supply.",
+  },
+  {
+    value: "1",
+    unit: "MW",
+    label: "Generator set",
+    tier: "Utility-Grade Industrial",
     accent: "#F37021",
-  },
-  {
-    number: "03",
-    title: "Gas Cooling & Cleaning",
-    desc: "Raw gas can carry dust, tar or condensable compounds, moisture and other contaminants. The gas-treatment train is selected to protect downstream equipment and meet the fuel specifications required by the engine.",
-    icon: Activity,
-    accent: "#0284C7",
-  },
-  {
-    number: "04",
-    title: "Gas Conditioning & Delivery",
-    desc: "The conditioned gas is monitored and delivered at the pressure, temperature and quality required by the selected generator set. Gas analysis and suitable controls help manage changes in gas quality.",
-    icon: Gauge,
-    accent: "#008744",
-  },
-  {
-    number: "05",
-    title: "Electricity Generation",
-    desc: "A generator set designed or configured for the specific fuel gas uses the gas in an engine to drive an electrical generator. Electrical output depends on gas heating value, composition, equipment rating, ambient conditions and site configuration.",
-    icon: Zap,
-    accent: "#0284C7",
-  },
-  {
-    number: "06",
-    title: "Monitoring & Maintenance",
-    desc: "The system requires operational monitoring, gas-quality checks, routine maintenance, and safety systems designed for combustible and potentially toxic gases.",
-    icon: FileText,
-    accent: "#E31E24",
+    note: "High-capacity gasification-to-engine power plant configuration for heavy industrial demand.",
   },
 ];
 
-const keyFactors = [
-  "Required electrical output and load profile, including continuous and variable loads.",
-  "Coal type, availability, size, moisture, ash content and variability.",
-  "Expected syngas composition, heating value and required gas-cleaning performance.",
-  "Engine-generator compatibility and guaranteed net output at the project site.",
-  "Water, electricity, cooling, feedstock handling and ash-management requirements.",
-  "Emissions controls, gas detection, ventilation, emergency shutdown and applicable permits.",
-  "Availability of operators, spare parts, maintenance support and lifecycle service.",
+const KEY_FEATURES = [
+  {
+    title: "Gasification-Based Power Generation",
+    desc: "Converts suitable solid fuels into producer gas for electricity generation.",
+    icon: Flame,
+    color: "#008744",
+  },
+  {
+    title: "Specially Designed Gas Engines",
+    desc: "Engine-generator sets configured to operate on producer gas.",
+    icon: Cpu,
+    color: "#0284C7",
+  },
+  {
+    title: "Multi-Stage Gas Cleaning",
+    desc: "Filtration and gas-conditioning equipment helps achieve the required engine-inlet gas quality.",
+    icon: Filter,
+    color: "#F37021",
+  },
+  {
+    title: "Multiple Capacity Options",
+    desc: "Solutions available in 250 kW, 500 kW, and 1 MW configurations.",
+    icon: Sliders,
+    color: "#0284C7",
+  },
+  {
+    title: "Fuel Flexibility",
+    desc: "Can be designed for suitable biomass, coal, and RDF feedstocks, subject to fuel specifications.",
+    icon: Recycle,
+    color: "#008744",
+  },
+  {
+    title: "Integrated System",
+    desc: "Gasification, gas cleaning, engine operation, and electricity generation are designed to work together.",
+    icon: Layers,
+    color: "#E31E24",
+  },
+];
+
+const APPLICATIONS = [
+  "Biomass processing industries",
+  "Manufacturing and industrial facilities",
+  "Agro-processing units",
+  "Facilities with suitable biomass or solid-fuel availability",
+  "Industrial captive power generation",
+  "Projects seeking to utilise suitable waste-derived fuels",
+];
+
+const BENEFITS = [
+  {
+    num: "01",
+    title: "Utilisation of Biomass and Other Solid Fuels",
+    desc: "Provides a route to convert suitable carbon-rich feedstocks into electricity.",
+  },
+  {
+    num: "02",
+    title: "Captive Electricity Generation",
+    desc: "Can support on-site electricity requirements, depending on plant capacity and operating conditions.",
+  },
+  {
+    num: "03",
+    title: "Productive Use of Available Fuel Resources",
+    desc: "Enables industries to explore the use of locally available biomass and other suitable fuels.",
+  },
+  {
+    num: "04",
+    title: "Integrated Energy Solution",
+    desc: "Combines fuel conversion, gas cleaning, and engine-based power generation in one coordinated system.",
+  },
+  {
+    num: "05",
+    title: "Flexible Capacity Selection",
+    desc: "Multiple generator capacities allow project configurations to be evaluated according to electricity demand.",
+  },
+];
+
+const TECHNICAL_CONSIDERATIONS = [
+  "Feedstock moisture, size, ash content, and consistency",
+  "Producer gas composition and calorific value",
+  "Tar, dust, moisture, and particulate removal",
+  "Engine-specific gas-quality requirements",
+  "Gas-pressure and temperature control",
+  "Electrical synchronisation and protection systems",
+  "Safe gas handling, carbon monoxide detection, ventilation, and emergency shutdown",
+];
+
+const POWER_FAQS = [
+  {
+    question: "1. What is gasification-based power generation?",
+    answer:
+      "It is a process in which carbon-rich fuels such as biomass, coal, or RDF are converted into producer gas, which is then used in a specially designed gas engine connected to an electrical generator.",
+  },
+  {
+    question: "2. Can producer gas be used in a DG set?",
+    answer:
+      "Yes. Producer gas can be used in specially designed or suitably configured gas engine-generator sets, provided the gas meets the engine manufacturer's quality specifications.",
+  },
+  {
+    question: "3. What generator capacities does Radhe Group offer?",
+    answer:
+      "Radhe Group offers gasification-based power generation solutions in 250 kW, 500 kW, and 1 MW capacities.",
+  },
+  {
+    question: "4. Why is gas cleaning necessary before supplying gas to the engine?",
+    answer:
+      "Raw producer gas may contain tar, dust, moisture, and other contaminants. Gas cleaning helps protect the engine, supports reliable operation, and ensures that the gas meets the required engine-inlet specifications.",
+  },
+  {
+    question: "5. Which fuels can be used for gasification-based power generation?",
+    answer:
+      "Suitable biomass, coal, and Refuse-Derived Fuel (RDF) can be considered. The actual fuel selection depends on its characteristics and the gasifier and engine system design.",
+  },
 ];
 
 export function PowerGenerationPage({ onBackToHome }: PowerGenerationPageProps) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    document.title = "Gasification-Based Power Generation Plant | Radhe Group";
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement("meta");
+      metaDesc.setAttribute("name", "description");
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute(
+      "content",
+      "Explore Radhe Group's gasification-based power generation solutions. Convert suitable biomass, coal, and RDF into electricity using cleaned producer gas and specially designed engine-generator sets."
+    );
   }, []);
 
   const openContact = () => {
-    if (typeof window !== "undefined") {
-      window.location.hash = "#contact";
-      window.dispatchEvent(new CustomEvent("open-contact-modal"));
-    }
+    openContactModal();
   };
 
   const handleHomeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (onBackToHome) {
-      e.preventDefault();
       onBackToHome();
     } else {
-      window.location.hash = "#";
-      window.location.pathname = "/";
+      navigateToRoute("home");
     }
   };
 
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-
-      {/* Full Width Wrapper */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-16 sm:space-y-24">
-
-        {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
+    <div className="w-full min-h-screen bg-white dark:bg-[#070908] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
+      {/* Main Container */}
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-6 sm:py-10 space-y-16 sm:space-y-22 md:space-y-24">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 border-b border-neutral-200 dark:border-neutral-800"
+        >
           <button
             type="button"
             onClick={handleHomeClick}
             className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#008744]" />
             <span>Back to Home</span>
           </button>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
+            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>
+              Home
+            </span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
-            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Green Technologies</span>
+            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>
+              Green Technologies
+            </span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
-            <span className="text-neutral-900 dark:text-white font-medium">Power Generation</span>
+            <span className="text-neutral-900 dark:text-white font-semibold">
+              Power Generation (Gasification to Engine)
+            </span>
           </div>
         </nav>
 
-        {/* SECTION 1: HEADER & OVERVIEW */}
-        <header className="space-y-6">
-          <SectionOverline tone="blue">
-            Captive Electricity & Syngas Engines &middot; Radhe Group of Energy
+        {/* SECTION 1: HERO & OVERVIEW */}
+        <header className="space-y-6 lg:space-y-8">
+          <SectionOverline>
+            Clean Electricity &middot; Overview of Power Generation Through Gasification
           </SectionOverline>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-8 space-y-5">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Coal Gasification Power Plant for Industrial Electricity Generation
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-black tracking-tight text-neutral-950 dark:text-white leading-[1.08]">
+                Power Generation Technology –{" "}
+                <span className="bg-gradient-to-r from-[#0284C7] via-[#059669] to-[#008744] bg-clip-text text-transparent">
+                  Gasification to Engine
+                </span>
               </h1>
-              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-4xl">
-                Radhe offers gasification-based power generation solutions designed to convert suitable carbon-containing feedstocks into synthesis gas (syngas), condition the gas, and use it as fuel in compatible generator sets. For industrial facilities seeking an alternative route to on-site electricity, a coal gasification power plant can combine a gasifier, gas cooling and cleaning equipment, gas handling and safety systems, and an appropriately configured engine-generator set. The final system design depends on coal properties, required power output, gas composition, site conditions, and applicable regulations.
-              </p>
+
+              <div className="space-y-4 text-sm sm:text-base md:text-[17px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                <p>
+                  Gasification is an advanced thermochemical process that converts carbon-rich materials such as{" "}
+                  <strong className="text-neutral-950 dark:text-white font-semibold">
+                    coal, biomass, and Refuse-Derived Fuel (RDF)
+                  </strong>{" "}
+                  into a combustible gas known as producer gas or syngas.
+                </p>
+                <p>
+                  Traditionally, producer gas has been used in industrial thermal applications. With advancements in gas cleaning, filtration, and engine technology, it can also be used as a fuel for electricity generation.
+                </p>
+                <p className="text-neutral-600 dark:text-neutral-400">
+                  Radhe Group offers gasification-based power generation solutions that convert biomass and other suitable carbonaceous fuels into electricity through specially designed producer gas engine-generator sets.
+                </p>
+              </div>
             </div>
 
-            {/* Quick Consultation Card */}
-            <div className="lg:col-span-4 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 space-y-4 shadow-xs">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
-                <Cpu className="h-4 w-4" />
-                <span>On-Site Captive Power Sizing</span>
+            {/* Right Technical Snapshot Panel */}
+            <aside className="lg:col-span-4 p-6 sm:p-7 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/50 space-y-5 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  Power Snapshot
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#0284C7]">
+                  <Zap className="h-3.5 w-3.5" /> Gas to Engine
+                </span>
               </div>
-              <h3 className="text-base font-bold text-neutral-900 dark:text-white">
-                Power Plant Engineering Evaluation
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Connect with Radhe technical engineers to evaluate coal analysis, load profile, engine-generator compatibility, and gas cleanup scope.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
+                  <div className="text-base sm:text-lg font-black text-[#0284C7] leading-tight whitespace-nowrap">
+                    250 kW – 1 MW
+                  </div>
+                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                    Generator Capacities
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
+                  <div className="text-base sm:text-lg font-black text-[#008744] leading-tight whitespace-nowrap">
+                    5-Stage
+                  </div>
+                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                    Integrated Conversion
+                  </div>
+                </div>
+              </div>
+
+              <ul className="space-y-2 text-xs text-neutral-700 dark:text-neutral-300">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#008744] shrink-0" />
+                  <span>Biomass, Coal &amp; RDF Feedstock Capability</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0" />
+                  <span>Multi-Stage Cooling, Filtration &amp; Cleaning</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#F37021] shrink-0" />
+                  <span>Producer Gas Engine-Generator Sets</span>
+                </li>
+              </ul>
+
+              <div className="pt-2 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={openContact}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#0284C7] via-[#059669] to-[#008744] text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer text-center"
+                  className="w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md shadow-emerald-700/20 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  Discuss Power Project
+                  <span>Request Power Plant Proposal</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <a
-                  href="tel:+912812924294"
-                  className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-center transition-colors inline-flex items-center justify-center gap-1.5"
+                  href="tel:+919904999644"
+                  className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-center transition-colors inline-flex items-center justify-center gap-1.5"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#0284C7]" />
-                  <span>+91 281 2924294</span>
+                  <Phone className="h-3.5 w-3.5 text-[#008744]" />
+                  <span>+91 99049 99644</span>
                 </a>
               </div>
-            </div>
+            </aside>
           </div>
         </header>
 
-        <hr className="border-neutral-200 dark:border-neutral-800" />
+        {/* SECTION 2: AVAILABLE GENERATOR CAPACITIES (250 kW, 500 kW, 1 MW) */}
+        <section className="relative p-6 sm:p-10 lg:p-12 rounded-3xl bg-neutral-950 text-white border border-neutral-800 overflow-hidden space-y-8 shadow-2xl">
+          <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[#0284C7]/20 rounded-full blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-[#008744]/15 rounded-full blur-3xl" />
 
-        {/* SECTION 2: WHAT IS A COAL GASIFICATION POWER PLANT? */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-              Integrated System Architecture
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              What Is a Coal Gasification Power Plant?
+          <div className="relative z-10 max-w-3xl space-y-3">
+            <SectionOverline tone="light" theme="inverse">
+              Available Generator Capacities
+            </SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+              Radhe Group's Gasification Power Generation Solutions
             </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              <p>
-                A coal gasification power plant converts coal into a combustible gas mixture through a controlled thermochemical process. Instead of burning all the coal directly in a boiler, the gasifier reacts the feedstock at elevated temperatures with a controlled amount of gasifying medium. The resulting gas—often called producer gas or syngas, depending on its composition and process—can contain carbon monoxide, hydrogen, methane, carbon dioxide, water vapour and other constituents.
-              </p>
-              <p>
-                The gas must be assessed and treated to meet the requirements of the selected power-generation equipment. A coal gasifier power plant is therefore not just a gasifier: it is an integrated system that includes gas production, gas conditioning, gas delivery, power generation, controls and safety provisions.
-              </p>
-            </div>
-
-            {/* Key Syngas Constituents Box */}
-            <div className="lg:col-span-4 p-5 sm:p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="flex items-center gap-2 text-[#0284C7] font-bold text-xs uppercase tracking-wider">
-                <Flame className="h-4 w-4 shrink-0" />
-                <span>Primary Combustible Constituents</span>
-              </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Thermochemical conversion yields a multi-component combustible gas optimized for thermal engines:
-              </p>
-              <div className="grid grid-cols-2 gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 pt-1">
-                <div className="p-2 rounded-lg bg-white dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700">
-                  <span className="text-[#0284C7] font-bold">CO</span> Carbon Monoxide
-                </div>
-                <div className="p-2 rounded-lg bg-white dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700">
-                  <span className="text-[#008744] font-bold">H₂</span> Hydrogen
-                </div>
-                <div className="p-2 rounded-lg bg-white dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700">
-                  <span className="text-[#F37021] font-bold">CH₄</span> Methane
-                </div>
-                <div className="p-2 rounded-lg bg-white dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700">
-                  <span className="text-neutral-500 font-bold">CO₂/H₂O</span> Inert & Moisture
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 3: HOW COAL GASIFICATION POWER GENERATION WORKS */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Process Flow & Operations
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              How Coal Gasification Power Generation Works
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-4xl leading-relaxed">
-              From raw coal handling to synchronized generator output, the gas-to-engine route operates across six coordinated engineering phases:
+            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+              Radhe Group offers producer gas-based engine-generator solutions in three core capacity configurations:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {processSteps.map((step) => {
-              const Icon = step.icon;
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {GENERATOR_CAPACITIES.map((cap) => (
+              <div
+                key={`${cap.value}-${cap.unit}`}
+                className="group relative overflow-hidden p-6 sm:p-7 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-600 transition-all duration-300 hover:-translate-y-1 space-y-4"
+              >
+                <span
+                  className="absolute top-0 left-0 right-0 h-1 transition-all duration-300 group-hover:h-1.5"
+                  style={{ backgroundColor: cap.accent }}
+                  aria-hidden="true"
+                />
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full"
+                    style={{ backgroundColor: `${cap.accent}22`, color: cap.accent }}
+                  >
+                    {cap.tier}
+                  </span>
+                  <Zap className="h-4.5 w-4.5" style={{ color: cap.accent }} />
+                </div>
+
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
+                    {cap.value}
+                  </span>
+                  <span className="text-xl sm:text-2xl font-extrabold" style={{ color: cap.accent }}>
+                    {cap.unit}
+                  </span>
+                </div>
+
+                <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">
+                  {cap.label}
+                </div>
+
+                <p className="text-xs text-neutral-400 leading-relaxed pt-2 border-t border-neutral-800">
+                  {cap.note}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="relative z-10 text-xs sm:text-sm text-neutral-400">
+            Final capacity and configuration depend on fuel characteristics, gas quality, site conditions, and project requirements.
+          </p>
+        </section>
+
+        {/* SECTION 3: HOW DOES GASIFICATION-BASED POWER GENERATION WORK? */}
+        <section className="space-y-8">
+          <div className="max-w-3xl space-y-2.5">
+            <SectionOverline>5-Stage Power Architecture</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              How Does Gasification-Based Power Generation Work?
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              The system converts solid fuel into combustible gas, cleans the gas, and supplies it to a specially designed engine connected to an electrical generator.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className={`p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 space-y-2.5 hover:border-[#0284C7]/50 transition-colors ${
+                  item.wide ? "sm:col-span-2 lg:col-span-2" : ""
+                }`}
+              >
+                <span className="inline-block text-xs font-mono font-bold text-[#0284C7] bg-sky-50 dark:bg-sky-950/60 px-2.5 py-1 rounded-md">
+                  STAGE {item.step}
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 4: KEY FEATURES */}
+        <section className="space-y-8">
+          <div className="max-w-3xl space-y-2.5">
+            <SectionOverline>System Highlights</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Key Features
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {KEY_FEATURES.map((feat) => {
+              const Icon = feat.icon;
               return (
                 <div
-                  key={step.number}
-                  className="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/30 space-y-3 shadow-xs hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors"
+                  key={feat.title}
+                  className="group p-6 rounded-2xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#008744]/40"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-neutral-500 bg-neutral-200/60 dark:bg-neutral-800 px-2.5 py-1 rounded-md">
-                      STEP {step.number}
-                    </span>
-                    <div
-                      className="h-8 w-8 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: `${step.accent}15`, color: step.accent }}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
+                  <div
+                    className="h-10 w-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${feat.color}15`, color: feat.color }}
+                  >
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
-                    {step.title}
+                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors">
+                    {feat.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    {step.desc}
+                    {feat.desc}
                   </p>
                 </div>
               );
@@ -318,265 +495,174 @@ export function PowerGenerationPage({ onBackToHome }: PowerGenerationPageProps) 
           </div>
         </section>
 
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 4: COAL GASIFIER GENERATOR AND SYNGAS ENGINE SYSTEM */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-              Engine Coupling & Configurations
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Coal Gasifier Generator and Syngas Engine System
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              <p>
-                A coal gasifier generator system typically combines the gasifier and gas-cleaning train with a compatible gas engine and electrical generator. The engine must be suitable for the gas composition and heating value supplied by the plant; a standard diesel generator should not be assumed to operate on producer gas without appropriate engineering and configuration. Gas quality, pressure stability, dust and tar control, and the engine manufacturer’s fuel specifications are important design considerations.
+        {/* SECTION 5: APPLICATIONS & BENEFITS */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Applications (5 cols) */}
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 space-y-5">
+            <div className="space-y-2">
+              <SectionOverline>Target Sectors</SectionOverline>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-neutral-950 dark:text-white">
+                Applications
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+                Gasification-based power generation can be considered for:
               </p>
             </div>
 
-            {/* Capacity Ratings Verification Box */}
-            <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-3">
-              <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">
-                <Info className="h-4 w-4 shrink-0" />
-                <span>Capacity Verification & Scope Advisory</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                Radhe’s supplied product information identifies <span className="font-semibold text-neutral-900 dark:text-white">250 kW, 500 kW and 1 MW</span> as main offered capacities. Confirm current availability, net electrical output, operating conditions, fuel specifications and scope of supply with Radhe before publishing these as definitive product ratings.
-              </p>
-            </div>
+            <ul className="space-y-2.5">
+              {APPLICATIONS.map((app) => (
+                <li
+                  key={app}
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white"
+                >
+                  <Factory className="h-4 w-4 text-[#0284C7] shrink-0" />
+                  <span>{app}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Module Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7]">MODULE 01</div>
-              <h4 className="text-xl font-bold text-neutral-900 dark:text-white">250 kW System</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Compact industrial power block designed for medium manufacturing facilities and continuous baseline duty.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#008744]">MODULE 02</div>
-              <h4 className="text-xl font-bold text-neutral-900 dark:text-white">500 kW System</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Mid-scale captive power plant tailored for high-energy processing, kilns, and multi-line industrial plants.
-              </p>
+          {/* Benefits (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 space-y-5 shadow-xs">
+            <div className="space-y-2">
+              <SectionOverline>Strategic Value</SectionOverline>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-neutral-950 dark:text-white">
+                Benefits of Gasification-Based Power Generation
+              </h2>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0B0E0C] border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#F37021]">MODULE 03</div>
-              <h4 className="text-xl font-bold text-neutral-900 dark:text-white">1 MW Utility Block</h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Heavy industrial energy installation configured with parallel syngas engine trains for high continuous availability.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 5: APPLICATIONS OF A COAL GASIFIER POWER PLANT */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Industrial Deployment
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Applications of a Coal Gasifier Power Plant
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 flex items-start gap-3.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center shrink-0 mt-0.5">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">On-Site Industrial Power</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
-                  Industrial facilities evaluating on-site power generation to insulate operations from external grid outages or tariffs.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 flex items-start gap-3.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center shrink-0 mt-0.5">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">Abundant Coal Infrastructure</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
-                  Plants with a suitable, consistent coal supply and the infrastructure required for bulk solids storage and handling.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 flex items-start gap-3.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center shrink-0 mt-0.5">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">Compatible Manufacturing Operations</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
-                  Manufacturing operations where electricity demand, operating profile and site conditions support a gasification-based system.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800 flex items-start gap-3.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-[#008744] flex items-center justify-center shrink-0 mt-0.5">
-                <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white">Combined Heat & Power (CHP)</h4>
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
-                  Projects evaluating combined use of process heat and electricity, where the system is specifically designed for co-generation.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Feasibility Note Callout */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-sky-500/10 border border-sky-500/25 space-y-3">
-            <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-bold text-xs uppercase tracking-wider">
-              <ShieldAlert className="h-4 w-4 shrink-0" />
-              <span>Project Feasibility & Environmental Assessment</span>
-            </div>
-            <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              Suitability should be assessed case by case. Coal gasification involves emissions, ash and residue management, gas-cleaning requirements, fuel handling, and potentially significant capital and operating costs. A feasibility study should compare the proposed system with other power-generation options and account for local environmental and permitting requirements.
-            </p>
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 6: KEY FACTORS WHEN SELECTING A GASIFICATION POWER GENERATION SYSTEM */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Engineering Evaluation
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Key Factors When Selecting a Gasification Power Generation System
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-4xl leading-relaxed">
-              System feasibility requires rigorous review of operational parameters, feed consistency, and balance of plant:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {keyFactors.map((factor, index) => (
-              <div
-                key={index}
-                className="p-4 sm:p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 flex items-start gap-3"
-              >
-                <div className="h-6 w-6 rounded-md bg-[#0284C7]/15 text-[#0284C7] flex items-center justify-center shrink-0 mt-0.5 font-mono text-xs font-bold">
-                  {index + 1}
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                  {factor}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* SECTION 7: WHY DISCUSS YOUR PROJECT WITH RADHE? */}
-        <section className="space-y-4">
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#008744]">
-              Technical Expertise
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              Why Discuss Your Project with Radhe?
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed max-w-4xl">
-            A practical system proposal starts with the project’s fuel, power and site requirements. Radhe can discuss the intended application and clarify the proposed gasifier configuration, gas-cleaning requirements, generator-set scope and technical information needed for evaluation. Final performance and economics should be based on project-specific engineering and verified data.
-          </p>
-        </section>
-
-        {/* SECTION 8: REQUEST INFORMATION / PROJECT CTA */}
-        <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-sky-950 via-[#01334E] to-[#002235] text-white space-y-6 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 translate-x-12 -translate-y-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-          <SectionOverline tone="blue" theme="inverse">
-            Feasibility & System Sizing
-          </SectionOverline>
-
-          <div className="max-w-3xl space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-              Request Information for a Coal Gasification Power Plant
-            </h2>
-            <p className="text-sm sm:text-base text-sky-100/90 leading-relaxed">
-              To begin a technical discussion, share your required electrical capacity, coal analysis if available, daily operating hours, site location, expected load profile and whether you also need process heat. These details help determine the information required for a feasibility assessment and an appropriate gasification power generation system.
-            </p>
-          </div>
-
-          <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
-            <button
-              type="button"
-              onClick={openContact}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-sky-950 hover:bg-sky-50 active:scale-95 transition-all shadow-lg cursor-pointer"
-            >
-              <span>Submit Project Requirements</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <a
-              href="mailto:info@radhegroup.com"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-all text-center"
-            >
-              <Mail className="h-4 w-4" />
-              <span>info@radhegroup.com</span>
-            </a>
-          </div>
-        </section>
-
-        {/* SECTION 9: FAQS */}
-        <section id="power-faqs" className="space-y-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-            <HelpCircle className="h-4 w-4" />
-            <span>Frequently Asked Questions</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            Answers to Common Technical Questions
-          </h2>
-
-          <Accordion type="single" collapsible defaultValue="faq-0" className="space-y-3.5">
-            {powerFaqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`faq-${index}`}
-                className="border border-neutral-200 dark:border-neutral-800 rounded-2xl bg-white dark:bg-[#0B0E0C] shadow-xs px-5 sm:px-6 transition-all hover:border-neutral-300 dark:hover:border-neutral-700 overflow-hidden"
-              >
-                <AccordionTrigger className="py-4 sm:py-5 hover:no-underline group">
-                  <div className="flex items-start gap-3 sm:gap-4 text-left pr-2">
-                    <span className="shrink-0 text-xs font-mono font-bold text-[#0284C7] bg-[#0284C7]/10 rounded-lg px-2.5 py-1 mt-0.5 border border-[#0284C7]/20">
-                      0{index + 1}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white group-hover:text-[#0284C7] transition-colors leading-snug">
-                      {faq.question}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {BENEFITS.map((b, idx) => (
+                <div
+                  key={b.num}
+                  className={`p-4 sm:p-5 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 space-y-1.5 ${
+                    idx === BENEFITS.length - 1 ? "sm:col-span-2" : ""
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950 dark:text-white">
+                      {b.title}
+                    </h3>
+                    <span className="text-[10px] font-mono font-bold text-[#008744]">
+                      {b.num}
                     </span>
                   </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm leading-relaxed pl-10 sm:pl-12 pr-2 pb-5 border-t border-neutral-100 dark:border-neutral-800/80 pt-3">
-                  <p>{faq.answer}</p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {b.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
+        {/* SECTION 6: IMPORTANT TECHNICAL CONSIDERATIONS & SAFETY */}
+        <section className="p-6 sm:p-10 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/40 space-y-6">
+          <div className="max-w-3xl space-y-2.5">
+            <SectionOverline>Engineering &amp; Safety Scope</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Important Technical Considerations
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Successful producer gas-based power generation depends on more than the gasifier and engine capacity. The complete system must be designed around:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {TECHNICAL_CONSIDERATIONS.map((item, idx) => (
+              <div
+                key={item}
+                className={`p-4 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 flex items-start gap-3 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 ${
+                  idx === TECHNICAL_CONSIDERATIONS.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""
+                }`}
+              >
+                <Gauge className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
+                <span className="font-medium leading-snug">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* CO Safety Callout */}
+          <div className="p-4 sm:p-5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-900/60 flex items-start gap-3 text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">
+            <ShieldAlert className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <p>
+              <strong className="text-neutral-950 dark:text-white">Safety Requirement:</strong> Producer gas contains carbon monoxide, which is highly toxic. Appropriate gas-tight equipment, leak detection, monitoring, ventilation, and safety procedures are essential.
+            </p>
+          </div>
+        </section>
+
+        {/* SECTION 7: FREQUENTLY ASKED QUESTIONS (5 QUESTIONS) */}
+        <section id="faq" className="space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <SectionOverline>Common Questions</SectionOverline>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/40 px-5 sm:px-8">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-0"
+              className="divide-y divide-neutral-200 dark:divide-neutral-800"
+            >
+              {POWER_FAQS.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`item-${index}`} className="border-none py-1">
+                  <AccordionTrigger className="text-left py-4 text-sm sm:text-base font-semibold text-neutral-900 dark:text-white hover:text-[#008744] hover:no-underline cursor-pointer">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pb-4">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* SECTION 8: BOTTOM CTA */}
+        <section className="pb-4">
+          <div className="relative p-8 sm:p-12 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 overflow-hidden space-y-6">
+            <div className="space-y-3 max-w-3xl">
+              <SectionOverline>Captive Clean Electricity</SectionOverline>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-neutral-950 dark:text-white leading-tight">
+                Plan Your Gasification Power Generation Project with Radhe Group
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Evaluating a 250 kW, 500 kW, or 1 MW producer gas power generation plant? Share your feedstock availability, electricity demand, and site operating schedule with Radhe Group's engineering team for a project-specific configuration and feasibility review.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onClick={openContact}
+                className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-md shadow-emerald-700/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+              >
+                <span>Contact Our Engineering Team</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href="tel:+919904999644"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] transition-colors py-2.5 px-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#008744]" />
+                <span>+91 99049 99644</span>
+              </a>
+              <a
+                href="mailto:info@radhegroup.com"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] transition-colors py-2.5 px-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#F37021]" />
+                <span>info@radhegroup.com</span>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* Footer Component */}
+      {/* Global Footer */}
       <FooterSection />
     </div>
   );

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "@/components/ui/image";
 import { FooterSection } from "@/components/sections/footer-section";
 import { SectionOverline } from "@/components/ui/section-overline";
+import { navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -10,152 +12,70 @@ import {
   CheckCircle2,
   Target,
   Compass,
-  Factory,
-  Cog,
-  Globe,
-  Phone,
-  Mail,
+  FlaskConical,
+  Microscope,
   Flame,
-  Zap,
-  RotateCcw,
-  Layers,
   ShieldCheck,
-  Award,
-  Clock,
-  TrendingUp,
   Cpu,
-  BarChart3
+  Globe
 } from "lucide-react";
 
 interface AboutPageProps {
   onBackToHome?: () => void;
 }
 
-const portfolioTechnologies = [
-  {
-    title: "Biomass & Coal Gasification",
-    route: "#biomass-gasification",
-    color: "#008744",
-    icon: Flame,
-    role: "Fuel Transformation",
-    desc: "Converts suitable carbon-based feedstocks into clean combustible syngas to replace expensive furnace oil, diesel, and natural gas in heavy industrial heating.",
-  },
-  {
-    title: "Tyre & Plastic Pyrolysis",
-    route: "#pyrolysis",
-    color: "#E31E24",
-    icon: RotateCcw,
-    role: "Circular Resource Recovery",
-    desc: "Continuous batch and automated plants processing end-of-life tyres and discarded plastics into recovered pyrolysis oil, high-grade carbon black, and tensile steel.",
-  },
-  {
-    title: "Industrial Drying Systems",
-    route: "#drying",
-    color: "#F37021",
-    icon: Zap,
-    role: "Material Preparation",
-    desc: "Rotary and flash drying systems engineered to reduce feedstock moisture content accurately, preparing materials for downstream gasification, briquetting, or combustion.",
-  },
-  {
-    title: "Biomass Briquetting",
-    route: "#briquetting",
-    color: "#008744",
-    icon: Factory,
-    role: "Solid Bio-Fuel Production",
-    desc: "Binds loose agricultural and forestry residues into dense, high-calorific solid bio-coal briquettes without artificial binders for standard industrial boilers.",
-  },
-  {
-    title: "CO (Carbon Monoxide) Generation",
-    route: "#co-generation",
-    color: "#0284C7",
-    icon: Cog,
-    role: "Chemical Process Synthesis",
-    desc: "High-purity carbon monoxide gas generating plants custom-engineered for metallurgy, specialty chemical synthesis, and downstream industrial processing.",
-  },
-  {
-    title: "Power Generation (Gas to Engine)",
-    route: "#power-generation",
-    color: "#F37021",
-    icon: Zap,
-    role: "Decentralized Clean Power",
-    desc: "Integrated gasification systems coupled with heavy-duty gas engines for continuous off-grid or grid-synchronized thermal and electrical power generation.",
-  },
-  {
-    title: "Waste Heat Recovery (Heat Pipe)",
-    route: "#waste-heat-recovery",
-    color: "#008744",
-    icon: Layers,
-    role: "Thermal Energy Conservation",
-    desc: "Superconducting heat-pipe heat exchangers extracting unutilized thermal energy from flue gases to preheat boiler feed water, combustion air, or process ovens.",
-  },
-  {
-    title: "Fluidized Bed Hot Air Generators",
-    route: "#fluidized-bed",
-    color: "#E31E24",
-    icon: Flame,
-    role: "Clean Process Air",
-    desc: "High-efficiency thermal systems generating clean, constant-temperature hot air using low-cost solid biomass, agro-waste, and domestic fuels.",
-  },
-];
-
 const diversifiedBusinesses = [
+  {
+    name: "Radhe Renewable Energy Development",
+    badge: "Technology Core",
+    desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
+    accentColor: "#008744",
+  },
   {
     name: "Hi-Green Carbon Ltd.",
     badge: "Publicly Listed",
     desc: "Pioneering continuous waste tyre recycling, recovered carbon black (rCB), and recovered fuel oil production with global export certifications.",
+    accentColor: "#F37021",
   },
   {
     name: "Hi-Mac Casting Pvt. Ltd.",
     badge: "Precision Metallurgy",
     desc: "Manufacturing heavy-duty graded casting components and engineered machine parts for gasifiers, rotary kilns, and industrial machinery.",
-  },
-  {
-    name: "Hi-Can Industries Pvt. Ltd.",
-    badge: "Advanced Packaging",
-    desc: "Specialized metal and industrial container packaging solutions meeting rigorous commercial and export packaging safety standards.",
-  },
-  {
-    name: "Radhe Renewable Energy Development",
-    badge: "Technology Core",
-    desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
-  },
-  {
-    name: "Vitagreen Food & Spices",
-    badge: "Agro-Processing",
-    desc: "Diversified agricultural value-addition focusing on sustainable cultivation, hygienic spice processing, and food preservation.",
+    accentColor: "#0284C7",
   },
 ];
 
-const realRequirementFactors = [
+const rdFacilities = [
   {
-    title: "Feedstock Characteristics",
-    desc: "Bulk density, ash fusion temperature, volatile matter, and particle sizing determine gasifier reactor geometry and grate automation.",
-    icon: Cpu,
-  },
-  {
-    title: "Moisture Content Realities",
-    desc: "Raw biomass and wastes vary widely in moisture. Systems must incorporate dedicated thermal drying stages to maintain calorific efficiency.",
-    icon: Layers,
-  },
-  {
-    title: "Operating Temperatures",
-    desc: "Different industrial kilns and furnaces require precise flame profiles and controlled delivery temperatures for uninterrupted quality.",
+    title: "Advanced Fuel Testing Laboratory",
+    desc: "Comprehensive characterization of biomass, coal, and alternative solid fuels for real industrial duty.",
     icon: Flame,
+    accent: "#008744",
   },
   {
-    title: "Energy Consumption & Balance",
-    desc: "Parasitic electrical load and fan power are minimized to ensure high net energy yield and tangible monthly operational cost savings.",
-    icon: BarChart3,
+    title: "Ultimate and Proximate Analysis Facility",
+    desc: "Precise elemental, moisture, volatile matter, fixed carbon, and ash analysis to engineer optimal process parameters.",
+    icon: FlaskConical,
+    accent: "#F37021",
   },
   {
-    title: "Safety & Plant Integrity",
-    desc: "Dual flame arrestors, automated nitrogen purging, fail-safe water seals, and positive pressure regulation safeguard continuous 24/7 duty.",
+    title: "Physical, Chemical & Biological Testing Facility",
+    desc: "Multi-disciplinary evaluation of feedstock properties, reaction byproducts, and process outputs.",
+    icon: Microscope,
+    accent: "#0284C7",
+  },
+  {
+    title: "All-Metal Testing Facility",
+    desc: "Metallurgical verification and material testing ensuring high-temperature alloy durability and equipment reliability.",
     icon: ShieldCheck,
+    accent: "#E31E24",
   },
   {
-    title: "Maintenance & Wear Longevity",
-    desc: "Engineered with replaceable high-chrome refractory linings, heavy-duty wear plates, and accessible cleanouts for minimum downtime.",
-    icon: Cog,
+    title: "State-of-the-Art Analytical Instrumentation",
+    desc: "State-of-the-art laboratory equipped with spectrometers, Gas Chromatograph, Bomb Calorimeter & other latest and hi-tech equipment.",
+    icon: Cpu,
+    accent: "#10B981",
+    wide: true,
   },
 ];
 
@@ -199,28 +119,15 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
   }, []);
 
   const openContact = () => {
-    if (typeof window !== "undefined") {
-      window.location.hash = "#contact";
-      window.dispatchEvent(new CustomEvent("open-contact-modal"));
-    }
+    openContactModal();
   };
 
   const handleHomeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (onBackToHome) {
-      e.preventDefault();
       onBackToHome();
     } else {
-      window.location.hash = "";
-      window.location.pathname = "/";
-    }
-  };
-
-  const navigateToTech = (hash: string) => {
-    const route = hash.replace(/^#\/?/, "").toLowerCase();
-    if (typeof window !== "undefined") {
-      window.location.hash = hash;
-      window.dispatchEvent(new CustomEvent("navigate-route", { detail: route }));
-      window.scrollTo({ top: 0, behavior: "instant" });
+      navigateToRoute("home");
     }
   };
 
@@ -261,9 +168,27 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                India's industrial growth depends on more than energy. It requires better ways to use available resources, improve production processes, manage waste, and develop technologies suited to real operating conditions. Radhe Group of Energy works across these areas through its experience in renewable energy, industrial equipment, resource recovery, and diversified manufacturing businesses.
-              </p>
+              <div className="space-y-4">
+                <p className="text-sm sm:text-base md:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
+                  Under the leadership of <strong className="text-neutral-950 dark:text-white font-semibold">Dr. Shailesh Makadia</strong>, the group has developed its capabilities around industrial problem-solving and technology-led business development. Its roots in biomass energy and bio-coal have grown into a broader portfolio that includes gasification systems, industrial heating, biomass processing, waste heat recovery, and waste conversion technologies.
+                </p>
+
+                <p className="text-sm sm:text-base md:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
+                  Rather than treating every industrial requirement as the same, we focus on understanding the material, process, and operating conditions involved. This approach helps us develop solutions around practical requirements instead of relying on a one-size-fits-all approach.
+                </p>
+
+                <div className="pt-1 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#008744] shrink-0" /> Material-First Assessment
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#F37021] shrink-0" /> Process Thermodynamics
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0" /> Real Operating Conditions
+                  </span>
+                </div>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
@@ -322,7 +247,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F37021]/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-6 space-y-5">
               <SectionOverline tone="light" theme="inverse">
                 Executive Leadership & Technical Heritage
               </SectionOverline>
@@ -331,41 +256,48 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 Engineering Grounded in Practical Application
               </h2>
 
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                Under the leadership of <strong className="text-white">Dr. Shailesh Makadia</strong>, the group has developed its capabilities around industrial problem-solving and technology-led business development. Its roots in biomass energy and bio-coal have grown into a broader portfolio that includes gasification systems, industrial heating, biomass processing, waste heat recovery, and waste conversion technologies.
-              </p>
-
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                Rather than treating every industrial requirement as the same, we focus on understanding the material, process, and operating conditions involved. This approach helps us develop solutions around practical requirements instead of relying on a one-size-fits-all approach.
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-neutral-400">
-                <span className="flex items-center gap-1.5 text-white">
-                  <CheckCircle2 className="h-4 w-4 text-[#008744]" /> Material-First Assessment
-                </span>
-                <span className="flex items-center gap-1.5 text-white">
-                  <CheckCircle2 className="h-4 w-4 text-[#F37021]" /> Process Thermodynamics
-                </span>
-                <span className="flex items-center gap-1.5 text-white">
-                  <CheckCircle2 className="h-4 w-4 text-[#0284C7]" /> Real Operating Conditions
-                </span>
+              {/* Founder Portrait */}
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-2xl">
+                <Image
+                  src="/images/founder-chairman.jpg"
+                  alt="Dr. Shailesh Makadia — Founder & Chairman, Radhe Group of Energy"
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                  <div>
+                    <div className="text-sm sm:text-base font-bold text-white leading-tight">
+                      Dr. Shailesh Makadia
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-neutral-300">
+                      Founder &amp; Chairman, Radhe Group of Energy
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 sm:p-8 space-y-4">
+            <div className="lg:col-span-6 bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 sm:p-8 space-y-5">
               <div className="text-[11px] font-bold tracking-widest text-[#F37021] uppercase">
                 Chairman's Philosophy
               </div>
-              <blockquote className="text-base sm:text-lg font-medium text-white italic leading-relaxed">
+              <blockquote className="text-base sm:text-lg md:text-xl font-medium text-white italic leading-relaxed">
                 “Industrial equipment must perform under actual production conditions, not just on paper. Turning raw biomass residues and complex waste streams into predictable thermal energy and recovered materials demands rigorous, application-focused engineering.”
               </blockquote>
-              <div className="pt-2 border-t border-neutral-800 flex items-center justify-between">
+              <div className="pt-3 border-t border-neutral-800 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-bold text-white">Dr. Shailesh Makadia</div>
-                  <div className="text-xs text-neutral-400">Founder & Chairman, Radhe Group of Energy</div>
+                  <div className="text-xs text-neutral-400">Founder &amp; Chairman, Radhe Group of Energy</div>
                 </div>
-                <div className="h-10 w-10 rounded-full bg-[#008744]/20 border border-[#008744]/40 flex items-center justify-center text-[#008744] font-bold">
-                  SM
+                <div className="relative h-11 w-11 rounded-full overflow-hidden border border-[#008744]/60 shrink-0">
+                  <Image
+                    src="/images/founder-chairman.jpg"
+                    alt="Dr. Shailesh Makadia"
+                    fill
+                    className="object-cover object-top"
+                  />
                 </div>
               </div>
             </div>
@@ -446,52 +378,9 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
 
             <div className="shrink-0">
               <span className="text-xs font-mono font-bold text-neutral-500 uppercase">
-                8 Clean Technologies • 5 Industrial Verticals
+                3 Industrial Verticals
               </span>
             </div>
-          </div>
-
-          {/* Technology Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {portfolioTechnologies.map((tech) => {
-              const IconComponent = tech.icon;
-              return (
-                <div
-                  key={tech.title}
-                  onClick={() => navigateToTech(tech.route)}
-                  className="group relative p-6 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer flex flex-col justify-between"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div
-                        className="h-10 w-10 rounded-lg flex items-center justify-center text-white"
-                        style={{ backgroundColor: tech.color }}
-                      >
-                        <IconComponent className="h-5 w-5" />
-                      </div>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-400 dark:text-neutral-500">
-                        {tech.role}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors leading-snug">
-                      {tech.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                      {tech.desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-bold">
-                    <span className="text-neutral-800 dark:text-neutral-200 group-hover:text-[#008744] transition-colors">
-                      Learn Technology
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-neutral-400 group-hover:translate-x-1 group-hover:text-[#008744] transition-all" />
-                  </div>
-                </div>
-              );
-            })}
           </div>
 
           {/* Diversified Businesses Subsection */}
@@ -501,23 +390,37 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 Diversified Business Interests
               </h3>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-4xl">
-                Alongside energy and clean-tech activities, the group's broader business interests include casting, packaging, food and spices, and other diversified operations. Each business contributes to the group's development through its own area of expertise.
+                Alongside core renewable energy engineering, the group's specialized enterprises span continuous waste tyre recycling and precision heavy casting. Each business contributes to the group's development through its own area of expertise.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-2">
               {diversifiedBusinesses.map((biz) => (
                 <div
                   key={biz.name}
-                  className="p-4 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2 shadow-xs"
+                  className="group relative overflow-hidden p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2.5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-900/10 hover:border-[#008744]/50 dark:hover:border-[#008744]/60 cursor-pointer"
                 >
-                  <span className="block text-xs font-mono font-bold uppercase tracking-[0.16em] pb-1.5 border-b border-neutral-200 dark:border-neutral-800 text-[#008744]">
-                    {biz.badge}
-                  </span>
-                  <div className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white">
+                  {/* Animated Top Accent Bar */}
+                  <span
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-1 transition-all duration-300 group-hover:h-1.5"
+                    style={{ backgroundColor: biz.accentColor }}
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800">
+                    <span
+                      className="text-xs font-mono font-bold uppercase tracking-[0.16em]"
+                      style={{ color: biz.accentColor }}
+                    >
+                      {biz.badge}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-neutral-400 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#008744] shrink-0" />
+                  </div>
+
+                  <div className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white transition-colors duration-200 group-hover:text-[#008744]">
                     {biz.name}
                   </div>
-                  <p className="text-[11px] text-neutral-500 leading-snug">
+                  <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors duration-200 group-hover:text-neutral-700 dark:group-hover:text-neutral-300">
                     {biz.desc}
                   </p>
                 </div>
@@ -526,98 +429,79 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
           </div>
         </section>
 
-        {/* SECTION 4: BUILT AROUND REAL INDUSTRIAL REQUIREMENTS */}
-        <section className="space-y-8">
-          <div className="max-w-3xl space-y-2.5">
-            <SectionOverline>
-              Operational Reality
+        {/* SECTION 4: RESEARCH & DEVELOPMENT */}
+        <section className="relative p-6 sm:p-10 lg:p-12 rounded-3xl bg-neutral-950 text-white border border-neutral-800 overflow-hidden space-y-8 shadow-2xl">
+          <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[#008744]/15 rounded-full blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-[#0284C7]/15 rounded-full blur-3xl" />
+
+          <div className="relative z-10 max-w-4xl space-y-3.5">
+            <SectionOverline tone="light" theme="inverse">
+              Central Government Approved In-House R&amp;D Center
             </SectionOverline>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-neutral-950 dark:text-white">
-              Built Around Real Industrial Requirements
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+              Research &amp; Development
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Industrial equipment must perform under actual production conditions, not just on paper. Feedstock characteristics, moisture content, operating temperatures, energy consumption, safety requirements, and maintenance needs can all influence how a system performs.
+            <p className="text-base sm:text-lg md:text-xl font-semibold italic text-emerald-400">
+              “Nothing is ultimate as the next one will be better…”
             </p>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              At Radhe Group, our engineering approach takes these practical factors into consideration when developing and selecting suitable technologies. Research, process knowledge, equipment design, and manufacturing expertise help inform decisions around specific applications.
+            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed pt-1">
+              R &amp; D is the heart of our organization. The key to our success till today is mainly based on our passionate approach towards R &amp; D. In our <strong className="text-white font-semibold">Central Government Approved in-house R &amp; D Center</strong>, we develop and carry on innovations in process development, process implementation, process controls, cost reduction, quality improvement, and investigate potential growth areas for Radhe with the help of:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {realRequirementFactors.map((factor, idx) => {
-              const IconComp = factor.icon;
+          {/* 5 R&D Laboratory & Testing Facilities */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {rdFacilities.map((fac, idx) => {
+              const Icon = fac.icon;
               return (
                 <div
-                  key={factor.title}
-                  className="p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-3 hover:border-[#008744]/50 transition-colors shadow-xs"
+                  key={fac.title}
+                  className={`p-5 sm:p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800 space-y-3 hover:border-[#008744]/50 transition-colors ${
+                    fac.wide ? "md:col-span-2 lg:col-span-2" : ""
+                  }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[#008744]">
-                      <IconComp className="h-5 w-5" />
+                    <div
+                      className="h-10 w-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${fac.accent}22`, color: fac.accent }}
+                    >
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-neutral-400">0{idx + 1}</span>
+                    <span className="text-xs font-mono font-bold text-neutral-500">
+                      0{idx + 1}
+                    </span>
                   </div>
-
-                  <h3 className="text-base font-bold text-neutral-950 dark:text-white">
-                    {factor.title}
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                    {fac.title}
                   </h3>
-
-                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    {factor.desc}
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                    {fac.desc}
                   </p>
                 </div>
               );
             })}
           </div>
 
-          <div className="p-5 sm:p-6 rounded-xl bg-[#008744]/5 border border-[#008744]/20 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            <strong className="text-neutral-950 dark:text-white">Our Objective:</strong> To provide solutions that address the customer's operational needs while considering efficiency, reliability, cost, and responsible resource use. We recognize that the right approach for one industry or material may not be appropriate for another.
-          </div>
-        </section>
-
-        {/* SECTION 5: FROM AVAILABLE RESOURCES TO INDUSTRIAL APPLICATIONS */}
-        <section className="p-8 sm:p-12 rounded-3xl bg-neutral-900 text-white border border-neutral-800 space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <SectionOverline tone="orange" theme="inverse">
-              Resource Recovery Paradigm
-            </SectionOverline>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
-              From Available Resources to Industrial Applications
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              Many industrial and agricultural processes generate materials that can be used more effectively. Biomass residues, for example, may be suitable for fuel production or thermal applications when properly processed. Selected waste streams may also offer opportunities for material recovery and energy conversion.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#008744]">Biomass Processing & Bio-Coal</div>
-              <h3 className="text-lg font-bold text-white">Residues into High-Density Fuel</h3>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                Agricultural stalks, groundnut shells, bagasse, and forestry residues processed through drying and briquetting into dense solid fuels, reducing virgin coal consumption.
+          {/* Global Scientific Network & Closing Commitment */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-1">
+            <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-neutral-900/70 border border-neutral-800 flex items-start gap-4">
+              <div className="h-10 w-10 rounded-xl bg-[#0284C7]/20 text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+                <Globe className="h-5 w-5" />
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Our R &amp; D team of qualified scientists networks with the global scientific community including companies, universities, government organizations, and scientists with similar interest areas. Dedicated and experienced team of scientists engaged in research activities for biomass and related green energy technology.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#F37021]">Gasification & Process Heating</div>
-              <h3 className="text-lg font-bold text-white">Solid Biomass into Clean Producer Gas</h3>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                Controlled thermochemical conversion supplying combustible gas to ceramic kilns, chemical dryers, re-rolling mills, and furnaces with precise temperature management.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">Pyrolysis & Resource Conversion</div>
-              <h3 className="text-lg font-bold text-white">End-of-Life Waste into Recoverable Products</h3>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                Processing discarded tyres and plastic waste without combustion, producing recovered oil, high-grade carbon black, and scrap steel for downstream circular industries.
+            <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#008744]/25 via-neutral-900 to-neutral-900 border border-[#008744]/40 flex flex-col justify-center">
+              <p className="text-sm sm:text-base font-bold text-white leading-relaxed">
+                Radhe is committed not only to providing next-generation solutions to our clients,{" "}
+                <span className="text-emerald-400">
+                  but to helping in providing tomorrow’s products today.
+                </span>
               </p>
             </div>
           </div>
-
-          <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-4xl pt-2">
-            Our work in biomass processing, industrial drying, gasification, briquetting, and pyrolysis reflects this practical focus on resource utilization. Each application requires appropriate technology, suitable feedstock, and careful consideration of its technical and economic feasibility. By developing solutions for different stages of industrial processing, Radhe Group aims to help businesses make informed choices about energy use, material preparation, and resource recovery.
-          </p>
         </section>
 
         {/* SECTION 6: OUR JOURNEY AND EXPERIENCE */}

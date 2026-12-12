@@ -112,12 +112,7 @@ export function ContactModal() {
       {/* Global Floating "REQUEST A QUOTE" Side Tab (Visible on tablet & desktop) */}
       <button
         type="button"
-        onClick={() => {
-          setIsOpen(true);
-          if (typeof window !== "undefined") {
-            window.location.hash = "#contact";
-          }
-        }}
+        onClick={() => setIsOpen(true)}
         className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-[#008744] hover:bg-[#F37021] text-white py-4 px-2.5 font-bold text-xs tracking-widest uppercase rounded-l-lg shadow-2xl transition-all duration-300 items-center gap-1.5 cursor-pointer group"
         style={{
           writingMode: "vertical-rl",
@@ -131,12 +126,7 @@ export function ContactModal() {
       {/* Mobile & Tablet Floating "Get Quote" Button */}
       <button
         type="button"
-        onClick={() => {
-          setIsOpen(true);
-          if (typeof window !== "undefined") {
-            window.location.hash = "#contact";
-          }
-        }}
+        onClick={() => setIsOpen(true)}
         className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 bg-[#008744] hover:bg-[#00733a] text-white px-4 py-2.5 min-h-[44px] rounded-lg shadow-xl flex items-center gap-2 font-bold text-xs tracking-wider uppercase active:scale-95 transition-all border border-white/15"
         aria-label="Request a Quote"
       >
@@ -189,7 +179,7 @@ export function ContactModal() {
                 <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800 text-xs text-neutral-500 space-y-1.5 max-w-md mx-auto">
                   <p>
                     <span className="font-medium text-neutral-700 dark:text-neutral-300">Direct Helpline: </span>
-                    <a href="tel:+912812924294" className="text-[#008744] font-semibold hover:underline">+91 281 2924294</a>
+                    <a href="tel:+919904999644" className="text-[#008744] font-semibold hover:underline">+91 99049 99644</a>
                   </p>
                   <p>
                     <span className="font-medium text-neutral-700 dark:text-neutral-300">Email: </span>
@@ -364,9 +354,9 @@ export function ContactModal() {
 
                 {/* Footer Fast Contact Info */}
                 <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-2.5 text-[11px] text-neutral-500">
-                  <a href="tel:+912812924294" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
+                  <a href="tel:+919904999644" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
                     <Phone className="h-3 w-3 text-[#008744]" />
-                    <span>Office: +91 281 2924294</span>
+                    <span>Office: +91 99049 99644</span>
                   </a>
                   <a href="mailto:info@radhegroup.com" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
                     <Mail className="h-3 w-3 text-[#008744]" />

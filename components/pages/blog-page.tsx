@@ -3,6 +3,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { articlesData, BlogPost } from "@/data/blog-posts";
+import { SectionOverline } from "@/components/ui/section-overline";
+import { navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -10,16 +12,20 @@ import {
   ArrowRight,
   X,
   Phone,
-  Mail
+  Mail,
+  Calendar,
+  Clock,
+  BookOpen,
+  CheckCircle2,
+  Sparkles,
 } from "lucide-react";
-import { SectionOverline } from "@/components/ui/section-overline";
 
 const categoryList = [
   "All Articles",
   "Biomass Gasification",
   "Tyre & Plastic Pyrolysis",
   "Industrial Drying",
-  "Energy Transition"
+  "Energy Transition",
 ] as const;
 
 interface BlogPageProps {
@@ -33,262 +39,501 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    document.title = "Engineering Blog & Technical Articles | Radhe Group of Energy";
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement("meta");
+      metaDesc.setAttribute("name", "description");
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute(
+      "content",
+      "Technical engineering guides and research publications by Radhe Group of Energy covering biomass gasification, continuous tyre pyrolysis, industrial drying, captive power, and waste heat recovery."
+    );
   }, []);
 
   const openContact = () => {
-    if (typeof window !== "undefined") {
-      window.location.hash = "#contact";
-      window.dispatchEvent(new CustomEvent("open-contact-modal"));
-    }
+    openContactModal();
   };
 
   const handleHomeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (onBackToHome) {
-      e.preventDefault();
       onBackToHome();
     } else {
-      window.location.hash = "#";
-      window.location.pathname = "/";
+      navigateToRoute("home");
     }
   };
 
   const handleArticleClick = (e: React.MouseEvent, slug: string) => {
-    // If normal left-click without modifiers, use SPA navigation
-    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
       if (onSelectArticle) {
         onSelectArticle(slug);
-      } else if (typeof window !== "undefined") {
-        window.location.hash = `#blog/${slug}`;
-        window.dispatchEvent(
-          new CustomEvent("navigate-route", {
-            detail: { route: "blog-post", slug },
-          })
-        );
+      } else {
+        navigateToRoute("blog-post", { slug });
       }
     }
   };
 
-  // Filtered Articles
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { "All Articles": articlesData.length };
+    for (const article of articlesData) {
+      counts[article.category] = (counts[article.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
+
   const filteredArticles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return articlesData.filter((article) => {
       const matchCat =
         selectedCategory === "All Articles" || article.category === selectedCategory;
       const matchQuery =
-        searchQuery.trim() === "" ||
-        article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        article.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        article.sections.some((s) => s.body.toLowerCase().includes(searchQuery.toLowerCase()));
+        q === "" ||
+        article.title.toLowerCase().includes(q) ||
+        article.summary.toLowerCase().includes(q) ||
+        article.category.toLowerCase().includes(q) ||
+        article.author.toLowerCase().includes(q) ||
+        article.sections.some((s) => s.body.toLowerCase().includes(q));
       return matchCat && matchQuery;
     });
   }, [selectedCategory, searchQuery]);
 
+  const showFeatured =
+    selectedCategory === "All Articles" &&
+    searchQuery.trim() === "" &&
+    filteredArticles.length > 0;
+  const featuredArticle: BlogPost | null = showFeatured ? filteredArticles[0] : null;
+  const gridArticles: BlogPost[] = showFeatured
+    ? filteredArticles.slice(1)
+    : filteredArticles;
+
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-[#0A0D0B] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
-
-      {/* Full Width Wrapper */}
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-8 sm:py-12 space-y-12 sm:space-y-16">
-
-        {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 sm:pb-5 border-b border-neutral-200 dark:border-neutral-800">
+    <div className="w-full min-h-screen bg-white dark:bg-[#070908] text-neutral-900 dark:text-neutral-100 font-sans antialiased">
+      {/* Main Container */}
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1560px] mx-auto py-6 sm:py-10 space-y-12 sm:space-y-16">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 text-xs text-neutral-500 pb-4 border-b border-neutral-200 dark:border-neutral-800"
+        >
           <button
             type="button"
             onClick={handleHomeClick}
             className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#008744]" />
             <span>Back to Home</span>
           </button>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="hover:text-neutral-900 dark:hover:text-white cursor-pointer" onClick={handleHomeClick}>Home</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
+            <span
+              className="hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+              onClick={handleHomeClick}
+            >
+              Home
+            </span>
             <ChevronRight className="h-3 w-3 text-neutral-400" />
-            <span className="text-neutral-900 dark:text-white font-medium">
+            <span className="text-neutral-900 dark:text-white font-semibold">
               Engineering Blog
             </span>
           </div>
         </nav>
 
-        {/* Header & Overview */}
+        {/* EDITORIAL MASTHEAD */}
         <header className="space-y-6">
           <SectionOverline>
-            Technical Knowledge &middot; Radhe Group of Energy
+            Radhe Engineering Journal &middot; Technical Insights &amp; Research
           </SectionOverline>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-4">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Technical Articles & Engineering Publications
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+            <div className="max-w-3xl space-y-3.5">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black tracking-tight text-neutral-950 dark:text-white leading-[1.08]">
+                Engineering{" "}
+                <span className="bg-gradient-to-r from-[#008744] via-[#059669] to-[#F37021] bg-clip-text text-transparent">
+                  Insights &amp; Articles
+                </span>
               </h1>
-              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-4xl">
-                In-depth engineering analyses, process evaluations, and technical guides authored by Radhe Group's thermal and renewable engineering team. Exploring biomass gasification, continuous tyre and plastic pyrolysis, industrial rotary drying, and captive clean power.
+              <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
+                Practical engineering analyses, thermodynamic evaluations, and process guides
+                authored by Radhe Group&apos;s R&amp;D and industrial project teams.
               </p>
             </div>
 
-            <div className="lg:col-span-4 p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 space-y-4">
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
-                Engineering Consultation
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Planning an industrial biomass or pyrolysis project? Review feedstock suitability and capacity sizing with our engineering team.
-              </p>
-              <div className="pt-2 flex flex-col gap-2.5">
-                <button
-                  type="button"
-                  onClick={openContact}
-                  className="w-full py-2.5 px-4 rounded-lg text-xs font-semibold uppercase tracking-wider bg-[#008744] hover:bg-[#007038] text-white transition-all cursor-pointer text-center"
-                >
-                  Discuss Your Project
-                </button>
-                <a
-                  href="tel:+912812924294"
-                  className="w-full py-2 px-3 rounded-lg text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white border border-neutral-300 dark:border-neutral-700 text-center transition-colors inline-flex items-center justify-center gap-1.5"
-                >
-                  <Phone className="h-3 w-3" />
-                  <span>+91 281 2924294</span>
-                </a>
+            {/* Compact Editorial Stats + Search */}
+            <div className="w-full lg:w-[340px] shrink-0 space-y-3">
+              <div className="relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search gasification, pyrolysis, rCB..."
+                  aria-label="Search engineering articles"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] focus:ring-2 focus:ring-[#008744]/15 text-neutral-900 dark:text-white placeholder:text-neutral-400 transition-all"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-300 flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center justify-between px-1 text-[11px] font-medium text-neutral-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <BookOpen className="h-3.5 w-3.5 text-[#008744]" />
+                  <span>{articlesData.length} Technical Publications</span>
+                </span>
+                <span>4 Engineering Domains</span>
               </div>
             </div>
           </div>
-        </header>
 
-        <hr className="border-neutral-200 dark:border-neutral-800" />
-
-        {/* Filter and Search Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            {categoryList.map((cat) => {
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${isActive
-                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                    : "bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white border border-transparent hover:border-neutral-200 dark:border-neutral-800"
+          {/* CATEGORY FILTER BAR */}
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 dark:border-neutral-800">
+            <div className="flex flex-wrap items-center gap-2 pt-4">
+              {categoryList.map((cat) => {
+                const isActive = selectedCategory === cat;
+                const count = categoryCounts[cat] || 0;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer border ${
+                      isActive
+                        ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 border-neutral-950 dark:border-white shadow-sm"
+                        : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800 hover:border-[#008744] hover:text-[#008744]"
                     }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+                  >
+                    <span>{cat}</span>
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                        isActive
+                          ? "bg-white/20 dark:bg-neutral-900/15 text-white dark:text-neutral-900"
+                          : "bg-neutral-100 dark:bg-neutral-800 text-neutral-500"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Minimal Search Input */}
-          <div className="relative w-full lg:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter articles..."
-              className="w-full pl-9 pr-8 py-2 sm:py-1.5 min-h-[42px] sm:min-h-0 rounded-lg text-base sm:text-xs bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] text-neutral-900 dark:text-white"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 cursor-pointer"
-              >
-                <X className="h-3 w-3" />
-              </button>
+            {(selectedCategory !== "All Articles" || searchQuery.trim() !== "") && (
+              <div className="pt-4 flex items-center gap-3 text-xs text-neutral-500">
+                <span>
+                  Showing <strong className="text-neutral-900 dark:text-white">{filteredArticles.length}</strong>{" "}
+                  {filteredArticles.length === 1 ? "article" : "articles"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All Articles");
+                    setSearchQuery("");
+                  }}
+                  className="text-[#008744] font-semibold hover:underline cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
             )}
           </div>
-        </div>
+        </header>
 
-        {/* ARTICLES COLLAGE (GRID OF HIGH-CONTRAST WHITE CARDS) */}
+        {/* FEATURED LEAD ARTICLE (Shown on default All Articles view) */}
+        {featuredArticle && (
+          <section aria-label="Featured Article">
+            <a
+              href={`/blog/${featuredArticle.slug}/`}
+              onClick={(e) => handleArticleClick(e, featuredArticle.slug)}
+              className="group grid grid-cols-1 lg:grid-cols-12 rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 hover:border-[#008744]/50 hover:shadow-2xl transition-all duration-500 cursor-pointer"
+            >
+              {/* Left Cover Visual */}
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[430px] overflow-hidden bg-neutral-200 dark:bg-neutral-900">
+                <img
+                  src={featuredArticle.coverImage}
+                  alt={featuredArticle.coverAlt}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-neutral-950/60 via-neutral-950/10 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 rounded-full bg-neutral-950/85 backdrop-blur-md text-white px-3.5 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider border border-white/15">
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Featured Publication</span>
+                </div>
+              </div>
+
+              {/* Right Editorial Copy */}
+              <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                    <span
+                      className="inline-flex items-center gap-2 font-mono font-bold uppercase tracking-[0.14em]"
+                      style={{ color: featuredArticle.accentColor }}
+                    >
+                      <span
+                        className="h-[2px] w-5 rounded-full"
+                        style={{ backgroundColor: featuredArticle.accentColor }}
+                        aria-hidden="true"
+                      />
+                      {featuredArticle.category}
+                    </span>
+                    <span className="text-neutral-300 dark:text-neutral-700">&bull;</span>
+                    <span className="inline-flex items-center gap-1 text-neutral-500">
+                      <Clock className="h-3.5 w-3.5" />
+                      {featuredArticle.readTime}
+                    </span>
+                  </div>
+
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors leading-[1.18]">
+                    {featuredArticle.title}
+                  </h2>
+
+                  <p className="text-sm sm:text-[15px] text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                    {featuredArticle.summary}
+                  </p>
+
+                  {/* Top 2 Engineering Highlights */}
+                  <ul className="space-y-2 pt-1">
+                    {featuredArticle.keyPoints.slice(0, 2).map((point, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#008744] shrink-0 mt-0.5" />
+                        <span className="line-clamp-2">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Footer Row */}
+                <div className="pt-5 border-t border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-neutral-900 dark:text-white truncate">
+                      {featuredArticle.author}
+                    </div>
+                    <div className="text-[11px] text-neutral-500 flex items-center gap-1.5 mt-0.5">
+                      <Calendar className="h-3 w-3" />
+                      <span>{featuredArticle.date}</span>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 group-hover:bg-[#008744] group-hover:text-white px-4 py-2 text-xs font-bold transition-colors shrink-0">
+                    <span>Read Article</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          </section>
+        )}
+
+        {/* ARTICLES GRID */}
         {filteredArticles.length === 0 ? (
-          <div className="py-16 text-center text-neutral-500 space-y-2 border-y border-neutral-200 dark:border-neutral-800">
-            <p className="text-sm">No articles found matching your search.</p>
+          <div className="py-20 px-6 text-center rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 space-y-4">
+            <div className="mx-auto h-12 w-12 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400">
+              <Search className="h-5 w-5" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-neutral-900 dark:text-white">
+                No matching engineering articles
+              </h3>
+              <p className="text-sm text-neutral-500 max-w-md mx-auto">
+                Try searching with broader terms such as gasification, pyrolysis, drying, or waste heat.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setSelectedCategory("All Articles");
                 setSearchQuery("");
               }}
-              className="text-xs text-[#008744] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#008744] hover:bg-[#007038] text-white px-5 py-2 text-xs font-bold transition-colors cursor-pointer"
             >
-              Clear filters
+              Show All Articles
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {filteredArticles.map((article) => (
-              <a
-                key={article.id}
-                href={`#blog/${article.slug}`}
-                onClick={(e) => handleArticleClick(e, article.slug)}
-                className="group relative flex flex-col justify-between p-6 sm:p-8 md:p-10 bg-white hover:bg-neutral-50/70 border border-neutral-200/90 border-t-2 border-b-2 border-t-neutral-900 border-b-neutral-900 dark:bg-[#121513] dark:border-neutral-800 dark:border-t-white dark:border-b-white hover:border-t-[#008744] hover:border-b-[#008744] dark:hover:border-t-[#008744] dark:hover:border-b-[#008744] transition-all duration-300 cursor-pointer min-h-[260px] sm:min-h-[380px] lg:min-h-[460px] shadow-sm hover:shadow-xl text-left block"
-              >
-                {/* Top Editorial Category Kicker */}
-                <div className="w-fit">
-                  <span className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-mono font-bold tracking-[0.16em] uppercase text-neutral-700 dark:text-neutral-300 group-hover:text-[#008744] transition-colors">
-                    <span aria-hidden="true" className="h-[2px] w-6 bg-[#008744] shrink-0" />
-                    <span>{article.category}</span>
-                  </span>
-                </div>
+          <section aria-label="Engineering Articles List" className="space-y-6">
+            {showFeatured && (
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+                  Latest Engineering Publications
+                </h2>
+                <span className="text-xs font-mono text-neutral-500">
+                  {gridArticles.length} more guides
+                </span>
+              </div>
+            )}
 
-                {/* Middle: Big Bold Typography Title */}
-                <div className="my-auto py-6 sm:py-8">
-                  <h2 className="text-2xl sm:text-3xl lg:text-[1.85rem] font-bold tracking-tight text-neutral-900 dark:text-white group-hover:text-[#008744] transition-colors leading-[1.22]">
-                    {article.title}
-                  </h2>
-                </div>
+            <div
+              className={
+                showFeatured && gridArticles.length === 5
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 sm:gap-7"
+                  : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+              }
+            >
+              {gridArticles.map((article, idx) => {
+                const isWideRow = showFeatured && gridArticles.length === 5 && idx >= 3;
+                const colSpanClass =
+                  showFeatured && gridArticles.length === 5
+                    ? isWideRow
+                      ? "lg:col-span-3"
+                      : "lg:col-span-2"
+                    : "";
 
-                {/* Bottom Row: Date & Arrow */}
-                <div className="flex items-center justify-between pt-6 border-t border-neutral-100 dark:border-neutral-800/80 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-800 dark:group-hover:text-neutral-200 transition-colors">
-                  <span className="font-normal">{article.date}</span>
-                  <ArrowRight className="h-5 w-5 text-neutral-900 dark:text-white group-hover:text-[#008744] group-hover:translate-x-2 transition-all duration-300 shrink-0" />
-                </div>
-              </a>
-            ))}
-          </div>
+                return (
+                  <a
+                    key={article.id}
+                    href={`/blog/${article.slug}/`}
+                    onClick={(e) => handleArticleClick(e, article.slug)}
+                    className={`group flex flex-col rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xs hover:shadow-xl hover:border-[#008744]/50 hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left ${colSpanClass}`}
+                  >
+                    {/* Cover Photo */}
+                    <div
+                      className={`relative w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-neutral-800/80 ${
+                        isWideRow ? "aspect-[16/9]" : "aspect-[16/10]"
+                      }`}
+                    >
+                      <img
+                        src={article.coverImage}
+                        alt={article.coverAlt}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-neutral-950/35 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"
+                        aria-hidden="true"
+                      />
+                      {/* Top Colored Hover Bar */}
+                      <span
+                        className="absolute top-0 inset-x-0 h-1 transition-all duration-300 opacity-90 group-hover:h-1.5"
+                        style={{ backgroundColor: article.accentColor }}
+                        aria-hidden="true"
+                      />
+                      {/* Read Time Pill */}
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-neutral-950/80 backdrop-blur-xs text-white px-2.5 py-1 text-[10.5px] font-medium">
+                        <Clock className="h-3 w-3 text-emerald-400" />
+                        {article.readTime}
+                      </span>
+                    </div>
+
+                    {/* Card Content */}
+                    <div className="flex flex-1 flex-col p-5 sm:p-6 space-y-3.5">
+                      {/* Category & Date */}
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span
+                          className="inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-[0.12em] truncate"
+                          style={{ color: article.accentColor }}
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full shrink-0"
+                            style={{ backgroundColor: article.accentColor }}
+                            aria-hidden="true"
+                          />
+                          {article.category}
+                        </span>
+                        <span className="text-neutral-400 shrink-0 font-mono">
+                          {article.number}
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-lg sm:text-[1.2rem] font-bold tracking-tight text-neutral-950 dark:text-white group-hover:text-[#008744] transition-colors leading-snug">
+                        {article.title}
+                      </h3>
+
+                      {/* Summary Excerpt */}
+                      <p className="text-xs sm:text-[13.5px] text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3 flex-1">
+                        {article.summary}
+                      </p>
+
+                      {/* Footer Row */}
+                      <div className="pt-4 mt-1 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-3">
+                        <div className="text-[11px] text-neutral-500 min-w-0 truncate">
+                          <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+                            {article.date}
+                          </span>
+                          <span className="mx-1.5 text-neutral-300 dark:text-neutral-700">&middot;</span>
+                          <span className="truncate">{article.author}</span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-neutral-900 dark:text-white group-hover:text-[#008744] transition-colors shrink-0">
+                          <span>Read</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
         )}
 
-        {/* BOTTOM CALL TO ACTION */}
-        <section className="space-y-6 pb-6">
-          <div className="p-8 sm:p-10 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 space-y-6">
-            <div className="space-y-2.5 max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-                Discuss Your Clean Energy or Recycling Project with Radhe Group
+        {/* EXECUTIVE CTA BANNER */}
+        <section className="rounded-3xl bg-neutral-950 text-white p-7 sm:p-10 md:p-12 lg:p-14 border border-neutral-800 overflow-hidden relative">
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
+            style={{ background: "radial-gradient(circle, #008744 0%, transparent 70%)" }}
+            aria-hidden="true"
+          />
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-emerald-400">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Direct Engineering Consultation</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
+                Discuss Your Clean Energy or Recycling Project
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Have specific feedstock data, throughput targets, or thermal heating requirements? Contact Radhe Group of Energy to discuss equipment sizing, emission control parameters, and process feasibility.
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                Have specific feedstock data, throughput targets, or thermal heating requirements?
+                Speak with Radhe Group engineers for equipment sizing and feasibility evaluation.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={openContact}
-                className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#008744] hover:bg-[#007038] text-white transition-all cursor-pointer shadow-xs inline-flex items-center gap-2"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/40 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
-                <span>Request Technical Information / Discuss Your Project</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Request Consultation</span>
+                <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href="tel:+912812924294"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 hover:text-[#008744] transition-colors py-2 px-3.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
-              >
-                <Phone className="h-3.5 w-3.5 text-neutral-500" />
-                <span>+91 281 2924294</span>
-              </a>
-              <a
-                href="mailto:info@radhegroup.com"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 hover:text-[#008744] transition-colors py-2 px-3.5 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
-              >
-                <Mail className="h-3.5 w-3.5 text-neutral-500" />
-                <span>info@radhegroup.com</span>
-              </a>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="tel:+919904999644"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-emerald-400" />
+                  <span>+91 99049 99644</span>
+                </a>
+                <a
+                  href="mailto:info@radhegroup.com"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-emerald-400" />
+                  <span>info@radhegroup.com</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
-
       </div>
 
       {/* Global Footer */}
       <FooterSection />
-
     </div>
   );
 }

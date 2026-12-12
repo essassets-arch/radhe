@@ -28,8 +28,8 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
       .join(" ");
 
     const normalizedSrc =
-      typeof src === "string" && src.startsWith("/") && !src.startsWith("//")
-        ? `.${src}`
+      typeof src === "string" && src.startsWith("./")
+        ? src.slice(1)
         : src;
 
     return (
