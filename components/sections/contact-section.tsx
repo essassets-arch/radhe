@@ -103,7 +103,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-white dark:bg-[#070908] py-14 sm:py-20 md:py-28 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
+      className="relative w-full bg-white dark:bg-[#070908] py-10 sm:py-16 md:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
     >
       <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 space-y-10 sm:space-y-12">
 
@@ -155,24 +155,24 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Info Card 2: Phone & Email with clickable tap actions */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-              <div className="p-4.5 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-[#0c100d] border border-neutral-200/90 dark:border-neutral-800 space-y-3 shadow-sm">
-                <div className="h-10 w-10 rounded-xl bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center">
+            {/* Info Card 2: Phone & Email with clickable tap actions (2-column grid on mobile too) */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-[#0c100d] border border-neutral-200/90 dark:border-neutral-800 space-y-2.5 sm:space-y-3 shadow-sm min-w-0">
+                <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#0284C7]/10 text-[#0284C7] flex items-center justify-center">
                   <Phone className="h-4 w-4 stroke-[2.2]" />
                 </div>
                 <div className="space-y-1">
-                  <h5 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Phone Support</h5>
+                  <h5 className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-400">Phone Support</h5>
                   <div>
                     <a
                       href="tel:+919904999644"
-                      className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors"
+                      className="block text-[11.5px] sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors"
                     >
                       +91 99049 99644
                     </a>
                     <a
                       href="tel:+919909924294"
-                      className="block text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors mt-0.5"
+                      className="block text-[11px] sm:text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors mt-0.5"
                     >
                       +91 99099 24294
                     </a>
@@ -180,16 +180,16 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="p-4.5 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-[#0c100d] border border-neutral-200/90 dark:border-neutral-800 space-y-3 shadow-sm">
-                <div className="h-10 w-10 rounded-xl bg-[#F37021]/10 text-[#F37021] flex items-center justify-center">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-[#0c100d] border border-neutral-200/90 dark:border-neutral-800 space-y-2.5 sm:space-y-3 shadow-sm min-w-0">
+                <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#F37021]/10 text-[#F37021] flex items-center justify-center">
                   <Mail className="h-4 w-4 stroke-[2.2]" />
                 </div>
-                <div className="space-y-1">
-                  <h5 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Email Inquiry</h5>
-                  <div>
+                <div className="space-y-1 min-w-0">
+                  <h5 className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-400">Email Inquiry</h5>
+                  <div className="min-w-0">
                     <a
                       href="mailto:info@radhegroup.com"
-                      className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors truncate"
+                      className="block text-[11.5px] sm:text-sm font-semibold text-neutral-900 dark:text-white hover:text-[#008744] active:text-[#008744] transition-colors break-all sm:break-normal sm:truncate"
                     >
                       info@radhegroup.com
                     </a>
@@ -430,12 +430,13 @@ export function ContactSection() {
                               key={option}
                               role="option"
                               aria-selected={isSelected}
-                              onMouseDown={(e) => {
-                                e.preventDefault();
-                                selectTechnology(option);
-                              }}
-                              onMouseEnter={() => setHighlightedIndex(idx)}
-                              className={`flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer transition-colors ${
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  selectTechnology(option);
+                                }}
+                                onClick={() => selectTechnology(option)}
+                                onMouseEnter={() => setHighlightedIndex(idx)}
+                                className={`flex items-center justify-between gap-2 px-3.5 py-3 sm:py-2.5 text-sm cursor-pointer touch-manipulation transition-colors ${
                                 isHighlighted
                                   ? "bg-emerald-50 dark:bg-emerald-950/50 text-[#008744]"
                                   : isSelected

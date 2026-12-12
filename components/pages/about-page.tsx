@@ -190,18 +190,18 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={openContact}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#008744] hover:bg-[#00733a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#008744]/20 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#008744] hover:bg-[#00733a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#008744]/20 active:scale-95 cursor-pointer"
                 >
                   <span>Connect with Our Leadership</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
                   href="#portfolio"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border border-neutral-300 dark:border-neutral-700"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border border-neutral-300 dark:border-neutral-700"
                 >
                   <span>View Engineering Portfolio</span>
                 </a>
@@ -242,7 +242,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
         </header>
 
         {/* SECTION 1: LEADERSHIP & STRATEGIC APPROACH */}
-        <section className="relative p-6 sm:p-10 lg:p-12 rounded-3xl bg-neutral-950 text-white overflow-hidden border border-neutral-800 shadow-2xl">
+        <section className="relative p-5 sm:p-10 lg:p-12 rounded-2xl sm:rounded-3xl bg-neutral-950 text-white overflow-hidden border border-neutral-800 shadow-2xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#008744]/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F37021]/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -633,7 +633,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
         </section>
 
         {/* SECTION 8: LOOKING AHEAD */}
-        <section className="relative p-8 sm:p-12 lg:p-16 rounded-3xl bg-neutral-950 text-white overflow-hidden border border-neutral-800 text-center space-y-6">
+        <section className="relative p-5 sm:p-12 lg:p-16 rounded-2xl sm:rounded-3xl bg-neutral-950 text-white overflow-hidden border border-neutral-800 text-center space-y-6">
           <div className="absolute inset-0 bg-radial from-[#008744]/20 via-transparent to-transparent pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto space-y-5">
@@ -665,11 +665,11 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
               </div>
             </div>
 
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-4 sm:pt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={openContact}
-                className="px-7 py-3.5 rounded-full bg-[#008744] hover:bg-[#00733a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer flex items-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#008744] hover:bg-[#00733a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Initiate Technical Dialogue</span>
                 <ArrowRight className="h-4 w-4" />
@@ -677,7 +677,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
               <button
                 type="button"
                 onClick={handleHomeClick}
-                className="px-7 py-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border border-neutral-700 cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border border-neutral-700 cursor-pointer text-center"
               >
                 Return to Homepage
               </button>

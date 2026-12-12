@@ -46,9 +46,9 @@ export function FooterSection() {
     <footer id="footer" className="bg-background">
       {/* Main Footer Content */}
       <div className="border-t border-border px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-24 py-10 sm:py-16 md:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-8 sm:gap-10">
           {/* Brand */}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link 
               href="/" 
               onClick={(e) => navigateToFooterLink("/", e)}
@@ -69,15 +69,15 @@ export function FooterSection() {
           </div>
 
           {/* Green Technologies */}
-          <div className="lg:col-span-3">
-            <h4 className="mb-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">Technologies</h4>
-            <ul className="space-y-2.5">
+          <div className="col-span-1 lg:col-span-3">
+            <h4 className="mb-3 sm:mb-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">Technologies</h4>
+            <ul className="space-y-2 sm:space-y-2.5">
               {footerLinks.technologies.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
                     onClick={(e) => navigateToFooterLink(link.href, e)}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[#008744]"
+                    className="text-xs sm:text-sm text-muted-foreground transition-colors hover:text-[#008744] leading-snug inline-block"
                   >
                     {link.label}
                   </Link>
@@ -87,15 +87,15 @@ export function FooterSection() {
           </div>
 
           {/* Company */}
-          <div className="lg:col-span-2">
-            <h4 className="mb-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">Company</h4>
-            <ul className="space-y-2.5">
+          <div className="col-span-1 lg:col-span-2">
+            <h4 className="mb-3 sm:mb-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">Company</h4>
+            <ul className="space-y-2 sm:space-y-2.5">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
                     onClick={(e) => navigateToFooterLink(link.href, e)}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[#008744]"
+                    className="text-xs sm:text-sm text-muted-foreground transition-colors hover:text-[#008744] leading-snug inline-block"
                   >
                     {link.label}
                   </Link>
@@ -105,7 +105,7 @@ export function FooterSection() {
           </div>
 
           {/* Contact */}
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h4 className="mb-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">Contact & Office</h4>
             <ul className="space-y-2.5">
               {footerLinks.contact.map((link) => (

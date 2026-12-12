@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Image from "@/components/ui/image";
 import { SectionOverline } from "@/components/ui/section-overline";
 
@@ -122,18 +123,37 @@ function CountryFlag({ code, className = "h-full w-full" }: { code: CountryCode;
 }
 
 export function ClientsMapSection() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // On narrow mobile screens (< 640px), auto-center the horizontal map canvas on the active client region (Africa–Middle East–South Asia)
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || typeof window === "undefined") return;
+    const centerActiveRegion = () => {
+      if (window.innerWidth < 640 && el.scrollWidth > el.clientWidth) {
+        const targetCenter = el.scrollWidth * 0.58;
+        el.scrollLeft = Math.max(0, targetCenter - el.clientWidth / 2);
+      } else {
+        el.scrollLeft = 0;
+      }
+    };
+    centerActiveRegion();
+    window.addEventListener("resize", centerActiveRegion);
+    return () => window.removeEventListener("resize", centerActiveRegion);
+  }, []);
+
   return (
     <section
       id="our-clients"
       aria-label="Our Clients"
-      className="relative w-full bg-white py-12 sm:py-16 md:py-20 border-t border-neutral-200/80 overflow-x-clip"
+      className="relative w-full bg-white py-10 sm:py-16 md:py-20 border-t border-neutral-200/80 overflow-x-clip"
     >
       {/* Centered Header */}
       <div className="px-4 sm:px-8 text-center max-w-2xl mx-auto space-y-2.5 sm:space-y-3 mb-4 sm:mb-6">
         <SectionOverline align="center">
           Global Footprint
         </SectionOverline>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-neutral-900 tracking-tight">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-neutral-900 tracking-tight">
           Our{" "}
           <span className="bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] bg-clip-text text-transparent">
             Clients
@@ -144,8 +164,12 @@ export function ClientsMapSection() {
         </p>
       </div>
 
-      {/* Full-Width Static 3D Relief World Map */}
-      <div className="relative w-full aspect-[16/9] overflow-hidden bg-white">
+      {/* Full-Width Static 3D Relief World Map (auto-centered swipeable canvas on < 640px mobile so country pins never collide) */}
+      <div
+        ref={scrollContainerRef}
+        className="w-full overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="relative min-w-[580px] sm:min-w-0 w-full aspect-[16/9] overflow-hidden bg-white">
         <Image
           src="/images/clients-world-map-3d.jpg?v=white"
           alt="3D sculptural relief world map highlighting Radhe Group of Energy client countries"
@@ -213,13 +237,14 @@ export function ClientsMapSection() {
               />
               {/* Always-visible Country Name Label */}
               <span
-                className={`absolute z-20 whitespace-nowrap rounded-full bg-white/95 backdrop-blur-sm px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[8px] sm:text-[10px] md:text-[11px] font-bold tracking-wide text-neutral-900 leading-none border border-neutral-200/90 shadow-sm transition-all duration-300 group-hover/pin:bg-neutral-900 group-hover/pin:text-white group-hover/pin:border-neutral-800 group-hover/pin:shadow-md ${LABEL_POSITION_CLASSES[country.labelPos]}`}
+                className={`absolute z-20 whitespace-nowrap rounded-full bg-white/95 backdrop-blur-sm px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-wide text-neutral-900 leading-none border border-neutral-200/90 shadow-sm transition-all duration-300 group-hover/pin:bg-neutral-900 group-hover/pin:text-white group-hover/pin:border-neutral-800 group-hover/pin:shadow-md ${LABEL_POSITION_CLASSES[country.labelPos]}`}
               >
                 {country.name}
               </span>
             </span>
           </button>
         ))}
+        </div>
       </div>
     </section>
   );

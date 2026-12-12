@@ -300,20 +300,20 @@ export function FluidizedBedPage({ onBackToHome }: FluidizedBedPageProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-lg sm:text-xl font-black text-[#E31E24] leading-tight whitespace-nowrap">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-base sm:text-xl font-black text-[#E31E24] leading-tight">
                     Up to 700°C
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     Hot Air Capability
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-lg sm:text-xl font-black text-[#008744] leading-tight whitespace-nowrap">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-base sm:text-xl font-black text-[#008744] leading-tight">
                     95%+ / ±2°C
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     Efficiency &amp; PLC Control
                   </div>
                 </div>

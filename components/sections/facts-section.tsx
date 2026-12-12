@@ -168,31 +168,31 @@ export function FactsSection() {
           </div>
         </div>
 
-        {/* 5-Column Precision Architectural Grid (5th card spans 2 cols on sm/md/lg so zero empty grid hole) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-px bg-neutral-200 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-sm">
+        {/* 2-Column Mobile / 5-Column Desktop Precision Architectural Grid (5th card spans 2 cols below xl so zero empty grid hole) */}
+        <div className="grid grid-cols-2 xl:grid-cols-5 gap-px bg-neutral-200 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-sm">
           {corporateFacts.map((fact, idx) => (
             <div
               key={fact.index}
-              className={`p-5 sm:p-6 xl:p-6 2xl:p-8 flex flex-col justify-between transition-colors duration-200 bg-white dark:bg-[#0A0D0B] hover:bg-neutral-50 dark:hover:bg-[#101411] ${fact.isPrimary ? "bg-emerald-50/40 dark:bg-[#071710]" : ""
-                } ${idx === corporateFacts.length - 1 ? "sm:col-span-2 xl:col-span-1" : ""}`}
+              className={`p-3.5 sm:p-6 xl:p-6 2xl:p-8 flex flex-col justify-between transition-colors duration-200 bg-white dark:bg-[#0A0D0B] hover:bg-neutral-50 dark:hover:bg-[#101411] ${fact.isPrimary ? "bg-emerald-50/40 dark:bg-[#071710]" : ""
+                } ${idx === corporateFacts.length - 1 ? "col-span-2 xl:col-span-1" : ""}`}
             >
               <div>
                 {/* Metric Header / Index */}
-                <div className="flex items-center justify-between mb-3.5 sm:mb-6">
-                  <span className="text-xs font-bold tabular-nums text-neutral-400 tracking-wider">
+                <div className="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-6">
+                  <span className="text-[11px] sm:text-xs font-bold tabular-nums text-neutral-400 tracking-wider">
                     {fact.index}
                   </span>
                   {fact.isPrimary && (
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008744] border-b-2 border-[#008744] pb-0.5">
+                    <span className="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#008744] border-b-2 border-[#008744] pb-0.5">
                       Established
                     </span>
                   )}
                 </div>
 
                 {/* Big Stat Number */}
-                <div className="mb-2.5 sm:mb-4">
+                <div className="mb-2 sm:mb-4">
                   <span
-                    className={`block text-3xl sm:text-4xl xl:text-4xl 2xl:text-[3.1rem] font-black tracking-tight leading-none ${fact.isPrimary
+                    className={`block text-2xl sm:text-4xl xl:text-4xl 2xl:text-[3.1rem] font-black tracking-tight leading-none ${fact.isPrimary
                       ? "text-[#008744]"
                       : "text-neutral-900 dark:text-white"
                       }`}
@@ -206,17 +206,17 @@ export function FactsSection() {
                 </div>
 
                 {/* Corporate Titles */}
-                <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-snug">
+                <h3 className="text-[13.5px] sm:text-lg font-bold text-neutral-900 dark:text-white leading-snug">
                   {fact.title}
                 </h3>
-                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1 leading-snug">
+                <p className="text-[11px] sm:text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-snug">
                   {fact.subtitle}
                 </p>
               </div>
 
               {/* Sub-Description */}
-              <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <div className="mt-3.5 sm:mt-6 pt-2.5 sm:pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
+                <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   {fact.description}
                 </p>
               </div>

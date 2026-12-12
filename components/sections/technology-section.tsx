@@ -45,7 +45,7 @@ function ScrollRevealText({ text }: { text: string }) {
   return (
     <p
       ref={containerRef}
-      className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-semibold leading-snug"
+      className="text-lg sm:text-2xl md:text-4xl lg:text-5xl font-semibold leading-snug"
     >
       {words.map((word, index) => {
         const wordProgress = index / words.length;
@@ -74,7 +74,7 @@ export function TechnologySection() {
   return (
     <section id="technologies" className="relative bg-foreground overflow-x-clip">
       {/* Single Static Full-Width Banner Image */}
-      <div className="relative h-[70svh] sm:h-[85svh] md:h-screen w-full overflow-hidden">
+      <div className="relative h-[46svh] min-h-[270px] max-h-[380px] sm:h-[65svh] sm:max-h-[560px] md:h-[82vh] md:max-h-[760px] w-full overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=2000"
           alt="Radhe Group clean renewable energy technology"
@@ -96,7 +96,7 @@ export function TechnologySection() {
       </div>
 
       {/* Description Section with Scroll Reveal */}
-      <div className="relative overflow-hidden bg-background px-4 sm:px-8 md:px-12 lg:px-20 py-16 sm:py-24 md:py-32 lg:py-40">
+      <div className="relative overflow-hidden bg-background px-4 sm:px-8 md:px-12 lg:px-20 py-12 sm:py-20 md:py-28 lg:py-36">
         <div className="relative z-10 mx-auto max-w-4xl">
           <ScrollRevealText text={descriptionText} />
         </div>

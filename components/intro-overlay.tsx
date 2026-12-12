@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 let hasPlayedHomepageIntro = false;
 
@@ -8,6 +8,23 @@ export function IntroOverlay() {
   const [shouldRender, setShouldRender] = useState<boolean>(() => !hasPlayedHomepageIntro);
   const [entered, setEntered] = useState(false);
   const [exiting, setExiting] = useState(false);
+  const timersRef = useRef<number[]>([]);
+  const prevOverflowRef = useRef<{ body: string; html: string }>({ body: "", html: "" });
+
+  const restoreScroll = useCallback(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = prevOverflowRef.current.body;
+    document.documentElement.style.overflow = prevOverflowRef.current.html;
+  }, []);
+
+  const dismissNow = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    setExiting(true);
+    restoreScroll();
+    const id = window.setTimeout(() => setShouldRender(false), 320);
+    timersRef.current.push(id);
+  }, [restoreScroll]);
 
   useEffect(() => {
     if (!shouldRender) return;
@@ -18,8 +35,12 @@ export function IntroOverlay() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const prevOverflow = document.body.style.overflow;
+    prevOverflowRef.current = {
+      body: document.body.style.overflow,
+      html: document.documentElement.style.overflow,
+    };
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
@@ -33,52 +54,54 @@ export function IntroOverlay() {
 
     const exitTimer = window.setTimeout(() => {
       setExiting(true);
-      document.body.style.overflow = prevOverflow;
+      restoreScroll();
     }, exitDelay);
 
     const unmountTimer = window.setTimeout(() => {
       setShouldRender(false);
     }, unmountDelay);
 
+    timersRef.current = [exitTimer, unmountTimer];
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dismissNow();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(unmountTimer);
-      document.body.style.overflow = prevOverflow;
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+      window.removeEventListener("keydown", onKeyDown);
+      restoreScroll();
     };
-  }, [shouldRender]);
+  }, [shouldRender, restoreScroll, dismissNow]);
 
   if (!shouldRender) return null;
-
-  const dismissNow = () => {
-    setExiting(true);
-    document.body.style.overflow = "";
-    window.setTimeout(() => setShouldRender(false), 320);
-  };
 
   return (
     <div
       role="presentation"
       aria-hidden={exiting}
       onClick={dismissNow}
-      className={`fixed inset-0 z-[120] flex flex-col items-center justify-center bg-white transition-opacity duration-500 ease-out select-none ${
+      className={`fixed inset-0 z-[120] h-[100dvh] w-full overflow-hidden touch-none flex flex-col items-center justify-center bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] transition-opacity duration-500 ease-out select-none ${
         exiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      {/* Subtle soft ambient glow behind emblem */}
+      {/* Fluid viewport-scaled ambient glow behind emblem */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 sm:h-96 sm:w-96 rounded-full opacity-35 blur-3xl"
+        className="pointer-events-none absolute w-[min(80vw,80dvh,460px)] aspect-square rounded-full opacity-35 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(0,135,68,0.16) 0%, rgba(243,112,33,0.08) 48%, transparent 72%)",
         }}
       />
 
-      {/* Centered Logo + Minimal Hairline Progress */}
+      {/* Centered Logo + Minimal Hairline Progress — scales cleanly across portrait, landscape, tablet & desktop */}
       <div
-        className={`relative z-10 flex flex-col items-center gap-6 px-6 transition-all duration-700 ease-out ${
+        className={`relative z-10 w-full max-w-[340px] flex flex-col items-center justify-center gap-4 sm:gap-5 md:gap-6 transition-all duration-700 ease-out ${
           exiting
             ? "opacity-0 scale-105 -translate-y-1.5"
             : entered
@@ -95,11 +118,11 @@ export function IntroOverlay() {
               img.src = "/logo.png";
             }
           }}
-          className="w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-sm"
+          className="w-[clamp(160px,54vw,290px)] lg:w-[310px] xl:w-[330px] max-h-[42dvh] h-auto object-contain drop-shadow-sm"
         />
 
-        {/* Ultra-minimal progress line */}
-        <div className="w-36 sm:w-44 h-[3px] rounded-full bg-neutral-200/80 overflow-hidden">
+        {/* Fluid hairline progress indicator */}
+        <div className="w-[clamp(120px,38vw,210px)] h-[2.5px] sm:h-[3px] rounded-full bg-neutral-200/80 overflow-hidden">
           <div
             className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#008744] via-[#F37021] to-[#0284C7] transition-transform ease-out"
             style={{

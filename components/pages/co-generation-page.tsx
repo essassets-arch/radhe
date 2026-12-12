@@ -293,20 +293,20 @@ export function COGenerationPage({ onBackToHome }: COGenerationPageProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-base sm:text-lg font-black text-[#E31E24] leading-tight whitespace-nowrap">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-[15px] sm:text-lg font-black text-[#E31E24] leading-tight">
                     2,000–2,200
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     kcal/Nm³ Typical CV
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-lg sm:text-xl font-black text-[#008744] leading-tight">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-base sm:text-xl font-black text-[#008744] leading-tight">
                     CO + H<sub>2</sub>
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     Rich Syngas Output
                   </div>
                 </div>

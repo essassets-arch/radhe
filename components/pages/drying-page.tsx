@@ -295,20 +295,20 @@ export function DryingPage({ onBackToHome }: DryingPageProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-lg sm:text-xl font-black text-[#0284C7] leading-tight whitespace-nowrap">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-base sm:text-xl font-black text-[#0284C7] leading-tight">
                     5 Systems
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     Dryer Configurations
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800">
-                  <div className="text-lg sm:text-xl font-black text-[#008744] leading-tight whitespace-nowrap">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200/90 dark:border-neutral-800 min-w-0">
+                  <div className="text-base sm:text-xl font-black text-[#008744] leading-tight">
                     10 Factors
                   </div>
-                  <div className="text-[11px] font-medium text-neutral-500 mt-0.5">
+                  <div className="text-[10.5px] sm:text-[11px] font-medium text-neutral-500 mt-0.5">
                     Material Evaluation
                   </div>
                 </div>

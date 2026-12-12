@@ -75,8 +75,13 @@ export function Header() {
     } else {
       document.body.style.overflow = "";
     }
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMenuOpen) setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEsc);
     };
   }, [isMenuOpen]);
 
@@ -124,8 +129,18 @@ export function Header() {
   };
 
   return (
-    <header className={`fixed top-2 sm:top-3.5 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-[96%] max-w-[1380px] bg-white ${isMenuOpen ? "rounded-2xl ring-2 ring-emerald-500/20" : "rounded-full"} shadow-lg shadow-neutral-900/10 border border-neutral-200/90 transition-all duration-300`}>
-      <div className="flex items-center justify-between px-3.5 sm:px-5 md:px-6 xl:px-7 py-2 md:py-2.5 gap-2 sm:gap-4 xl:gap-5">
+    <>
+      {/* Mobile/Tablet Backdrop Overlay — tap outside to close menu */}
+      {isMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsMenuOpen(false)}
+          className="fixed inset-0 z-40 bg-neutral-950/30 backdrop-blur-[2px] xl:hidden animate-in fade-in duration-200"
+        />
+      )}
+
+      <header className="fixed top-2 sm:top-3.5 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-[96%] max-w-[1380px]">
+        <div className="flex items-center justify-between px-3.5 sm:px-5 md:px-6 xl:px-7 py-2 md:py-2.5 gap-2 sm:gap-4 xl:gap-5 bg-white rounded-full shadow-lg shadow-neutral-900/10 border border-neutral-200/90">
         {/* Logo */}
         <Link
           href="/"
@@ -300,9 +315,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Menu Panel with dvh-safe height */}
+      {/* Mobile & Tablet Menu Panel — detached floating card so top pill bar never morphs/clips */}
       {isMenuOpen && (
-        <div className="border-t border-neutral-200/90 bg-white px-4 sm:px-6 py-4 sm:py-5 xl:hidden rounded-b-2xl shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="mt-2 border border-neutral-200/90 bg-white px-4 sm:px-6 py-4 sm:py-5 xl:hidden rounded-2xl shadow-2xl shadow-neutral-900/15 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-neutral-100">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
               Menu Navigation
@@ -449,6 +464,7 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

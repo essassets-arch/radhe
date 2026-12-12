@@ -171,7 +171,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search gasification, pyrolysis, rCB..."
                   aria-label="Search engineering articles"
-                  className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] focus:ring-2 focus:ring-[#008744]/15 text-neutral-900 dark:text-white placeholder:text-neutral-400 transition-all"
+                  className="w-full pl-10 pr-9 py-2.5 min-h-[44px] rounded-full text-base sm:text-sm bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus:outline-none focus:border-[#008744] focus:ring-2 focus:ring-[#008744]/15 text-neutral-900 dark:text-white placeholder:text-neutral-400 transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -205,7 +205,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer border ${
+                    className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wide transition-all cursor-pointer border ${
                       isActive
                         ? "bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 border-neutral-950 dark:border-white shadow-sm"
                         : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800 hover:border-[#008744] hover:text-[#008744]"
