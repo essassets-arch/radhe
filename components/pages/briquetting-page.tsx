@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -441,7 +441,7 @@ export function BriquettingPage({ onBackToHome }: BriquettingPageProps) {
           <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 shadow-md">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <img
-                src="/images/biomass-roots.jpg"
+                src={assetUrl("/images/biomass-roots.jpg")}
                 alt="High-density cylindrical biomass briquettes and bio-coal solid fuel"
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -581,7 +581,7 @@ export function BriquettingPage({ onBackToHome }: BriquettingPageProps) {
               </span>
             </div>
             <img
-              src="/images/tech/briquetting.jpg"
+              src={assetUrl("/images/tech/briquetting.jpg")}
               alt="Radhe Engineering Co. ram-type biomass briquetting machine labeled component diagram"
               className="w-full h-auto max-h-[420px] object-contain mx-auto"
               loading="lazy"

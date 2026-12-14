@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { articlesData, getBlogPostBySlug } from "@/data/blog-posts";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { ROUTE_PATHS, navigateToRoute, openContactModal } from "@/lib/routes";
+import { ROUTE_PATHS, assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -205,7 +205,7 @@ export function BlogPostPage({ slug, onBackToBlog, onBackToHome }: BlogPostPageP
         {/* FULL-WIDTH EDITORIAL COVER IMAGE */}
         <figure className="relative w-full aspect-[16/9] max-h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-sm">
           <img
-            src={article.coverImage}
+            src={assetUrl(article.coverImage)}
             alt={article.coverAlt}
             className="w-full h-full object-cover"
           />
@@ -382,7 +382,7 @@ export function BlogPostPage({ slug, onBackToBlog, onBackToHome }: BlogPostPageP
               >
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-neutral-800/80">
                   <img
-                    src={rel.coverImage}
+                    src={assetUrl(rel.coverImage)}
                     alt={rel.coverAlt}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

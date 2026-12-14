@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -344,7 +344,7 @@ export function WasteHeatRecoveryPage({ onBackToHome }: WasteHeatRecoveryPagePro
           <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 shadow-md">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <img
-                src="/images/tech/waste-heat.jpg"
+                src={assetUrl("/images/tech/waste-heat.jpg")}
                 alt="Industrial heat pipe waste heat recovery exchanger unit"
                 className="w-full h-full object-cover"
                 loading="lazy"

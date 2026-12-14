@@ -24,12 +24,18 @@ import { WasteHeatRecoveryPage } from "@/components/pages/waste-heat-recovery-pa
 import { FluidizedBedPage } from "@/components/pages/fluidized-bed-page";
 import { AboutPage } from "@/components/pages/about-page";
 import { AwardsAchievementsPage } from "@/components/pages/awards-achievements-page";
+import { RadheRenewableEnergyPage } from "@/components/pages/radhe-renewable-energy-page";
+import { HiGreenCarbonPage } from "@/components/pages/hi-green-carbon-page";
+import { HiMacCastingPage } from "@/components/pages/hi-mac-casting-page";
+import { HiCanIndustriesPage } from "@/components/pages/hi-can-industries-page";
+import { VitagreenPage } from "@/components/pages/vitagreen-page";
 import {
   RouteType,
   resolveRouteFromLocation,
   resolveRouteFromHref,
   getRoutePath,
   navigateToRoute,
+  isFileProtocol,
 } from "@/lib/routes";
 
 export default function App() {
@@ -102,7 +108,7 @@ export default function App() {
         const canonicalUrl = targetAnchor
           ? `${getRoutePath(nextRoute, nextSlug)}${targetAnchor}`
           : getRoutePath(nextRoute, nextSlug);
-        if (`${window.location.pathname}${window.location.hash}` !== canonicalUrl) {
+        if (!isFileProtocol() && `${window.location.pathname}${window.location.hash}` !== canonicalUrl) {
           window.history.pushState({ route: nextRoute, slug: nextSlug }, "", canonicalUrl);
         }
       } else if (customEvent.detail && typeof customEvent.detail === "object") {
@@ -114,6 +120,11 @@ export default function App() {
           detailRoute === "home" ||
           detailRoute === "about-us" ||
           detailRoute === "awards-achievements" ||
+          detailRoute === "radhe-renewable-energy" ||
+          detailRoute === "hi-green-carbon" ||
+          detailRoute === "hi-mac-casting" ||
+          detailRoute === "hi-can-industries" ||
+          detailRoute === "vitagreen" ||
           detailRoute === "biomass-gasification" ||
           detailRoute === "pyrolysis" ||
           detailRoute === "co-generation" ||
@@ -132,7 +143,7 @@ export default function App() {
         const canonicalUrl = targetAnchor
           ? `${getRoutePath(nextRoute, nextSlug)}${targetAnchor}`
           : getRoutePath(nextRoute, nextSlug);
-        if (`${window.location.pathname}${window.location.hash}` !== canonicalUrl) {
+        if (!isFileProtocol() && `${window.location.pathname}${window.location.hash}` !== canonicalUrl) {
           window.history.pushState({ route: nextRoute, slug: nextSlug }, "", canonicalUrl);
         }
       } else {
@@ -190,6 +201,26 @@ export default function App() {
       ) : currentRoute === "awards-achievements" ? (
         <main className="pt-20 sm:pt-24 md:pt-28">
           <AwardsAchievementsPage onBackToHome={handleBackToHome} />
+        </main>
+      ) : currentRoute === "radhe-renewable-energy" ? (
+        <main className="pt-20 sm:pt-24 md:pt-28">
+          <RadheRenewableEnergyPage onBackToHome={handleBackToHome} />
+        </main>
+      ) : currentRoute === "hi-green-carbon" ? (
+        <main className="pt-20 sm:pt-24 md:pt-28">
+          <HiGreenCarbonPage onBackToHome={handleBackToHome} />
+        </main>
+      ) : currentRoute === "hi-mac-casting" ? (
+        <main className="pt-20 sm:pt-24 md:pt-28">
+          <HiMacCastingPage onBackToHome={handleBackToHome} />
+        </main>
+      ) : currentRoute === "hi-can-industries" ? (
+        <main className="pt-20 sm:pt-24 md:pt-28">
+          <HiCanIndustriesPage onBackToHome={handleBackToHome} />
+        </main>
+      ) : currentRoute === "vitagreen" ? (
+        <main className="pt-20 sm:pt-24 md:pt-28">
+          <VitagreenPage onBackToHome={handleBackToHome} />
         </main>
       ) : currentRoute === "fluidized-bed" ? (
         <main className="pt-20 sm:pt-24 md:pt-28">

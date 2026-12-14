@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute as navigateCleanRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute as navigateCleanRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -519,7 +519,7 @@ export function PyrolysisPage({ onBackToHome }: PyrolysisPageProps) {
             </div>
             <div className="relative w-full overflow-hidden rounded-xl bg-white">
               <img
-                src="/images/tech/pyrolysis.jpg"
+                src={assetUrl("/images/tech/pyrolysis.jpg")}
                 alt="Radhe Group continuous waste tyre and plastic pyrolysis process flow schematic"
                 className="w-full h-auto max-h-[520px] object-contain mx-auto"
                 loading="lazy"
@@ -549,19 +549,17 @@ export function PyrolysisPage({ onBackToHome }: PyrolysisPageProps) {
             {DEVELOPMENT_MILESTONES.map((m) => (
               <div
                 key={m.num}
-                className={`relative p-5 rounded-2xl border space-y-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-                  m.featured
+                className={`relative p-5 rounded-2xl border space-y-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${m.featured
                     ? "bg-gradient-to-br from-emerald-50 via-white to-orange-50/40 dark:from-emerald-950/40 dark:via-neutral-900 dark:to-neutral-900 border-[#008744]/50 shadow-sm"
                     : "bg-white dark:bg-neutral-900/50 border-neutral-200 dark:border-neutral-800"
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                      m.featured
+                    className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${m.featured
                         ? "bg-[#008744] text-white"
                         : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300"
-                    }`}
+                      }`}
                   >
                     {m.capacity}
                   </span>

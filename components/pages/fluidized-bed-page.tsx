@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -360,7 +360,7 @@ export function FluidizedBedPage({ onBackToHome }: FluidizedBedPageProps) {
           <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 shadow-md">
             <div className="relative aspect-[16/10] w-full overflow-hidden">
               <img
-                src="/images/tech/hot-air.jpg"
+                src={assetUrl("/images/tech/hot-air.jpg")}
                 alt="Radhe Group Fluidized Bed Hot Air Generator (RFHAG) industrial plant installation"
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -531,7 +531,7 @@ export function FluidizedBedPage({ onBackToHome }: FluidizedBedPageProps) {
           {/* Working Video Card (7 cols) */}
           <div className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-950 text-white shadow-xl flex flex-col justify-end min-h-[320px] sm:min-h-[360px]">
             <img
-              src="/images/tech/hot-air.jpg"
+              src={assetUrl("/images/tech/hot-air.jpg")}
               alt="Fluidized Bed Hot Air Generator working demonstration by Radhe Group"
               className="absolute inset-0 w-full h-full object-cover opacity-45"
               loading="lazy"

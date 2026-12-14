@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -445,7 +445,7 @@ export function BiomassGasificationPage({ onBackToHome }: BiomassGasificationPag
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
                     <img
-                      src={sys.image}
+                      src={assetUrl(sys.image)}
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = sys.fallbackImage;
                       }}

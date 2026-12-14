@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { assetUrl } from "@/lib/routes";
 
 let hasPlayedHomepageIntro = false;
 
@@ -110,12 +111,12 @@ export function IntroOverlay() {
         }`}
       >
         <img
-          src="/favicon.ico"
+          src={assetUrl("/favicon.ico")}
           alt="Radhe Group of Energy"
           onError={(e) => {
             const img = e.currentTarget;
             if (!img.src.endsWith("/logo.png")) {
-              img.src = "/logo.png";
+              img.src = assetUrl("/logo.png");
             }
           }}
           className="w-[clamp(160px,54vw,290px)] lg:w-[310px] xl:w-[330px] max-h-[42dvh] h-auto object-contain drop-shadow-sm"

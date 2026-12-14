@@ -1,4 +1,5 @@
 import * as React from "react";
+import { assetUrl } from "@/lib/routes";
 
 export interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fill?: boolean;
@@ -27,10 +28,7 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
       .filter(Boolean)
       .join(" ");
 
-    const normalizedSrc =
-      typeof src === "string" && src.startsWith("./")
-        ? src.slice(1)
-        : src;
+    const normalizedSrc = typeof src === "string" ? assetUrl(src) : src;
 
     return (
       <img

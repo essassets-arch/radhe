@@ -1,14 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "@/components/ui/link";
 import { ChevronDown, Menu, X, Phone, ArrowRight } from "lucide-react";
-import { ROUTE_PATHS, navigateToRoute, openContactModal } from "@/lib/routes";
+import { ROUTE_PATHS, assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 
 interface DropdownItem {
   label: string;
   href: string;
-  badge?: string;
-  desc?: string;
-  accentColor?: string;
 }
 
 const greenTechnologiesDropdown: DropdownItem[] = [
@@ -24,25 +21,24 @@ const greenTechnologiesDropdown: DropdownItem[] = [
 
 const groupOfCompaniesDropdown: DropdownItem[] = [
   {
-    label: "Radhe Renewable Energy Development",
-    badge: "Technology Core",
-    desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
-    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
-    accentColor: "#008744",
+    label: "Radhe Renewable Energy Development Pvt. Ltd.",
+    href: ROUTE_PATHS["radhe-renewable-energy"],
   },
   {
     label: "Hi-Green Carbon Ltd.",
-    badge: "Publicly Listed",
-    desc: "Pioneering continuous waste tyre recycling, recovered carbon black (rCB), and recovered fuel oil production with global export certifications.",
-    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
-    accentColor: "#F37021",
+    href: ROUTE_PATHS["hi-green-carbon"],
   },
   {
     label: "Hi-Mac Casting Pvt. Ltd.",
-    badge: "Precision Metallurgy",
-    desc: "Manufacturing heavy-duty graded casting components and engineered machine parts for gasifiers, rotary kilns, and industrial machinery.",
-    href: `${ROUTE_PATHS["about-us"]}#portfolio`,
-    accentColor: "#0284C7",
+    href: ROUTE_PATHS["hi-mac-casting"],
+  },
+  {
+    label: "Hi-Can Industries Pvt. Ltd",
+    href: ROUTE_PATHS["hi-can-industries"],
+  },
+  {
+    label: "Vitagreen",
+    href: ROUTE_PATHS["vitagreen"],
   },
 ];
 
@@ -116,7 +112,7 @@ export function Header() {
 
   const getDropdownWidth = (key?: "green-tech" | "companies"): string => {
     if (key === "green-tech") return "340px";
-    if (key === "companies") return "420px";
+    if (key === "companies") return "365px";
     return "300px";
   };
 
@@ -152,7 +148,7 @@ export function Header() {
           }}
         >
           <img
-            src="/logo.png"
+            src={assetUrl("/logo.png")}
             alt="Radhe Group of Energy"
             className="h-8 sm:h-9 md:h-10 xl:h-11 2xl:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105 drop-shadow-xs"
           />
@@ -199,57 +195,20 @@ export function Header() {
                         : "opacity-0 invisible -translate-y-1 pointer-events-none"
                       }`}
                   >
-                    <div className={`bg-white rounded-xl shadow-2xl border border-neutral-200/90 backdrop-blur-xl ${link.dropdownKey === "companies" ? "p-2.5 space-y-1.5" : "py-2 px-1.5"}`}>
-                      {items.map((item) =>
-                        link.dropdownKey === "companies" ? (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={(e) => {
-                              setActiveDropdown(null);
-                              handleSpaNavigation(e, item.href);
-                            }}
-                            className="group/comp relative block overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50/60 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#008744]/40 hover:bg-emerald-50/40 hover:shadow-md"
-                          >
-                            <span
-                              className="absolute inset-y-0 left-0 w-1 rounded-l-xl transition-all duration-200 group-hover/comp:w-1.5"
-                              style={{ backgroundColor: item.accentColor || "#008744" }}
-                              aria-hidden="true"
-                            />
-                            <div className="pl-2 space-y-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <span
-                                  className="text-[10px] font-mono font-bold uppercase tracking-[0.14em]"
-                                  style={{ color: item.accentColor || "#008744" }}
-                                >
-                                  {item.badge}
-                                </span>
-                                <ArrowRight className="h-3.5 w-3.5 text-neutral-400 opacity-0 -translate-x-1 transition-all duration-200 group-hover/comp:opacity-100 group-hover/comp:translate-x-0 group-hover/comp:text-[#008744] shrink-0" />
-                              </div>
-                              <div className="text-[13.5px] font-bold text-neutral-900 transition-colors duration-200 group-hover/comp:text-[#008744] leading-snug">
-                                {item.label}
-                              </div>
-                              {item.desc && (
-                                <p className="text-[11.5px] text-neutral-500 leading-relaxed group-hover/comp:text-neutral-700 transition-colors">
-                                  {item.desc}
-                                </p>
-                              )}
-                            </div>
-                          </Link>
-                        ) : (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={(e) => {
-                              setActiveDropdown(null);
-                              handleSpaNavigation(e, item.href);
-                            }}
-                            className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
-                          >
-                            {item.label}
-                          </Link>
-                        )
-                      )}
+                    <div className="bg-white rounded-xl shadow-2xl border border-neutral-200/90 backdrop-blur-xl py-2 px-1.5">
+                      {items.map((item) => (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          onClick={(e) => {
+                            setActiveDropdown(null);
+                            handleSpaNavigation(e, item.href);
+                          }}
+                          className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -386,34 +345,19 @@ export function Header() {
                     </button>
 
                     {isMobileCompaniesOpen && (
-                      <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#008744] flex flex-col gap-2 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
+                      <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#008744] flex flex-col gap-1 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
                         {groupOfCompaniesDropdown.map((comp) => (
                           <Link
                             key={comp.label}
                             href={comp.href}
-                            className="group/mcomp rounded-lg border border-neutral-100 bg-neutral-50/70 p-2.5 transition-all hover:border-[#008744]/40 hover:bg-emerald-50/40 active:scale-[0.99] space-y-1"
+                            className="text-xs font-medium text-neutral-700 active:text-[#008744] hover:text-[#008744] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
                             onClick={(e) => {
                               setIsMenuOpen(false);
                               handleSpaNavigation(e, comp.href);
                             }}
                           >
-                            <div className="flex items-center justify-between gap-2">
-                              <span
-                                className="text-[10px] font-mono font-bold uppercase tracking-wider"
-                                style={{ color: comp.accentColor || "#008744" }}
-                              >
-                                {comp.badge}
-                              </span>
-                              <ArrowRight className="h-3 w-3 text-neutral-400 group-hover/mcomp:text-[#008744] group-hover/mcomp:translate-x-0.5 transition-all shrink-0" />
-                            </div>
-                            <div className="text-xs font-bold text-neutral-900 group-hover/mcomp:text-[#008744] transition-colors leading-snug">
-                              {comp.label}
-                            </div>
-                            {comp.desc && (
-                              <p className="text-[11px] text-neutral-500 leading-snug">
-                                {comp.desc}
-                              </p>
-                            )}
+                            <span>{comp.label}</span>
+                            <ArrowRight className="h-3 w-3 text-neutral-400 shrink-0" />
                           </Link>
                         ))}
                       </div>

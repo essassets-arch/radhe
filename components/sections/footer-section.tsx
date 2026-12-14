@@ -1,5 +1,5 @@
 import Link from "@/components/ui/link";
-import { ROUTE_PATHS, navigateToRoute } from "@/lib/routes";
+import { ROUTE_PATHS, assetUrl, navigateToRoute } from "@/lib/routes";
 
 const footerLinks = {
   technologies: [
@@ -55,7 +55,7 @@ export function FooterSection() {
               className="inline-flex items-center gap-3 group"
             >
               <img 
-                src="/logo.png" 
+                src={assetUrl("/logo.png")} 
                 alt="Radhe Group of Energy Logo" 
                 className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
               />

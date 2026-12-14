@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -281,7 +281,7 @@ export function AwardsAchievementsPage({ onBackToHome }: AwardsAchievementsPageP
                 {/* Portrait-Safe Display Frame — preserves full trophy height & engraved base plaques */}
                 <div className="relative w-full aspect-[3/4] bg-gradient-to-b from-neutral-100 via-neutral-50 to-neutral-100/90 dark:from-neutral-900 dark:via-neutral-950 dark:to-neutral-900 p-2 sm:p-4 overflow-hidden flex items-center justify-center border-b border-neutral-200/80 dark:border-neutral-800/80">
                   <img
-                    src={award.image}
+                    src={assetUrl(award.image)}
                     alt={`${award.title} — ${award.presenter}`}
                     loading="lazy"
                     className="w-full h-full object-contain rounded-md sm:rounded-lg transition-transform duration-500 ease-out group-hover:scale-[1.03] drop-shadow-sm"
@@ -409,7 +409,7 @@ export function AwardsAchievementsPage({ onBackToHome }: AwardsAchievementsPageP
             {/* Left: Full Portrait Image */}
             <div className="md:col-span-7 relative bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center p-4 sm:p-6 max-h-[58dvh] md:max-h-[92dvh]">
               <img
-                src={selectedAward.image}
+                src={assetUrl(selectedAward.image)}
                 alt={selectedAward.title}
                 className="max-h-[52dvh] md:max-h-[84dvh] w-auto max-w-full object-contain rounded-lg shadow-lg"
               />

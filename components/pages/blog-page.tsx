@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { FooterSection } from "@/components/sections/footer-section";
 import { articlesData, BlogPost } from "@/data/blog-posts";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -258,7 +258,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
               {/* Left Cover Visual */}
               <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[430px] overflow-hidden bg-neutral-200 dark:bg-neutral-900">
                 <img
-                  src={featuredArticle.coverImage}
+                  src={assetUrl(featuredArticle.coverImage)}
                   alt={featuredArticle.coverAlt}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -405,7 +405,7 @@ export function BlogPage({ onBackToHome, onSelectArticle }: BlogPageProps) {
                       }`}
                     >
                       <img
-                        src={article.coverImage}
+                        src={assetUrl(article.coverImage)}
                         alt={article.coverAlt}
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

@@ -19,19 +19,14 @@ import {
 import { SectionOverline } from "@/components/ui/section-overline";
 
 const TECHNOLOGY_OPTIONS = [
-  "Biomass / Coal Gasification (Producer Gas)",
+  "Biomass / Coal Gasification",
   "Waste Tyre / Waste Plastic Recycling Pyrolysis Process",
   "CO (Carbon Monoxide) Generation Technology",
   "Fluidized Bed Hot Air Generators",
-  "Industrial Drying Technology (Fluidized Bed & Rotary)",
-  "Power Generation (Gasification to Engine - 100% Syngas)",
+  "Drying Technology",
+  "Power Generation (Gasification to Engine)",
   "Waste Heat Recovery (Heat Pipe Base)",
-  "Biomass Briquetting Technology (Bio-Coal)",
-  "Hi-Green Carbon Ltd. (Carbon Black / Fuel)",
-  "Hi-Mac Casting Pvt. Ltd. (Heavy Foundry)",
-  "Hi-Can Industries Pvt. Ltd",
-  "Vitagreen",
-  "General Turnkey Consultation",
+  "Biomass Briquetting Technology",
 ];
 
 export function ContactSection() {

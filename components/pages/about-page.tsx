@@ -30,18 +30,21 @@ const diversifiedBusinesses = [
     badge: "Technology Core",
     desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
     accentColor: "#008744",
+    route: "radhe-renewable-energy" as const,
   },
   {
     name: "Hi-Green Carbon Ltd.",
     badge: "Publicly Listed",
     desc: "Pioneering continuous waste tyre recycling, recovered carbon black (rCB), and recovered fuel oil production with global export certifications.",
     accentColor: "#F37021",
+    route: "hi-green-carbon" as const,
   },
   {
     name: "Hi-Mac Casting Pvt. Ltd.",
     badge: "Precision Metallurgy",
     desc: "Manufacturing heavy-duty graded casting components and engineered machine parts for gasifiers, rotary kilns, and industrial machinery.",
     accentColor: "#0284C7",
+    route: "hi-mac-casting" as const,
   },
 ];
 
@@ -201,6 +204,10 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 </button>
                 <a
                   href="#portfolio"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all border border-neutral-300 dark:border-neutral-700"
                 >
                   <span>View Engineering Portfolio</span>
@@ -398,7 +405,22 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
               {diversifiedBusinesses.map((biz) => (
                 <div
                   key={biz.name}
-                  className="group relative overflow-hidden p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2.5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-900/10 hover:border-[#008744]/50 dark:hover:border-[#008744]/60 cursor-pointer"
+                  onClick={biz.route ? () => navigateToRoute(biz.route) : undefined}
+                  role={biz.route ? "button" : undefined}
+                  tabIndex={biz.route ? 0 : undefined}
+                  onKeyDown={
+                    biz.route
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            navigateToRoute(biz.route!);
+                          }
+                        }
+                      : undefined
+                  }
+                  className={`group relative overflow-hidden p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2.5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-900/10 hover:border-[#008744]/50 dark:hover:border-[#008744]/60 ${
+                    biz.route ? "cursor-pointer" : ""
+                  }`}
                 >
                   {/* Animated Top Accent Bar */}
                   <span

@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { assetUrl, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -524,7 +524,7 @@ export function COGenerationPage({ onBackToHome }: COGenerationPageProps) {
             <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-sm flex flex-col">
               <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] overflow-hidden">
                 <img
-                  src="/images/tech/co-generation.jpg"
+                  src={assetUrl("/images/tech/co-generation.jpg")}
                   alt="Synmaxx CO Generation Plant installation by Radhe Renewable Energy Development Pvt. Ltd."
                   className="w-full h-full object-cover"
                   loading="lazy"
