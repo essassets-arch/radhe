@@ -488,6 +488,20 @@ export function navigateToRoute(
   }
 }
 
+export const INQUIRY_TECHNOLOGY_OPTIONS = [
+  "Biomass / Coal Gasification",
+  "Waste Tyre / Waste Plastic Recycling Pyrolysis Process",
+  "CO (Carbon Monoxide) Generation Technology",
+  "Fluidized Bed Hot Air Generators",
+  "Drying Technology",
+  "Power Generation (Gasification to Engine)",
+  "Waste Heat Recovery (Heat Pipe Base)",
+  "Biomass Briquetting Technology",
+] as const;
+
+export const RADHE_MAPS_URL =
+  "https://www.google.com/maps?cid=5934917078332179708&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAFKgTkoIYz";
+
 export function openContactModal() {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("open-contact-modal"));

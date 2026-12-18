@@ -1,5 +1,5 @@
 import Link from "@/components/ui/link";
-import { ROUTE_PATHS, assetUrl, navigateToRoute } from "@/lib/routes";
+import { ROUTE_PATHS, RADHE_MAPS_URL, assetUrl, navigateToRoute } from "@/lib/routes";
 
 const footerLinks = {
   technologies: [
@@ -21,7 +21,10 @@ const footerLinks = {
     { label: "Career Opportunities", href: "mailto:info@radhegroup.com" },
   ],
   contact: [
-    { label: "Survey No. 294, Rajkot Highway, Gujarat", href: "https://maps.google.com/?q=Survey+No+294+Gardi+College+Rajkot+Kalawad+Highway+Aanandpar" },
+    {
+      label: "Survey No. 294, Nr. Gardi College, Rajkot – Kalawad Highway, Vill. Aanandpar - 361162, Gujarat, India.",
+      href: RADHE_MAPS_URL,
+    },
     { label: "+91 99049 99644", href: "tel:+919904999644" },
     { label: "+91 99099 24294", href: "tel:+919909924294" },
     { label: "info@radhegroup.com", href: "mailto:info@radhegroup.com" },
@@ -112,7 +115,9 @@ export function FooterSection() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[#008744] break-words"
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="text-sm text-muted-foreground transition-colors hover:text-[#008744] break-words inline-block"
                   >
                     {link.label}
                   </a>

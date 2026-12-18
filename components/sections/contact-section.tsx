@@ -17,17 +17,9 @@ import {
   X
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
+import { INQUIRY_TECHNOLOGY_OPTIONS, RADHE_MAPS_URL } from "@/lib/routes";
 
-const TECHNOLOGY_OPTIONS = [
-  "Biomass / Coal Gasification",
-  "Waste Tyre / Waste Plastic Recycling Pyrolysis Process",
-  "CO (Carbon Monoxide) Generation Technology",
-  "Fluidized Bed Hot Air Generators",
-  "Drying Technology",
-  "Power Generation (Gasification to Engine)",
-  "Waste Heat Recovery (Heat Pipe Base)",
-  "Biomass Briquetting Technology",
-];
+const TECHNOLOGY_OPTIONS: readonly string[] = INQUIRY_TECHNOLOGY_OPTIONS;
 
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -134,12 +126,17 @@ export function ContactSection() {
                 <h4 className="text-base font-bold text-neutral-900 dark:text-white">
                   Corporate Office & Works
                 </h4>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <a
+                  href={RADHE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-[#008744] transition-colors leading-relaxed"
+                >
                   Survey No. 294, Nr. Gardi College, Rajkot–Kalawad Highway,<br />
                   Vill. Aanandpar – 361162, District Rajkot, Gujarat, India.
-                </p>
+                </a>
                 <a
-                  href="https://maps.google.com/?q=Survey+No+294+Gardi+College+Rajkot+Kalawad+Highway+Aanandpar"
+                  href={RADHE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#008744] hover:underline pt-1"

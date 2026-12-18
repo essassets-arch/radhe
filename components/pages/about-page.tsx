@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Image from "@/components/ui/image";
 import { FooterSection } from "@/components/sections/footer-section";
 import { SectionOverline } from "@/components/ui/section-overline";
-import { navigateToRoute, openContactModal } from "@/lib/routes";
+import { ROUTE_PATHS, navigateToRoute, openContactModal } from "@/lib/routes";
 import {
   ArrowLeft,
   ChevronRight,
@@ -24,27 +24,36 @@ interface AboutPageProps {
   onBackToHome?: () => void;
 }
 
-const diversifiedBusinesses = [
+const diversifiedBusinesses: Array<{
+  name: string;
+  badge: string;
+  desc: string;
+  accentColor: string;
+  href: string;
+  external?: boolean;
+}> = [
   {
     name: "Radhe Renewable Energy Development",
     badge: "Technology Core",
     desc: "Core engineering, design, thermodynamics, EPC execution, and continuous plant servicing enterprise.",
     accentColor: "#008744",
-    route: "radhe-renewable-energy" as const,
+    href: ROUTE_PATHS["radhe-renewable-energy"],
   },
   {
     name: "Hi-Green Carbon Ltd.",
     badge: "Publicly Listed",
     desc: "Pioneering continuous waste tyre recycling, recovered carbon black (rCB), and recovered fuel oil production with global export certifications.",
     accentColor: "#F37021",
-    route: "hi-green-carbon" as const,
+    href: "https://www.higreencarbon.com/",
+    external: true,
   },
   {
     name: "Hi-Mac Casting Pvt. Ltd.",
     badge: "Precision Metallurgy",
     desc: "Manufacturing heavy-duty graded casting components and engineered machine parts for gasifiers, rotary kilns, and industrial machinery.",
     accentColor: "#0284C7",
-    route: "hi-mac-casting" as const,
+    href: "https://www.himaccastings.com/",
+    external: true,
   },
 ];
 
@@ -264,15 +273,15 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
               </h2>
 
               {/* Founder Portrait */}
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-2xl">
+              <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-2xl">
                 <Image
-                  src="/images/founder-chairman.jpg"
+                  src="/images/chairmain-message.jpg"
                   alt="Dr. Shailesh Makadia — Founder & Chairman, Radhe Group of Energy"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                   priority
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                   <div>
                     <div className="text-sm sm:text-base font-bold text-white leading-tight">
@@ -300,10 +309,10 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                 </div>
                 <div className="relative h-11 w-11 rounded-full overflow-hidden border border-[#008744]/60 shrink-0">
                   <Image
-                    src="/images/founder-chairman.jpg"
+                    src="/images/chairmain-message.jpg"
                     alt="Dr. Shailesh Makadia"
                     fill
-                    className="object-cover object-top"
+                    className="object-cover object-[52%_48%] scale-[2.6] origin-[52%_48%]"
                   />
                 </div>
               </div>
@@ -403,24 +412,18 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-2">
               {diversifiedBusinesses.map((biz) => (
-                <div
+                <a
                   key={biz.name}
-                  onClick={biz.route ? () => navigateToRoute(biz.route) : undefined}
-                  role={biz.route ? "button" : undefined}
-                  tabIndex={biz.route ? 0 : undefined}
-                  onKeyDown={
-                    biz.route
-                      ? (e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            navigateToRoute(biz.route!);
-                          }
-                        }
-                      : undefined
-                  }
-                  className={`group relative overflow-hidden p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2.5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-900/10 hover:border-[#008744]/50 dark:hover:border-[#008744]/60 ${
-                    biz.route ? "cursor-pointer" : ""
-                  }`}
+                  href={biz.href}
+                  target={biz.external ? "_blank" : undefined}
+                  rel={biz.external ? "noopener noreferrer" : undefined}
+                  onClick={(e) => {
+                    if (!biz.external && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      navigateToRoute(biz.href);
+                    }
+                  }}
+                  className="group relative block overflow-hidden p-5 sm:p-6 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-2.5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-900/10 hover:border-[#008744]/50 dark:hover:border-[#008744]/60 cursor-pointer"
                 >
                   {/* Animated Top Accent Bar */}
                   <span
@@ -445,7 +448,7 @@ export function AboutPage({ onBackToHome }: AboutPageProps) {
                   <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors duration-200 group-hover:text-neutral-700 dark:group-hover:text-neutral-300">
                     {biz.desc}
                   </p>
-                </div>
+                </a>
               ))}
             </div>
           </div>

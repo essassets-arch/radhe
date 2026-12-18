@@ -26,19 +26,11 @@ const groupOfCompaniesDropdown: DropdownItem[] = [
   },
   {
     label: "Hi-Green Carbon Ltd.",
-    href: ROUTE_PATHS["hi-green-carbon"],
+    href: "https://www.higreencarbon.com/",
   },
   {
     label: "Hi-Mac Casting Pvt. Ltd.",
-    href: ROUTE_PATHS["hi-mac-casting"],
-  },
-  {
-    label: "Hi-Can Industries Pvt. Ltd",
-    href: ROUTE_PATHS["hi-can-industries"],
-  },
-  {
-    label: "Vitagreen",
-    href: ROUTE_PATHS["vitagreen"],
+    href: "https://www.himaccastings.com/",
   },
 ];
 
@@ -116,7 +108,12 @@ export function Header() {
     return "300px";
   };
 
+  const isExternalHref = (href: string): boolean => /^https?:\/\//i.test(href);
+
   const handleSpaNavigation = (e: React.MouseEvent, href: string) => {
+    if (isExternalHref(href)) {
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
@@ -196,19 +193,24 @@ export function Header() {
                       }`}
                   >
                     <div className="bg-white rounded-xl shadow-2xl border border-neutral-200/90 backdrop-blur-xl py-2 px-1.5">
-                      {items.map((item) => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          onClick={(e) => {
-                            setActiveDropdown(null);
-                            handleSpaNavigation(e, item.href);
-                          }}
-                          className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
+                      {items.map((item) => {
+                        const external = isExternalHref(item.href);
+                        return (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noopener noreferrer" : undefined}
+                            onClick={(e) => {
+                              setActiveDropdown(null);
+                              handleSpaNavigation(e, item.href);
+                            }}
+                            className="block px-3.5 py-2 text-[13px] font-medium text-neutral-800 hover:text-[#008744] hover:bg-neutral-50 rounded-lg transition-colors leading-[1.35]"
+                          >
+                            {item.label}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -288,78 +290,50 @@ export function Header() {
 
           <nav className="flex flex-col gap-1.5">
             {navLinks.map((link) => {
-              if (link.dropdownKey === "green-tech") {
+              if (link.dropdownKey) {
+                const isMobileDropdownOpen =
+                  link.dropdownKey === "green-tech" ? isMobileTechOpen : isMobileCompaniesOpen;
+                const toggleMobileDropdown = () => {
+                  if (link.dropdownKey === "green-tech") {
+                    setIsMobileTechOpen((prev) => !prev);
+                  } else {
+                    setIsMobileCompaniesOpen((prev) => !prev);
+                  }
+                };
+                const dropdownItems = getDropdownItems(link.dropdownKey);
+
                 return (
                   <div key={link.label} className="flex flex-col border-b border-neutral-100/90 py-1">
                     <button
                       type="button"
-                      onClick={() => setIsMobileTechOpen(!isMobileTechOpen)}
+                      onClick={toggleMobileDropdown}
                       className="w-full flex items-center justify-between py-2.5 text-left text-sm font-bold text-neutral-900 hover:text-[#008744] active:text-[#008744] transition-colors uppercase tracking-wide cursor-pointer"
                     >
-                      <span className="flex items-center gap-2">
-                        {link.label}
-                        <span className="text-[10px] lowercase font-normal px-1.5 py-0.5 rounded bg-emerald-100/70 text-emerald-800">
-                          {greenTechnologiesDropdown.length} items
-                        </span>
-                      </span>
-                      <ChevronDown className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${isMobileTechOpen ? "rotate-180 text-[#008744]" : ""}`} />
+                      <span>{link.label}</span>
+                      <ChevronDown className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${isMobileDropdownOpen ? "rotate-180 text-[#008744]" : ""}`} />
                     </button>
 
-                    {isMobileTechOpen && (
+                    {isMobileDropdownOpen && (
                       <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#008744] flex flex-col gap-1 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                        {greenTechnologiesDropdown.map((tech) => (
-                          <Link
-                            key={tech.label}
-                            href={tech.href}
-                            className="text-xs font-medium text-neutral-700 active:text-[#008744] hover:text-[#008744] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
-                            onClick={(e) => {
-                              setIsMenuOpen(false);
-                              handleSpaNavigation(e, tech.href);
-                            }}
-                          >
-                            <span>{tech.label}</span>
-                            <ArrowRight className="h-3 w-3 text-neutral-400 shrink-0" />
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              if (link.dropdownKey === "companies") {
-                return (
-                  <div key={link.label} className="flex flex-col border-b border-neutral-100/90 py-1">
-                    <button
-                      type="button"
-                      onClick={() => setIsMobileCompaniesOpen(!isMobileCompaniesOpen)}
-                      className="w-full flex items-center justify-between py-2.5 text-left text-sm font-bold text-neutral-900 hover:text-[#008744] active:text-[#008744] transition-colors uppercase tracking-wide cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2">
-                        {link.label}
-                        <span className="text-[10px] lowercase font-normal px-1.5 py-0.5 rounded bg-orange-100/70 text-orange-800">
-                          {groupOfCompaniesDropdown.length} entities
-                        </span>
-                      </span>
-                      <ChevronDown className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${isMobileCompaniesOpen ? "rotate-180 text-[#008744]" : ""}`} />
-                    </button>
-
-                    {isMobileCompaniesOpen && (
-                      <div className="mt-1 pl-3 ml-1.5 border-l-2 border-[#008744] flex flex-col gap-1 py-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                        {groupOfCompaniesDropdown.map((comp) => (
-                          <Link
-                            key={comp.label}
-                            href={comp.href}
-                            className="text-xs font-medium text-neutral-700 active:text-[#008744] hover:text-[#008744] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
-                            onClick={(e) => {
-                              setIsMenuOpen(false);
-                              handleSpaNavigation(e, comp.href);
-                            }}
-                          >
-                            <span>{comp.label}</span>
-                            <ArrowRight className="h-3 w-3 text-neutral-400 shrink-0" />
-                          </Link>
-                        ))}
+                        {dropdownItems.map((item) => {
+                          const external = isExternalHref(item.href);
+                          return (
+                            <Link
+                              key={item.label}
+                              href={item.href}
+                              target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                              className="text-xs font-medium text-neutral-700 active:text-[#008744] hover:text-[#008744] py-1.5 px-1.5 rounded hover:bg-neutral-50 transition-colors leading-snug flex items-center justify-between"
+                              onClick={(e) => {
+                                setIsMenuOpen(false);
+                                handleSpaNavigation(e, item.href);
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              <ArrowRight className="h-3 w-3 text-neutral-400 shrink-0" />
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

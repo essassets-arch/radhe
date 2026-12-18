@@ -14,6 +14,7 @@ import {
   MessageSquare
 } from "lucide-react";
 import { SectionOverline } from "@/components/ui/section-overline";
+import { INQUIRY_TECHNOLOGY_OPTIONS } from "@/lib/routes";
 
 export function ContactModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,7 +26,7 @@ export function ContactModal() {
     email: "",
     phone: "",
     company: "",
-    technology: "Biomass / Coal Gasification",
+    technology: INQUIRY_TECHNOLOGY_OPTIONS[0] as string,
     capacity: "",
     message: "",
   });
@@ -100,7 +101,7 @@ export function ContactModal() {
       email: "",
       phone: "",
       company: "",
-      technology: "Biomass / Coal Gasification",
+      technology: INQUIRY_TECHNOLOGY_OPTIONS[0] as string,
       capacity: "",
       message: "",
     });
@@ -300,18 +301,11 @@ export function ContactModal() {
                       onChange={(e) => setFormData({ ...formData, technology: e.target.value })}
                       className="w-full px-3.5 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 text-base sm:text-sm text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#008744] focus:border-transparent transition-all min-h-[44px]"
                     >
-                      <option value="Biomass / Coal Gasification">Biomass / Coal Gasification (Thermal Gas)</option>
-                      <option value="Waste Tyre / Waste Plastic Pyrolysis">Waste Tyre / Waste Plastic Recycling Pyrolysis Process</option>
-                      <option value="Drying Technology">Industrial Drying Technology (Fluidized / Rotary)</option>
-                      <option value="Biomass Briquetting Technology">Biomass Briquetting Technology (Bio-Coal)</option>
-                      <option value="CO Generation Technology">CO (Carbon Monoxide) Generation Technology</option>
-                      <option value="Power Generation (Gasification to Engine)">Power Generation (Gasification to Engine - 100% Syngas)</option>
-                      <option value="Waste Heat Recovery (Heat Pipe Base)">Waste Heat Recovery (Superconducting Heat Pipe)</option>
-                      <option value="Fluidized Bed Hot Air Generators">Fluidized Bed Hot Air Generators</option>
-                      <option value="Hi-Green Carbon / Pyrolysis Fuel">Hi-Green Carbon / Recovered Carbon Black</option>
-                      <option value="Hi-Mac Casting Foundry">Hi-Mac Precision Casting & Metallurgy</option>
-                      <option value="Hi-Can Packaging Solutions">Hi-Can Packaging & Cans</option>
-                      <option value="Turnkey EPC / General Inquiry">Turnkey EPC Industrial Project / General Inquiry</option>
+                      {INQUIRY_TECHNOLOGY_OPTIONS.map((tech) => (
+                        <option key={tech} value={tech}>
+                          {tech}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
