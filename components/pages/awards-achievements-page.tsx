@@ -364,11 +364,11 @@ export function AwardsAchievementsPage({ onBackToHome }: AwardsAchievementsPageP
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:border-emerald-500 hover:text-emerald-400 transition-colors"
                 >
                   <Phone className="h-4 w-4 text-emerald-400" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
                 <a
                   href="mailto:info@radhegroup.com"

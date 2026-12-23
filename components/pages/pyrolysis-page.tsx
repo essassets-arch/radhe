@@ -424,11 +424,11 @@ export function PyrolysisPage({ onBackToHome }: PyrolysisPageProps) {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-center transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#008744]" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
               </div>
             </aside>
@@ -776,11 +776,11 @@ export function PyrolysisPage({ onBackToHome }: PyrolysisPageProps) {
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
-                href="tel:+919904999644"
+                href="tel:+919227874005"
                 className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:text-[#008744] transition-colors py-2.5 px-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800"
               >
                 <Phone className="h-3.5 w-3.5 text-[#008744]" />
-                <span>+91 99049 99644</span>
+                <span>+91 92278 74005</span>
               </a>
               <a
                 href="mailto:info@radhegroup.com"

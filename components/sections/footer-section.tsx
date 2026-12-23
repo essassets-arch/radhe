@@ -26,7 +26,7 @@ const footerLinks = {
       href: RADHE_MAPS_URL,
     },
     { label: "+91 99049 99644", href: "tel:+919904999644" },
-    { label: "+91 99099 24294", href: "tel:+919909924294" },
+    { label: "+91 92278 74005", href: "tel:+919227874005" },
     { label: "info@radhegroup.com", href: "mailto:info@radhegroup.com" },
     { label: "www.radhegroup.com", href: "https://radhegroup.com" },
   ],

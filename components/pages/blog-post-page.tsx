@@ -338,11 +338,11 @@ export function BlogPostPage({ slug, onBackToBlog, onBackToHome }: BlogPostPageP
                   Discuss This Project
                 </button>
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="w-full py-2 px-3 rounded-full text-xs font-semibold text-neutral-200 hover:text-emerald-400 border border-neutral-800 hover:border-emerald-500/60 text-center transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <Phone className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
                 <a
                   href="mailto:info@radhegroup.com"

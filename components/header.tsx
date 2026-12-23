@@ -259,7 +259,7 @@ export function Header() {
             Contact Us
           </a>
           <a
-            href="tel:+919904999644"
+            href="tel:+919227874005"
             className="h-10 w-10 inline-flex items-center justify-center rounded-full text-emerald-700 hover:bg-emerald-50 active:scale-95 transition-all"
             aria-label="Call Radhe Group"
           >
@@ -371,12 +371,12 @@ export function Header() {
               </a>
 
               <a
-                href="tel:+919904999644"
+                href="tel:+919227874005"
                 className="w-full border border-neutral-200 text-neutral-800 bg-neutral-50 px-4 py-2.5 text-center text-xs font-bold rounded-xl active:scale-95 transition-all flex items-center justify-center gap-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Phone className="h-3.5 w-3.5 text-emerald-600" />
-                <span>+91 99049 99644</span>
+                <span>+91 92278 74005</span>
               </a>
             </div>
           </nav>

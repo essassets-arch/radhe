@@ -573,11 +573,11 @@ export function HiGreenCarbonPage({ onBackToHome }: HiGreenCarbonPageProps) {
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-neutral-300">
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#008744]" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
                 <a
                   href="mailto:info@radhegroup.com"

@@ -163,10 +163,10 @@ export function ContactSection() {
                       +91 99049 99644
                     </a>
                     <a
-                      href="tel:+919909924294"
+                      href="tel:+919227874005"
                       className="block text-[11px] sm:text-xs text-neutral-500 hover:text-[#008744] active:text-[#008744] transition-colors mt-0.5"
                     >
-                      +91 99099 24294
+                      +91 92278 74005
                     </a>
                   </div>
                 </div>

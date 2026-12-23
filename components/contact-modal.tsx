@@ -180,7 +180,7 @@ export function ContactModal() {
                 <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800 text-xs text-neutral-500 space-y-1.5 max-w-md mx-auto">
                   <p>
                     <span className="font-medium text-neutral-700 dark:text-neutral-300">Direct Helpline: </span>
-                    <a href="tel:+919904999644" className="text-[#008744] font-semibold hover:underline">+91 99049 99644</a>
+                    <a href="tel:+919227874005" className="text-[#008744] font-semibold hover:underline">+91 92278 74005</a>
                   </p>
                   <p>
                     <span className="font-medium text-neutral-700 dark:text-neutral-300">Email: </span>
@@ -348,9 +348,9 @@ export function ContactModal() {
 
                 {/* Footer Fast Contact Info */}
                 <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-2.5 text-[11px] text-neutral-500">
-                  <a href="tel:+919904999644" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
+                  <a href="tel:+919227874005" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
                     <Phone className="h-3 w-3 text-[#008744]" />
-                    <span>Office: +91 99049 99644</span>
+                    <span>Office: +91 92278 74005</span>
                   </a>
                   <a href="mailto:info@radhegroup.com" className="flex items-center gap-1.5 hover:text-[#008744] active:text-[#008744] transition-colors">
                     <Mail className="h-3 w-3 text-[#008744]" />

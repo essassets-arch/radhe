@@ -473,11 +473,11 @@ export function RadheRenewableEnergyPage({ onBackToHome }: RadheRenewableEnergyP
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
               <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300">
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="inline-flex items-center gap-1.5 font-semibold hover:text-[#008744] transition-colors"
                 >
                   <Phone className="h-4 w-4 text-[#008744]" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
                 <a
                   href="mailto:info@radhegroup.com"

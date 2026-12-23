@@ -526,11 +526,11 @@ export function VitagreenPage({ onBackToHome }: VitagreenPageProps) {
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-neutral-600 dark:text-neutral-300">
                 <a
-                  href="tel:+919904999644"
+                  href="tel:+919227874005"
                   className="inline-flex items-center gap-1.5 font-semibold hover:text-[#008744] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#008744]" />
-                  <span>+91 99049 99644</span>
+                  <span>+91 92278 74005</span>
                 </a>
                 <a
                   href="mailto:info@radhegroup.com"

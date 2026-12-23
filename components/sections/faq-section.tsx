@@ -271,7 +271,7 @@ export function FaqSection({
                     className="w-full inline-flex items-center gap-3 py-2.5 px-3.5 rounded-xl text-xs font-medium text-emerald-100 hover:text-white bg-white/10 hover:bg-white/15 transition-all"
                   >
                     <PhoneCall className="h-3.5 w-3.5 text-emerald-300 shrink-0" />
-                    <span className="truncate">+91 99049 99644 / 99099 24294</span>
+                    <span className="truncate">+91 99049 99644 / 92278 74005</span>
                   </a>
 
                   <a
