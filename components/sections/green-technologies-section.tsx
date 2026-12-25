@@ -125,7 +125,7 @@ export function GreenTechnologiesSection() {
 
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black text-neutral-900 dark:text-white tracking-tight leading-tight">
               <Link
-                href="http://radhegroup.com/green-technologies/"
+                href="https://radhegroup.com/green-technologies/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#008744] transition-colors"
@@ -145,7 +145,7 @@ export function GreenTechnologiesSection() {
           {/* Primary CTA Button */}
           <div className="shrink-0 w-full sm:w-auto">
             <Link
-              href="http://radhegroup.com/green-technologies/"
+              href="https://radhegroup.com/green-technologies/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#008744] via-[#059669] to-[#0284C7] text-white shadow-lg shadow-emerald-700/20 hover:shadow-xl hover:shadow-emerald-700/35 hover:brightness-110 active:scale-95 transition-all group"
