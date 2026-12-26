@@ -86,9 +86,8 @@ export function IntroOverlay() {
       role="presentation"
       aria-hidden={exiting}
       onClick={dismissNow}
-      className={`fixed inset-0 z-[120] h-[100dvh] w-full overflow-hidden touch-none flex flex-col items-center justify-center bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] transition-opacity duration-500 ease-out select-none ${
-        exiting ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
+      className={`fixed inset-0 z-[120] h-[100dvh] w-full overflow-hidden touch-none flex flex-col items-center justify-center bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] transition-opacity duration-500 ease-out select-none ${exiting ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
     >
       {/* Fluid viewport-scaled ambient glow behind emblem */}
       <div
@@ -102,13 +101,12 @@ export function IntroOverlay() {
 
       {/* Centered Logo + Minimal Hairline Progress — scales cleanly across portrait, landscape, tablet & desktop */}
       <div
-        className={`relative z-10 w-full max-w-[340px] flex flex-col items-center justify-center gap-4 sm:gap-5 md:gap-6 transition-all duration-700 ease-out ${
-          exiting
+        className={`relative z-10 w-full max-w-[340px] flex flex-col items-center justify-center gap-4 sm:gap-5 md:gap-6 transition-all duration-700 ease-out ${exiting
             ? "opacity-0 scale-105 -translate-y-1.5"
             : entered
               ? "opacity-100 scale-100 translate-y-0"
               : "opacity-0 scale-95 translate-y-2"
-        }`}
+          }`}
       >
         <img
           src={assetUrl("/logo.png")}
