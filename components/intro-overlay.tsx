@@ -111,12 +111,16 @@ export function IntroOverlay() {
         }`}
       >
         <img
-          src={assetUrl("/favicon.ico")}
+          src={assetUrl("/logo.png")}
           alt="Radhe Group of Energy"
+          width={868}
+          height={702}
+          loading="eager"
+          decoding="sync"
           onError={(e) => {
             const img = e.currentTarget;
-            if (!img.src.endsWith("/logo.png")) {
-              img.src = assetUrl("/logo.png");
+            if (!img.src.endsWith("/images/logo.png")) {
+              img.src = assetUrl("/images/logo.png");
             }
           }}
           className="w-[clamp(160px,54vw,290px)] lg:w-[310px] xl:w-[330px] max-h-[42dvh] h-auto object-contain drop-shadow-sm"
